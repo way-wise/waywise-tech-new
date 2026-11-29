@@ -5,6 +5,7 @@ import { IndustriesAtAGlance } from "@/components/industries/IndustriesAtAGlance
 import { IndustriesHero } from "@/components/industries/IndustriesHero";
 import { IndustriesSolutions } from "@/components/industries/IndustriesSolutions";
 import { IndustriesTrust } from "@/components/sections/IndustriesTrust";
+import { WorkProcess } from "@/components/sections/WorkProcess";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
@@ -45,6 +46,9 @@ export default function IndustriesPage() {
         */}
         <PinnedSection hold="70svh">
           <IndustriesTrust />
+        </PinnedSection>
+        <PinnedSection hold="30svh">
+          <WorkProcess />
         </PinnedSection>
         {/*
           Positioned so it paints over the pinned section above. Like the Homepage Our Work it is
