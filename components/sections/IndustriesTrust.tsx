@@ -49,17 +49,18 @@ const statPadding = [
 ];
 
 /**
- * "A Trusted Partner Across Industries" on the Industries page, from Trust Section.png. At 1920 the
- * heading and the right-hand text share a bottom line, the 1560x465 image spans the content width
- * (its rounded corners are in the file), and a white stats bar sits 40px below it, split into
+ * "A Trusted Partner Across Industries" (on /industries and /our-work). Updated 2026-11-29 to the
+ * owner's new reference: the 18px description top-aligned beside the heading, the team banner
+ * (1560x412) across the content width, 90 / 87px padding so the section is 942px at 1920. Originally
+ * from Trust Section.png, and a white stats bar sits 40px below it, split into
  * quarters by thin dividers. Below lg the text stacks and the stats go two across, then one.
  */
 export function IndustriesTrust() {
   return (
     <section aria-labelledby="industries-trust-heading" className="bg-[#d0d0c8]">
-      <Container className="py-12 md:py-16 lg:pt-[clamp(48px,4.01vw,77px)] lg:pb-[clamp(48px,4.01vw,77px)]">
+      <Container className="py-12 md:py-16 lg:pt-[clamp(56px,4.688vw,90px)] lg:pb-[clamp(54px,4.531vw,87px)]">
         <Reveal each>
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
             <div className="min-w-0">
               <SectionEyebrow weight="bold" tracking="0.069em" className="ww-rise">
                 {eyebrow}
@@ -73,7 +74,7 @@ export function IndustriesTrust() {
             </div>
             <p
               style={revealOrder(3)}
-              className="ww-rise max-w-[26.9em] text-[18px] leading-[1.45] text-ink-muted lg:shrink-0 lg:text-[clamp(17px,1.146vw,22px)]"
+              className="ww-rise max-w-[26.9em] text-[18px] leading-[1.45] text-ink-muted lg:max-w-[27em] lg:shrink-0 lg:pt-[clamp(20px,1.771vw,34px)] lg:text-[clamp(15px,0.9375vw,18px)] lg:leading-[1.444]"
             >
               {description}
             </p>

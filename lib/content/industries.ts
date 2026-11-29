@@ -308,7 +308,7 @@ export const industryShowcase: IndustryShowcaseItem[] = [
   {
     title: "Attorney & Lawyers",
     theme: "gold",
-    description: "Websites and digital tools that help law firms build trust and attract clients.",
+    description: "Secure websites and digital tools that help law firms build trust and attract clients.",
     image: {
       src: assets.industryAttorney,
       width: 457,
@@ -465,7 +465,7 @@ export const industryShowcase: IndustryShowcaseItem[] = [
   {
     title: "Doctor, Dentist & Healthcare Professionals",
     theme: "navy",
-    description: "Build patient trust, simplify appointments, and grow your healthcare practice.",
+    description: "Build professional websites, simplify appointments and improve patient experiences.",
     image: {
       src: assets.industryDoctorShowcase,
       width: 457,
@@ -628,7 +628,7 @@ export const industryShowcase: IndustryShowcaseItem[] = [
   {
     title: "Plumbers, Electricians, Technicians & Other Repair Vendor",
     theme: "olive",
-    description: "Digital tools to attract local customers, get more bookings, and grow your business.",
+    description: "Build digital tools that attract local customers, increase bookings, and support your growth.",
     image: {
       src: assets.industryPlumberShowcase,
       width: 457,
@@ -787,9 +787,9 @@ export const industryShowcase: IndustryShowcaseItem[] = [
     ],
   },
   {
-    title: "Restaurant & Food Brand",
+    title: "Restaurant & Food Brands",
     theme: "rust",
-    description: "Reach more diners, boost online orders, and build a stronger food brand.",
+    description: "Reach more diners, increase online orders, and build a stronger restaurant brand.",
     image: {
       src: assets.industryRestaurant,
       width: 457,
@@ -955,10 +955,10 @@ export const industryShowcase: IndustryShowcaseItem[] = [
   },
   {
     // A word joiner after the hyphen keeps "E-Commerce" on one line, as drawn.
-    title: "Retail Shop & E-⁠Commerce Business",
+    title: "Retail Shop & E-Commerce Businesses",
     theme: "maroon",
     // As drawn: this repeats the Restaurant description ("diners", "food brand"); to confirm.
-    description: "Reach more diners, boost online orders, and build a stronger food brand.",
+    description: "eCommerce websites and digital tools that simplify sales and enhance shopping experiences",
     image: {
       src: assets.industryEcommerceShowcase,
       width: 457,

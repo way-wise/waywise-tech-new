@@ -125,8 +125,8 @@ export const assets = {
   industryHealthcare: "/images/industry%20page/Health%20care.png", // 918x500
   industryRealEstate: "/images/industry%20page/Real%20State.png", // 918x500, modern house
   industryConstruction: "/images/industry%20page/construction.png", // 1376x768 JPEG, construction site
-  // Industries page "A Trusted Partner Across Industries". 3120x931, 2x its 1560px frame.
-  industryTrustedPartner: "/images/industry%20page/Trusted%20partner.png",
+  // Industries page "A Trusted Partner Across Industries": the team banner (owner, 2026-11-29), 1560x412, rounded corners in the file.
+  industryTrustedPartner: "/images/industry%20page/trusted-partner-team.png",
   // Industries page "Industry Solutions" cards. Each about 1320x560, 2x its 660x280 frame.
   industrySolutionWeb: "/images/industry%20page/web%20design%20.png",
   industrySolutionMobile: "/images/industry%20page/mobile%20app.png",
@@ -189,8 +189,8 @@ export const assets = {
   aboutCeo: "/images/about_us/lee.png", // the CEO seated at his desk with a laptop
   // About Us "Our Global Presence" office photos, each 1008x700 (2x its 504x350 card image), top
   // corners rounded in the files. Mapped to the reference by pixel comparison.
-  aboutOfficeUsa: "/images/about_us/usa.png", // Statue of Liberty, US flag and New York skyline
-  aboutOfficeUae: "/images/about_us/uae.png", // Dubai skyline with the Burj Khalifa at dusk
+  aboutOfficeUsa: "/images/about_us/presence2.png", // Statue of Liberty, US flag and New York skyline
+  aboutOfficeUae: "/images/about_us/presence1.png", // Dubai skyline with the Burj Khalifa at dusk
   aboutOfficeInternational: "/images/about_us/international.png", // city lights along a river at night
   // FAQ page Hero: a glossy red question mark on a marble table, 3840x1614 (2x its 1920x807
   // section). Matches the reference's background exactly, so no overlay is drawn on top.
