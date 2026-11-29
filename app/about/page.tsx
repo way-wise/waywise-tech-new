@@ -7,7 +7,7 @@ import { MissionVision } from "@/components/about/MissionVision";
 import { PinnedSection } from "@/components/motion/PinnedSection";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { OurProcess } from "@/components/sections/our-process/OurProcess";
+import { WorkProcess } from "@/components/sections/WorkProcess";
 import { aboutHero } from "@/lib/content/about";
 
 export const metadata: Metadata = {
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 /*
   The About Us page: the combined Hero + Client Logo strip (one section, AboutHero), Our Story,
-  Mission & Vision (moved here from the Homepage, owner 2026-11-29), the leadership messages with the stats bar and Our Global Presence, then the shared Our Process and
-  Final CTA, reused unchanged, and the shared Footer. Each section holds while the next rises over
+  Mission & Vision (moved here from the Homepage, owner 2026-11-29), the leadership messages with the stats bar and Our Global Presence, then the shared Our Work Process
+  section (in place of Our Process since 2026-11-29) and the shared Footer. Each section holds while the next rises over
   it, ending with the Footer, as on /services and the Service Details pages.
 */
 export default function AboutPage() {
@@ -61,20 +61,19 @@ export default function AboutPage() {
           <AboutLeadership />
         </PinnedSection>
         {/*
-          Our Global Presence holds while Our Process rises over it. Since its 942 frame fit
+          Our Global Presence holds while Our Work Process rises over it. Since its 942 frame fit
           (2026-11-17) it first rests fully in view for 30svh, as the sections above do.
         */}
         <PinnedSection hold="30svh">
           <AboutPresence />
         </PinnedSection>
         {/*
-          The shared /services section, reused exactly as it is: the last section, held while the shared
-          Footer rises over it, capped at this page's Footer so the pin never adds empty scrolling.
-          Since 2026-11-17 (Frame 2147239038.png, 1920x942) it uses the existing compact 942-frame
-          layout from /services, and rests fully in view for 30svh before the Footer rises.
+          The Homepage's Our Work Process section (owner, 2026-11-29: in place of Our Process here),
+          with this page's own ids (idPrefix: visited pages stay mounted). The last section: after a
+          30svh rest it holds while the shared Footer rises over it, capped at this page's Footer.
         */}
-        <PinnedSection limitCoverTo="main:has(#about-presence) + footer" hold="var(--op-hold, 30svh)">
-          <OurProcess />
+        <PinnedSection limitCoverTo="main:has(#about-presence) + footer" hold="30svh">
+          <WorkProcess idPrefix="about-work-process" />
         </PinnedSection>
       </main>
       {/* The shared combined Footer (Final CTA + footer) replaces FinalCta + SiteFooter. */}

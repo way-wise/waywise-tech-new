@@ -68,7 +68,27 @@ export const homeHero = {
  * They are per-project facts with placeholder values, so they belong in each project once real
  * project data exists. Image sizes are the exported files' pixel sizes.
  */
-export const homeOurWork = {
+/** One Our Work card. */
+export type OurWorkProject = {
+  number: string;
+  title: string;
+  image: { src: string; width: number; height: number; alt: string };
+  client: { name: string; role: string; photo: { src: string; width: number; height: number } };
+};
+
+/** The Our Work section's content (components/sections/OurWork.tsx); `action` is optional. */
+export type OurWorkContent = {
+  eyebrow: string;
+  heading: { first: string; accent: string; second: string };
+  description: string;
+  action?: { label: string; href: string };
+  industryLabel: string;
+  summary: string;
+  details: { label: string; value: string }[];
+  projects: OurWorkProject[];
+};
+
+export const homeOurWork: OurWorkContent = {
   eyebrow: "OUR WORK",
   /** `accent` ends the first line in red; the whole `second` line is red. */
   heading: {

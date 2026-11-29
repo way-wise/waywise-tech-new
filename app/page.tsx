@@ -4,7 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { SecurityProtection } from "@/components/home/SecurityProtection";
 import { WorkProcess } from "@/components/sections/WorkProcess";
 import { Industries } from "@/components/sections/industries/Industries";
-import { OurWork } from "@/components/home/OurWork";
+import { OurWork } from "@/components/sections/OurWork";
 import { PinnedSection } from "@/components/motion/PinnedSection";
 import { Services } from "@/components/sections/Services";
 import { Footer } from "@/components/layout/Footer";
@@ -36,7 +36,8 @@ export default function Home() {
         */}
         <PinnedSection hold="30svh">
           {/* 2026-11-16 redesign: one 1920x942 frame, Homepage-only card copy. */}
-          <Services services={homeServiceCards} />
+          {/* No header button since 2026-11-29 (owner). */}
+          <Services services={homeServiceCards} action={null} />
         </PinnedSection>
         {/* 2026-11-16 redesign (three cards in view, no Phase cards); hold as above, for Our Work. */}
         <PinnedSection hold="30svh">
