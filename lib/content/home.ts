@@ -72,8 +72,15 @@ export const homeHero = {
 export type OurWorkProject = {
   number: string;
   title: string;
+  industryLabel?: string;
+  summary?: string;
+  details?: { label: string; value: string }[];
   image: { src: string; width: number; height: number; alt: string };
-  client: { name: string; role: string; photo: { src: string; width: number; height: number } };
+  client: {
+    name: string;
+    role: string;
+    photo: { src: string; width: number; height: number };
+  };
 };
 
 /** The Our Work section's content (components/sections/OurWork.tsx); `action` is optional. */
@@ -98,88 +105,176 @@ export const homeOurWork: OurWorkContent = {
   },
   description:
     "Discover some of the websites, apps, software solutions and AI-driven systems we built to solve complex operational challenges.",
-  action: { label: "View All Case Studies", href: "/our-work" },
+  action: { label: "Explore Our Work", href: "/our-work" },
   industryLabel: "Industry",
   summary:
     "Our team of 10 highly skilled engineers excels in delivering innovative solutions.",
   details: [
     { label: "Project Scope", value: "Website Development" },
-    { label: "Project Duration", value: "3 Month" },
+    { label: "Project Duration", value: "3 Months" },
   ],
   projects: [
     {
       number: "01",
-      title: "Laravel Backend System",
+      industryLabel: "Healthcare",
+      title: "Custom Medical Inventory Management System",
+      summary:
+        "We developed custom software for managing medical inventory and claims, simplifying daily operations and improving efficiency.",
+      details: [
+        { label: "Project Scope", value: "Custom Software Development" },
+        { label: "Project Duration", value: "3 Months" },
+      ],
       image: {
-        src: assets.workLaravelBackend,
+        src: assets.homeWorkCard1,
         width: 1367,
         height: 910,
-        alt: "Laptop on a blue chair showing a medical website",
+        alt: "Custom Medical Inventory Management System preview",
       },
       client: {
-        name: "Marvin McKinney",
-        role: "Nursing Assistant",
+        name: "Valeriya Zhilko",
+        role: "Owner | Medical Equipment & Software Business",
         photo: { src: assets.workClient1, width: 84, height: 84 },
       },
     },
     {
       number: "02",
-      title: "Landing Page Dev Work",
+      industryLabel: "Home Technicians & Repair Vendors",
+      title: "Custom Heavy Equipment Rental Management SaaS",
+      summary:
+        "Our team developed a custom rental management SaaS with booking, scheduling, and AI tools to simplify operations and reduce costs.",
+      details: [
+        { label: "Project Scope", value: "Custom SaaS Software" },
+        { label: "Project Duration", value: "3 Months" },
+      ],
       image: {
-        src: assets.workLandingPage,
+        src: assets.homeWorkCard2,
         width: 1367,
         height: 910,
-        alt: "Laptop in a spotlight showing a dark green landing page",
+        alt: "Custom Heavy Equipment Rental Management SaaS preview",
       },
       client: {
-        name: "Brooklyn Simmons",
-        role: "Web Designer",
+        name: "Lupe Gomez",
+        role: "Owner | Calgrove Equipment Rentals",
         photo: { src: assets.workClient2, width: 84, height: 84 },
       },
     },
     {
       number: "03",
-      title: "Online Store Launch",
+      industryLabel: "Law Firms & Legal",
+      title: "Custom Legal Case Management SaaS Platform",
+      summary:
+        "A custom website and case management system designed to simplify client, case, and employee management in one place.",
+      details: [
+        {
+          label: "Project Scope",
+          value: "Custom Legal SaaS Software with Website",
+        },
+        { label: "Project Duration", value: "3 Months" },
+      ],
       image: {
-        src: assets.workOnlineStore,
+        src: assets.homeWorkCard3,
         width: 1367,
         height: 910,
-        alt: "Laptop on a stone surface showing a furniture store",
+        alt: "Custom Legal Case Management SaaS Platform preview",
       },
       client: {
-        name: "Bessie Cooper",
-        role: "Marketing Coordinator",
+        name: "Roger Doumanian",
+        role: "Attorney",
         photo: { src: assets.workClient3, width: 84, height: 84 },
       },
     },
     {
       number: "04",
-      title: "React Dashboard Panel",
+      industryLabel: "Law Firms & Legal",
+      title:
+        "Medical Provider Directory & Personal Injury Case Coordination Platform",
+      summary:
+        "A digital platform connecting doctors, attorneys, and patients to simplify provider searches and personal injury case coordination.",
+      details: [
+        { label: "Project Scope", value: "Custom Software Development" },
+        { label: "Project Duration", value: "3 Months" },
+      ],
       image: {
-        src: assets.workReactDashboard,
+        src: assets.homeWorkCard4,
         width: 1367,
         height: 900,
-        alt: "Tablet showing a medical dashboard on a pastel background",
+        alt: "Medical Provider Directory & Personal Injury Case Coordination Platform preview",
       },
       client: {
-        name: "Ronald Richards",
-        role: "Medical Assistant",
+        name: "Jean-Paul & Nikki Kinsella",
+        role: "Founders | Doctors for Accidents",
         photo: { src: assets.workClient4, width: 84, height: 84 },
       },
     },
     {
       number: "05",
-      title: "Mobile App UI Design",
+      industryLabel: "Law Firms & Legal",
+      title: "Law Firm Website, SEO & Case Management SaaS",
+      summary:
+        "A complete digital solution combining website development, SEO, and case management to support law firm growth.",
+      details: [
+        {
+          label: "Project Scope",
+          value: "SaaS Software, Website Development & SEO",
+        },
+        { label: "Project Duration", value: "On Going" },
+      ],
       image: {
-        src: assets.workMobileApp,
+        src: assets.homeWorkCard5,
         width: 1367,
         height: 900,
-        alt: "Hand holding a phone showing a medical appointment app",
+        alt: "Law Firm Website, SEO & Case Management SaaS preview",
       },
       client: {
-        name: "Esther Howard",
-        role: "President of Sales",
+        name: "Michael D. Finley",
+        role: "Family Law & Divorce Attorney",
         photo: { src: assets.workClient5, width: 84, height: 84 },
+      },
+    },
+    {
+      number: "06",
+      industryLabel: "Law Firms & Legal",
+      title: "Custom Bankruptcy Case & Law Office Management System",
+      summary:
+        "Our team replaced the client's outdated software with a custom management system to simplify bankruptcy cases, client records, and daily law office operations.",
+      details: [
+        { label: "Project Scope", value: "Custom Case Management Software" },
+        { label: "Project Duration", value: "3 Months" },
+      ],
+      image: {
+        // Placeholder until card6.png is added to public/images/our-work/home-cards/
+        src: assets.homeWorkCard6,
+        width: 1367,
+        height: 900,
+        alt: "Custom Bankruptcy Case & Law Office Management System preview",
+      },
+      client: {
+        name: "David H. Chung",
+        role: "Bankruptcy Attorney",
+        photo: { src: assets.workClient1, width: 84, height: 84 },
+      },
+    },
+    {
+      number: "07",
+      industryLabel: "Law Firms & Legal",
+      title: "Personal Injury Law Firm Website & Case Management Portal",
+      summary:
+        "We developed a modern website and custom case management portal to simplify client management, case tracking, and daily law firm operations.",
+      details: [
+        { label: "Project Scope", value: "Website & Case Management Portal" },
+        { label: "Project Duration", value: "3 Months" },
+      ],
+      image: {
+        // Placeholder until card7.png is added to public/images/our-work/home-cards/
+        src: assets.homeWorkCard7,
+        width: 1367,
+        height: 900,
+        alt: "Personal Injury Law Firm Website & Case Management Portal preview",
+      },
+      client: {
+        name: "Motaz Gerges",
+        role: "Personal Injury Attorney",
+        photo: { src: assets.workClient2, width: 84, height: 84 },
       },
     },
   ],
@@ -379,9 +474,9 @@ export const homeClientTestimonials = {
   items: [
     {
       id: "doctors-for-accidents",
-      headline: "Complete Healthcare SaaS Platform",
+      headline: "Outstanding Experience",
       quote:
-        "We built a complete software platform that helps doctors, attorneys, and patients work together in one place. doctorsforaccidents.com",
+        "“Way Wise Tech delivered an excellent healthcare SaaS platform. Their team was professional, responsive, and easy to work with. We highly recommend them!”",
       name: "Jean-Paul & Nikki Kinsella",
       role: "Founders | Doctors for Accidents",
       location: "Santa Clarita, California",
@@ -394,139 +489,67 @@ export const homeClientTestimonials = {
       },
     },
     {
-      id: "ak-prints",
-      // PLACEHOLDER: replace with real quote, role, location and photo.
-      headline: "AK Prints",
+      id: "motaz-gerges",
+      headline: "Reliable & Professional Team",
       quote:
-        "“The team took time to understand our goals and turned a complex workflow into a fast, intuitive ordering experience. We always knew what was happening next.”",
-      name: "AK Prints",
-      role: "Client | AK Prints",
-      location: "United States",
+        "“Working with them was an amazing experience. Thanks for the great website and case management system and earned my highest recommendation!”",
+      name: "Motaz Gerges",
+      role: "Personal Injury Attorney",
+      location: "Los Angeles County, California",
       rating: 5,
       image: {
         src: assets.workClient2,
         width: 84,
         height: 84,
-        alt: "Portrait of AK Prints client",
+        alt: "Portrait of Motaz Gerges",
       },
     },
     {
-      id: "corepromed",
-      // PLACEHOLDER: replace with real quote, role, location and photo.
-      headline: "CoreProMed",
+      id: "david-chung",
+      headline: "A Team Worth Recommending",
       quote:
-        "“From the first workshop to the final handoff, communication was clear and thoughtful. Their attention to detail made the whole experience feel effortless.”",
-      name: "CoreProMed",
-      role: "Client | CoreProMed",
-      location: "United States",
+        "“They delivered a Law related solution that truly improved our workflow. Their expertise and support made all the difference. Really, an amazing team to work with!”",
+      name: "David H. Chung",
+      role: "Bankruptcy Attorney",
+      location: "Burbank, CA",
       rating: 5,
       image: {
         src: assets.workClient3,
         width: 84,
         height: 84,
-        alt: "Portrait of CoreProMed client",
+        alt: "Portrait of David H. Chung",
       },
     },
     {
-      id: "coreally-claims-rcm",
-      // PLACEHOLDER: replace with real quote, role, location and photo.
-      headline: "CoreAlly Claims/RCM Portal",
+      id: "valeriya-zhilko",
+      headline: "Exceptional Service & Support",
       quote:
-        "“They brought fresh thinking to every challenge and stayed with us after launch. It felt like a true partnership, not just another software project.”",
-      name: "CoreAlly",
-      role: "Client | CoreAlly Claims/RCM Portal",
-      location: "United States",
+        "“Way Wise Tech understood our business needs and delivered solutions that made a real difference. A dedicated team I’m happy to recommend!”",
+      name: "Valeriya Zhilko",
+      role: "Owner | Medical Equipment & Software Business",
+      location: "Newhall, CA",
       rating: 5,
       image: {
         src: assets.workClient4,
         width: 84,
         height: 84,
-        alt: "Portrait of CoreAlly client",
+        alt: "Portrait of Valeriya Zhilko",
       },
     },
     {
-      id: "calgrove-rentals",
-      // PLACEHOLDER: replace with real quote, role, location and photo.
-      headline: "Calgrove Rentals",
+      id: "lupe-gomez",
+      headline: "Quality Work, Great Experience",
       quote:
-        "“Way Wise Tech modernized our digital presence and simplified how customers browse and book with us online.”",
-      name: "Calgrove Rentals",
-      role: "Client | Calgrove Rentals",
-      location: "California, USA",
+        "“Way Wise Tech made managing our rental business easier with a solution built around our needs. Great team, great results, and highly recommended!”",
+      name: "Lupe Gomez",
+      role: "Owner | Calgrove Equipment Rentals",
+      location: "San Fernando, California",
       rating: 5,
       image: {
         src: assets.workClient5,
         width: 84,
         height: 84,
-        alt: "Portrait of Calgrove Rentals client",
-      },
-    },
-    {
-      id: "roger-doumanian",
-      // PLACEHOLDER: replace with real quote, role, location and photo.
-      headline: "Roger Doumanian, Attorney at Law",
-      quote:
-        "“Professional, responsive, and deeply knowledgeable. They delivered a clean, trustworthy web experience tailored to our legal practice.”",
-      name: "Roger Doumanian",
-      role: "Attorney at Law",
-      location: "California, USA",
-      rating: 5,
-      image: {
-        src: assets.workClient1,
-        width: 84,
-        height: 84,
-        alt: "Portrait of Roger Doumanian",
-      },
-    },
-    {
-      id: "filewyse",
-      // PLACEHOLDER: replace with real quote, role, location and photo.
-      headline: "FileWyse",
-      quote:
-        "“They helped us turn a complex document workflow into a streamlined, dependable platform our team uses every day.”",
-      name: "FileWyse",
-      role: "Client | FileWyse",
-      location: "United States",
-      rating: 5,
-      image: {
-        src: assets.workClient2,
-        width: 84,
-        height: 84,
-        alt: "Portrait of FileWyse client",
-      },
-    },
-    {
-      id: "michael-danis-finlay",
-      // PLACEHOLDER: replace with real quote, role, location and photo.
-      headline: "Michael Danis Finlay",
-      quote:
-        "“Clear communication, reliable engineering, and thoughtful design from start to finish.”",
-      name: "Michael Danis Finlay",
-      role: "Client",
-      location: "United States",
-      rating: 5,
-      image: {
-        src: assets.workClient3,
-        width: 84,
-        height: 84,
-        alt: "Portrait of Michael Danis Finlay",
-      },
-    },
-    {
-      id: "jpaliaisonsolutions",
-      // PLACEHOLDER: replace with real quote, role, location and photo.
-      headline: "jpaliaisonsolutions",
-      quote:
-        "“A committed team that listened carefully to our business needs and delivered beyond expectations.”",
-      name: "jpaliaisonsolutions",
-      role: "Client | jpaliaisonsolutions",
-      location: "United States",
-      rating: 5,
-      image: {
-        src: assets.workClient4,
-        width: 84,
-        height: 84,
-        alt: "Portrait of jpaliaisonsolutions client",
+        alt: "Portrait of Lupe Gomez",
       },
     },
   ] satisfies HomeClientTestimonial[],
@@ -535,7 +558,11 @@ export const homeClientTestimonials = {
     { value: "6+", label: "Industries", icon: "building" },
     { value: "98%", label: "Client Satisfaction", icon: "star" },
     { value: "2x", label: "Avg. Online Growth", icon: "growth" },
-  ] satisfies { value: string; label: string; icon: "users" | "building" | "star" | "growth" }[],
+  ] satisfies {
+    value: string;
+    label: string;
+    icon: "users" | "building" | "star" | "growth";
+  }[],
 };
 
 export type WorkProcessIcon =
@@ -561,63 +588,71 @@ export type WorkProcessStep = {
 export const homeWorkProcess = {
   eyebrow: "Our Work Process",
   heading: {
-    first: "A Simple Process for",
-    accent: "Successful Projects",
+    first: "From First Idea to",
+    accent: "Successful Launch",
   },
   description:
-    "A clear and structured process to turn your idea into a successful solution, from start to long-term support.",
+    "A collaborative process transforming your ideas into reliable digital solutions, from discovery to ongoing support.",
   center: {
-    leftLabel: "You",
-    middleLabel: "YOUR PROJECT",
+    leftLabel: "Your Ideas",
+    middleLabel: "WORKING TOGETHER",
     rightLabel: "Way Wise Tech",
   },
   steps: [
     {
       number: "01",
-      title: "Onboarding",
-      description: "We get to know your business, goals, and requirements.",
+      title: "Discovery & Consultation",
+      description:
+        "Understanding your business goals, vision, challenges, and project needs.",
       icon: "onboarding",
     },
     {
       number: "02",
-      title: "Detailed Client Brief",
-      description: "We gather the details needed to define your project scope.",
+      title: "Requirements & Planning",
+      description:
+        "Defining project scope, features, timelines, and technical requirements.",
       icon: "brief",
     },
     {
       number: "03",
-      title: "Preliminary Roadmap",
-      description: "We outline the project plan, timeline, and best approach.",
+      title: "Solution Architecture",
+      description:
+        "Designing system architecture, selecting technologies, and planning integrations.",
       icon: "roadmap",
     },
     {
       number: "04",
-      title: "Contract Management",
-      description: "We finalize the agreement, scope, and deliverables.",
+      title: "Proposal & Agreement",
+      description:
+        "Finalizing project costs, deliverables, timelines, and terms of engagement.",
       icon: "contract",
     },
     {
       number: "05",
-      title: "Communication Setup",
-      description: "We set up channels to keep you connected and updated.",
+      title: "Development & Integration",
+      description:
+        "Building core features and integrating APIs and essential services.",
       icon: "communication",
     },
     {
       number: "06",
-      title: "Documentation & Setup",
-      description: "We organize project files, access, and documentation.",
+      title: "Quality Assurance & Testing",
+      description:
+        "Testing functionality, performance, usability, and security to ensure quality.",
       icon: "documentation",
     },
     {
       number: "07",
-      title: "Periodic Reviews",
-      description: "We review progress, collect feedback, and refine our work.",
+      title: "Deployment & Launch",
+      description:
+        "Preparing production environments and deploying your completed solution.",
       icon: "reviews",
     },
     {
       number: "08",
-      title: "Meeting & Ongoing Support",
-      description: "We deliver, review, and provide ongoing support as needed.",
+      title: "Maintenance & Support",
+      description:
+        "Providing ongoing technical support, updates, monitoring, and improvements.",
       icon: "support",
     },
   ] satisfies WorkProcessStep[],
@@ -644,40 +679,44 @@ export type SecurityCardItem = {
 export const homeSecurity = {
   eyebrow: "Security & Data Protection",
   heading: {
-    first: "Your Data is",
-    accent: "Safe with Us",
+    first: "Your Data. Our Priority.",
+    accent: "Your Trust.",
   },
   description:
-    "We follow strong security practices and industry standards to keep your business and client data private, secure, and protected at all times.",
+    "We protect your data and privacy through secure development, controlled access, and reliable security practices across our digital solutions.",
   cards: [
     {
       title: "Data Encryption",
-      description: "Your data encrypted in transit and at rest.",
+      description: "Protecting sensitive information through encryption.",
       icon: "lock",
     },
     {
-      title: "Secure Access Control",
-      description: "Role-based access with multi-factor login.",
+      title: "Access Management",
+      description: "Restricting system and data access to authorized users.",
       icon: "access",
     },
     {
-      title: "Secure Servers",
-      description: "Hosted on trusted, enterprise-grade cloud.",
+      title: "Secure Infrastructure",
+      description:
+        "Applying security-focused configurations to hosting and server environments.",
       icon: "server",
     },
     {
-      title: "Data Backup",
-      description: "Automated backups to prevent data loss.",
+      title: "Data Backup & Recovery",
+      description:
+        "Maintaining data availability through reliable backup and recovery processes.",
       icon: "backup",
     },
     {
-      title: "NDA Ready",
-      description: "We sign a NDA to keep your data confidential.",
+      title: "Client Confidentiality",
+      description:
+        "Respecting client privacy and protecting confidential project information.",
       icon: "nda",
     },
     {
       title: "Security Monitoring",
-      description: "Continuous monitoring to detect and stop threats.",
+      description:
+        "Monitoring system activity and conducting regular security checks.",
       icon: "shield",
     },
   ] satisfies SecurityCardItem[],

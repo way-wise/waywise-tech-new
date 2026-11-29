@@ -60,7 +60,7 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
 function Card({ card, isClone }: { card: ProjectCard; isClone: boolean }) {
   return (
     <li
-      className="w(--card) shrink-0 snap-start"
+      className="w-(--card) shrink-0 snap-start"
       aria-hidden={isClone || undefined}
     >
       <article className="group relative aspect-504/616 w-full overflow-hidden rounded-[10px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]">
