@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { Container } from "@/components/ui/Container";
@@ -80,7 +81,7 @@ export function PortfolioProjects() {
           <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:mt-[calc(var(--u)*41)] lg:grid-cols-3 lg:gap-x-[calc(var(--u)*24)] lg:gap-y-[calc(var(--u)*25)]">
             {shown.map((project, index) => (
               <li key={project.id} style={revealOrder(5 + (index % 3))} className="ww-rise">
-                <article className="flex h-full flex-col overflow-hidden rounded-xl bg-white">
+                <article className="relative flex h-full flex-col overflow-hidden rounded-xl bg-white transition-[translate,box-shadow] duration-300 ease-out focus-within:shadow-[0_8px_20px_rgba(35,31,32,0.1)] hover:shadow-[0_8px_20px_rgba(35,31,32,0.1)] motion-safe:focus-within:-translate-y-1 motion-safe:hover:-translate-y-1">
                   <div className="relative aspect-[504/360] overflow-hidden">
                     <AssetImage
                       src={project.image.src}
@@ -101,7 +102,12 @@ export function PortfolioProjects() {
                       ))}
                     </ul>
                     <h3 className="mt-3 text-[24px] leading-[1.25] font-semibold text-ink lg:mt-[calc(var(--u)*14)] lg:text-[max(20px,calc(var(--u)*28))]">
-                      {project.title}
+                      <Link
+                        href="/case-study"
+                        className="outline-none transition-colors hover:text-brand after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-ink"
+                      >
+                        {project.title}
+                      </Link>
                     </h3>
                     <p className="mt-2 text-[16px] leading-[1.5] text-ink-muted lg:mt-[calc(var(--u)*10)] lg:text-[max(15px,calc(var(--u)*20))]">
                       {project.description}

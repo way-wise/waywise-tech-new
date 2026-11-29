@@ -57,11 +57,11 @@ function Icon({ name }: { name: ReasonIcon }) {
  * columns, the 53.5px heading broken as drawn (the red part's first word on line 1), a 659×272
  * image card (cover, 13px corners, a 1px warm outline), then four 768×223 cards 40px below, 25px apart.
  */
-export function WhyChooseUs({ eyebrow, heading, description, image, reasons }: WhyChooseUsContent) {
+export function WhyChooseUs({ id, eyebrow, heading, description, image, reasons }: WhyChooseUsContent & { id?: string }) {
   // The red part's first word ends line 1 ("Designs That Make a Real / Difference"), as drawn.
   const [accentFirst, ...accentRest] = heading.second.split(" ");
   return (
-    <section aria-labelledby="why-choose-us-heading" className="bg-[#f4f0e9]">
+    <section id={id} aria-labelledby="why-choose-us-heading" className="bg-[#f4f0e9]">
       <Container className="py-12 md:py-16 lg:pt-[clamp(48px,4.063vw,78px)] lg:pb-[clamp(48px,4.167vw,80px)]">
         <Reveal
           each

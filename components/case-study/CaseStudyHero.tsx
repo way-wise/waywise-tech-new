@@ -53,9 +53,9 @@ export function CaseStudyHero() {
 
   return (
     <section aria-labelledby="case-study-hero-heading" className="relative">
-      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#f9e9d0]">
+      <div className="relative flex min-h-[calc(100svh-88px)] flex-col overflow-hidden bg-[#f9e9d0] md:min-h-[calc(100svh-100px)] lg:min-h-[calc(100svh-130px)]">
         <div className="absolute inset-0 hidden lg:block">
-          <AssetImage src={image.src} alt={image.alt} sizes="100vw" priority className="object-cover" />
+          <AssetImage src={image.src} alt={image.alt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
           <div aria-hidden="true" className={`absolute inset-0 ${leftWash}`} />
         </div>
 
@@ -122,7 +122,7 @@ export function CaseStudyHero() {
 
         {/* Below lg: the whole artwork, centred in its box with no crop or zoom, top edge faded. */}
         <div className="relative aspect-[7/5] [mask-image:linear-gradient(to_bottom,transparent,black_48px)] md:aspect-[19/10] lg:hidden">
-          <AssetImage src={image.src} alt={image.alt} sizes="100vw" className="object-contain" />
+          <AssetImage src={image.src} alt={image.alt} sizes="(max-width: 1023px) 100vw, 1px" priority className="object-contain" />
         </div>
       </div>
 

@@ -215,7 +215,7 @@ export const assets = {
   techHtml5: "/images/case%20study/tech/html5.svg", // HTML5 shield (Devicon), 128x128
   techCss3: "/images/case%20study/tech/css3.svg", // CSS3 shield (Devicon), 128x128
   techJavascript: "/images/case%20study/tech/javascript.svg", // JS logo (logo.js), 630x630
-  techWordpress: "/images/case%20study/tech/wordpress.svg", // WordPress W mark, blue #21759b
+  techWordpress: "/images/case%20study/tech/Laravel.png", // WordPress W mark, blue #21759b
   techPhp: "/images/case%20study/tech/php.svg", // PHP logo (php.net), 711x384
   techMysql: "/images/case%20study/tech/mysql.svg", // MySQL dolphin (Devicon), 128x128
   techAws: "/images/case%20study/tech/aws.svg", // AWS wordmark and smile (Devicon), 128x128
