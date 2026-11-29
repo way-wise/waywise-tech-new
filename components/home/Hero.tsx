@@ -2,6 +2,7 @@ import { AssetImage } from "@/components/ui/AssetImage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { assets } from "@/lib/assets";
 import { homeHero } from "@/lib/content/home";
+import "./hero-head.css";
 
 const { eyebrow, heading, description, primaryAction, secondaryAction, features } = homeHero;
 
@@ -116,10 +117,10 @@ export function Hero() {
           <div
             className="grid aspect-[760/562] w-full grid-cols-[440fr_300fr] grid-rows-2 gap-x-[2.63%] gap-y-[3.56%]" //3 images 
           >
-            {images.map((image) => (
+            {images.map((image, index) => (
               <div
                 key={image.alt}
-                className={`${imageEnter} relative overflow-hidden rounded-2xl ${image.className}`}
+                className={`${imageEnter} relative overflow-hidden rounded-2xl ${image.className} ${index === 0 ? "@container-[size]" : ""}`}
               >
                 <AssetImage
                   src={image.src}
@@ -128,6 +129,22 @@ export function Hero() {
                   priority={image.priority}
                   className="object-cover"
                 />
+                {index === 0 && (
+                  /*
+                    The animated head (hero-head.css). This box repeats object-cover for the 880x1124
+                    photo (as wide as the larger of the tile width and the tile height x 880/1124,
+                    centred), so the cut-out stays exactly over the head at x 186, y 252, 517px wide
+                    in the file, whatever the tile's crop.
+                  */
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 left-1/2 aspect-[880/1124] w-[max(100cqw,calc(100cqh*880/1124))] -translate-x-1/2 -translate-y-1/2"
+                  >
+                    <div className="hero-head absolute top-[22.42%] left-[21.136%] aspect-[259/280] w-[58.75%]">
+                      <AssetImage src={assets.heroAiHead} alt="" sizes="(min-width: 1024px) 14vw, 34vw" priority className="object-contain" />
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>

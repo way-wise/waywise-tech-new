@@ -109,9 +109,9 @@ export const navBrandCard = {
  * "View All Services" button.
  */
 export const primaryNav: NavItem[] = [
-  { label: "Company", href: "#", menu: companyMenu },
-  { label: "Services", href: "#", menu: servicesMenu },
-  { label: "Industries", href: "#", menu: industriesMenu },
+  { label: "Company", href: "/about", menu: companyMenu },
+  { label: "Services", href: "/services", menu: servicesMenu },
+  { label: "Industries", href: "/industries", menu: industriesMenu },
   { label: "Our Work", href: "/our-work",},
   { label: "Contact", href: "/contact" },
 ];

@@ -282,7 +282,7 @@ export function ClientTestimonials() {
                   key={item.id}
                   className="flex w-[calc((100%-(var(--cols)-1)*var(--gap))/var(--cols))] shrink-0 flex-col justify-between"
                 >
-                  <div className="flex-1 rounded-[10px] border border-black/6 bg-white p-6 shadow-[0_2px_10px_rgba(13,29,68,0.04)] transition-colors duration-300 ease-out hover:bg-[#F3D0CC] sm:p-7">
+                  <div className="flex-1 rounded-[10px] border border-black/6 bg-white p-6 shadow-[0_2px_10px_rgba(13,29,68,0.04)] transition-colors duration-300 ease-out hover:border-brand sm:p-7">
                     <StarRating rating={item.rating} />
                     <h4 className="mt-4 text-[20px] leading-6.5 font-semibold text-navy">
                       {item.headline}

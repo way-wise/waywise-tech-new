@@ -118,8 +118,8 @@ export function ContactForm() {
       className={`bg-[#f4f0e9] ${unit}`}
     >
       <Container className="py-12 md:py-16 xl:py-[calc(var(--u)*65)]">
-        {/* The cards keep their own heights, as drawn (806 and 812px at 1920). */}
-        <div className="grid gap-6 xl:max-w-[calc(var(--u)*1520)] xl:grid-cols-[minmax(0,820fr)_minmax(0,660fr)] xl:items-start xl:gap-[calc(var(--u)*40)]">
+        {/* Side by side from xl, both cards share one height (owner, 2026-11-29): the taller sets it. */}
+        <div className="grid gap-6 xl:max-w-[calc(var(--u)*1520)] xl:grid-cols-[minmax(0,820fr)_minmax(0,660fr)] xl:items-stretch xl:gap-[calc(var(--u)*40)]">
           {/* Form card. Visual only: there is no form backend, so nothing typed here is sent. */}
           <Reveal
             each
@@ -130,7 +130,7 @@ export function ContactForm() {
             </SectionEyebrow>
             <h2
               id="contact-message-heading"
-              className="mt-3 text-[clamp(26px,7vw,36px)] lg:text-[clamp(32px,2.1875vw,42px)] leading-[1.2083] font-semibold tracking-[-0.02em] text-navy xl:mt-[calc(var(--u)*9.25)]"
+              className="mt-3 text-[clamp(26px,7vw,36px)] lg:text-[clamp(30px,1.979vw,38px)] leading-[1.2083] font-semibold tracking-[-0.02em] text-navy xl:mt-[calc(var(--u)*9.25)]"
             >
               <MaskLine order={1}>
                 {heading.first} <span className="text-brand">{heading.second}</span>
@@ -168,9 +168,9 @@ export function ContactForm() {
             </SectionEyebrow>
             <h2
               id="contact-offices-heading"
-              className="mt-3 text-[clamp(26px,7vw,36px)] lg:text-[clamp(32px,2.1875vw,42px)] leading-[1.2083] font-semibold tracking-[-0.02em] text-navy xl:mt-[calc(var(--u)*13.25)] min-[1360px]:whitespace-nowrap"
+              className="mt-3 text-[clamp(26px,7vw,36px)] lg:text-[clamp(30px,1.979vw,38px)] leading-[1.2083] font-semibold tracking-[-0.02em] text-navy xl:mt-[calc(var(--u)*13.25)] min-[1516px]:whitespace-nowrap"
             >
-              {/* One line from 1360px (as drawn at 1920; below that its 28px minimum would not fit), wrapping naturally on narrower cards. */}
+              {/* One line from 1516px (38px at 1920, scaling with the card; below that its 30px minimum would not fit), wrapping naturally on narrower cards. */}
               <MaskLine order={1}>
                 {offices.heading.first}{" "}
                 <span className="text-brand">{`${offices.heading.accent} ${offices.heading.second}`}</span>

@@ -5,6 +5,7 @@ export const assets = {
   pdfIcon: "/images/pdf-icon.svg",
   heroBackground: "/images/hero-background.png",
   heroAi: "/images/hero-ai.png",
+  heroAiHead: "/images/hero-ai-head.png", // 259x280 cut-out of the head in hero-ai.png, transparent (owner, 2026-11-29)
   heroStrategy: "/images/hero-strategy.png",
   heroDashboard: "/images/hero-dashboard.png",
   // Homepage Mission & Vision (2026-11-16 redesign): 1500x863 RGBA, shown whole at 750x431.5 at 1920;
@@ -168,7 +169,7 @@ export const assets = {
   // Contact Us page Hero: handshake artwork with its own left fade, 3840x1614.
   contactHero: "/images/contact%20us/contact.png",
   // Contact Us "Client Overview" image, 1500x545 (2x its 750px frame), rounded corners in the file.
-  contactClientOverview: "/images/contact%20us/client%20overview.png",
+  contactClientOverview: "/images/contact%20us/client-overview-team.png", // 751x211, rounded corners in the file (owner, 2026-11-29)
   // Contact Us "Have a Project Idea?" world map with its sky background and three office pins,
   // 3840x2160 (2x its 1920x1080 section). The pin labels are part of the file.
   contactMap: "/images/contact%20us/map.png",
