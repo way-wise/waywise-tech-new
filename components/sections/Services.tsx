@@ -39,8 +39,8 @@ const s = {
 type ServicesProps = {
   /** The cards to show. Defaults to the six featured cards. */
   services?: typeof serviceCards;
-  /** The header button. Defaults to the Homepage's "View All Services". */
-  action?: { label: string; href: string };
+  /** The header button. Defaults to "View All Services"; `null` shows none (the Homepage, since 2026-11-29). */
+  action?: { label: string; href: string } | null;
 };
 
 export function Services({
@@ -73,13 +73,11 @@ export function Services({
               <p className="text-[18px] leading-[1.45] text-[#626262] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)]">
                 {description}
               </p>
-              <ButtonLink
-                href={action.href}
-                variant="outline"
-                className={s.button}
-              >
-                {action.label}
-              </ButtonLink>
+              {action ? (
+                <ButtonLink href={action.href} variant="outline" className={s.button}>
+                  {action.label}
+                </ButtonLink>
+              ) : null}
             </div>
           </div>
 

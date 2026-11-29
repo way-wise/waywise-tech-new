@@ -302,11 +302,11 @@ export type IndustryShowcaseItem = {
 
 /**
  * The Homepage Industries section's redesign (2026-11-26): per industry, an image card and three
- * phase cards. The header arrows switch industry; Attorney & Lawyers is the only one so far.
+ * phase cards. The header arrows switch industry (five industries; the first, Law Firms & Legal, was "Attorney & Lawyers" until 2026-11-29).
  */
 export const industryShowcase: IndustryShowcaseItem[] = [
   {
-    title: "Attorney & Lawyers",
+    title: "Law Firms & Legal",
     theme: "gold",
     description: "Secure websites and digital tools that help law firms build trust and attract clients.",
     image: {

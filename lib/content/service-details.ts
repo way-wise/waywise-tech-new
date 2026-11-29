@@ -1,5 +1,6 @@
 import { assets } from "@/lib/assets";
 import type { ourProcess } from "@/lib/content/process";
+import { homeOurWork, type OurWorkContent, type OurWorkProject } from "@/lib/content/home";
 
 /*
   Content for the Service Details pages, one entry per service. Every page renders through
@@ -102,6 +103,31 @@ export type ServiceDetails = {
   whyChoose: WhyChooseContent;
   whyChooseUs: WhyChooseUsContent;
   process?: typeof ourProcess;
+  /**
+   * This service's portfolio cards in the Our Work section. Not supplied yet for any service, so
+   * every page falls back to the sample projects in `serviceOurWork`; add each service's own here.
+   */
+  portfolio?: OurWorkProject[];
+};
+
+/**
+ * The Our Work section on the Service Details pages (owner's reference, 2026-11-29): its own heading
+ * and description, no button; the cards are the service's `portfolio`, or these sample projects
+ * (the Homepage's) until each service's are supplied.
+ */
+export const serviceOurWork: OurWorkContent = {
+  ...homeOurWork,
+  eyebrow: "Our Work",
+  heading: { first: "Real Projects.", accent: "Real", second: "Digital Solutions." },
+  description:
+    "Explore some of the websites, apps, and software solutions we've designed and developed for different businesses.",
+  action: undefined,
+};
+
+/** The same section on /services (owner, 2026-11-29), with a "View All Projects" button to /our-work. */
+export const servicesPageOurWork: OurWorkContent = {
+  ...serviceOurWork,
+  action: { label: "View All Projects", href: "/our-work" },
 };
 
 /** Recent Projects, identical on every Service Details page (owner decision). */
