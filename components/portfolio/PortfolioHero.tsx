@@ -21,7 +21,7 @@ const { eyebrow, heading, description, primaryAction, secondaryAction, imageAlt:
  */
 export function PortfolioHero() {
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecdac4]">
+    <section className="relative flex min-h-[calc(100svh-88px)] flex-col overflow-hidden bg-[#ecdac4] md:min-h-[calc(100svh-100px)] lg:min-h-[calc(100svh-130px)]">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage src={assets.portfolioHero} alt={heroImageAlt} sizes="100vw" priority className="object-cover" />
         {/*
