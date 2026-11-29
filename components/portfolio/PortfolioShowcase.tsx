@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { MaskLine } from "@/components/motion/MaskLine";
@@ -37,7 +38,7 @@ const card = (px: number) => `calc(var(--sf-w)*${(px / 513).toFixed(4)})`;
 /** One card as drawn: the image (rounded top corners in the file), two pills, title, description. */
 function ProjectCard({ project }: { project: PortfolioProject }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-[inherit] bg-white">
+    <article className="relative flex flex-col overflow-hidden rounded-[inherit] bg-white">
       <div className="relative aspect-[1026/840]">
         <AssetImage
           src={project.image.src}
@@ -66,7 +67,12 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
           className="leading-[1.25] font-semibold tracking-[-0.005em] text-ink"
           style={{ marginTop: `max(10px, ${card(12)})`, fontSize: `max(20px, ${card(28)})` }}
         >
-          {project.title}
+          <Link
+            href="/case-study"
+            className="outline-none transition-colors hover:text-brand after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-ink"
+          >
+            {project.title}
+          </Link>
         </h3>
         <p
           className="leading-[1.5] text-ink-muted"

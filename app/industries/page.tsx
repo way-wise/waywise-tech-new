@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { ClientLogos } from "@/components/sections/ClientLogos";
+import { Faq } from "@/components/sections/Faq";
 import { PinnedSection } from "@/components/motion/PinnedSection";
 import { IndustriesAtAGlance } from "@/components/industries/IndustriesAtAGlance";
 import { IndustriesHero } from "@/components/industries/IndustriesHero";
 import { IndustriesSolutions } from "@/components/industries/IndustriesSolutions";
 import { IndustriesTrust } from "@/components/sections/IndustriesTrust";
+import { WorkProcess } from "@/components/sections/WorkProcess";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
@@ -24,7 +26,7 @@ export default function IndustriesPage() {
     <>
       {/* The shared Homepage Navbar (floating over the Hero), as on every redesigned page. */}
       <SiteHeader showBanner={false} variant="floating" />
-      <main>
+      <main data-page="industries">
         {/*
           Hero + Client Logo strip standard: one combined section, pinned as one unit, so Industries
           at a Glance rises over both. The Homepage's 100px strip: Hero (842) + strip fill the
@@ -46,12 +48,18 @@ export default function IndustriesPage() {
         <PinnedSection hold="70svh">
           <IndustriesTrust />
         </PinnedSection>
+        <PinnedSection hold="30svh">
+          <WorkProcess />
+        </PinnedSection>
         {/*
           Positioned so it paints over the pinned section above. Like the Homepage Our Work it is
           not pinned: its cards stay stacked while the Footer rises over them.
         */}
         <div className="relative">
           <IndustriesSolutions />
+        </div>
+        <div className="relative z-10">
+          <Faq />
         </div>
       </main>
       {/*

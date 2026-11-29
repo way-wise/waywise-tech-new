@@ -14,7 +14,7 @@ export const howWeWorkMetadata = {
 
 export const howWeWorkHero = {
   eyebrow: "Our Process",
-  heading: "How We Works",
+  heading: "How We Work",
   description:
     "A simple, clear, and collaborative process that turns your idea into a successful digital solution.",
   primaryAction: { label: "Start Your Project", href: "/contact#contact-form" },
@@ -58,7 +58,8 @@ export const howWeWorkWhyItWorks: WhyChooseUsContent = {
     },
     {
       title: ["Reliable Support", ""],
-      description: "We stay with you even after launch to ensure long-term success.",
+      description:
+        "We stay with you even after launch to ensure long-term success.",
       icon: "chat-check",
       tone: "#cef3e4",
     },

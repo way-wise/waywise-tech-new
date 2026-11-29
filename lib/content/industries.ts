@@ -121,40 +121,133 @@ export const footerIndustries = [
  * as written in its reference. Moved out of the component unchanged; layout and animation stay there.
  */
 export const industriesAtAGlanceSection = {
-  eyebrow: "Industries at a Glance",
+  eyebrow: "Industry We Serve",
   /** The first line is ink; the second is the red `accent`. */
-  heading: { first: "Digital Solutions for", accent: "All Types of Businesses" },
+  heading: { first: "Digital Solutions for", accent: "Every Industry" },
   description:
-    "From local businesses to global brands, we design websites, apps, and digital products for a wide range of industries.",
+    "We recognize that each business is unique. Our team creates digital solutions tailored to your industry's needs.",
+  action: { label: "View All Industries", href: "/industries" },
 };
 
-/** The Industries page "Industries at a Glance" cards, in the design's order (left to right, top to bottom). */
-export const industriesAtAGlance = [
+export type IndustryAtAGlanceCard = {
+  title: string;
+  description: string;
+  image: { src: string; width: number; height: number; alt: string };
+  qr: {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+    caption: { title: string; text: string };
+  };
+  action: { label: string; href: string };
+  /** Bottom gradient fade colour as space-separated RGB channels. */
+  fade: string;
+};
+
+/**
+ * The Industries page "Industries at a Glance" 5 cards (top row: 3 cards, bottom row: 2 cards).
+ */
+export const industriesAtAGlance: IndustryAtAGlanceCard[] = [
   {
-    title: "Law Firms",
+    title: "Attorney & Lawyers",
     description:
-      "Professional, trustworthy designs that win clients and grow your brand.",
-    image: assets.industryLawFirm,
-    alt: "Two lawyers shaking hands across a desk with a gavel, scales of justice and signed documents",
+      "Websites and digital tools that help law firms build trust and attract clients.",
+    image: {
+      src: assets.industryAttorney,
+      width: 457,
+      height: 530,
+      alt: "Barrister in a black gown holding a scroll and a law book",
+    },
+    qr: {
+      src: assets.industryAttorneyQr,
+      width: 78,
+      height: 78,
+      alt: "QR code: scan to explore our legal solutions",
+      caption: { title: "Scan to explore", text: "Our Legal Solutions" },
+    },
+    action: { label: "Contact for Price", href: "/contact#contact-form" },
+    fade: "134 100 45",
   },
   {
-    title: "Healthcare",
+    title: "Doctor, Dentist & Healthcare Professionals",
     description:
-      "Clean and easy-to-use designs for doctors, clinics, hospitals and healthcare providers.",
-    image: assets.industryHealthcare,
-    alt: "Smiling team of doctors and nurses in scrubs and white coats in a clinic",
+      "Build patient trust, simplify appointments, and grow your healthcare practice.",
+    image: {
+      src: assets.industryDoctorShowcase,
+      width: 457,
+      height: 530,
+      alt: "Smiling doctor in a clinic hallway",
+    },
+    qr: {
+      src: assets.industryDoctorQr,
+      width: 78,
+      height: 78,
+      alt: "QR code: scan to explore our healthcare solutions",
+      caption: { title: "Scan to explore", text: "Our Healthcare Solutions" },
+    },
+    action: { label: "Contact for Price", href: "/contact#contact-form" },
+    fade: "58 84 126",
   },
   {
-    title: "Real Estate",
-    description: "Modern designs to showcase properties, build trust and generate more leads.",
-    image: assets.industryRealEstate,
-    alt: "Modern two-storey house with wood panelling, glass balconies and a pool at dusk",
+    title: "Plumbers, Electricians, Technicians & Other Repair Vendor",
+    description:
+      "Digital tools to attract local customers, get more bookings, and grow your business.",
+    image: {
+      src: assets.industryPlumberShowcase,
+      width: 457,
+      height: 530,
+      alt: "Technician working on electrical wiring",
+    },
+    qr: {
+      src: assets.industryPlumberQr,
+      width: 75,
+      height: 72,
+      alt: "QR code: scan to explore our field service solutions",
+      caption: { title: "Scan to explore", text: "Our Field Service Solutions" },
+    },
+    action: { label: "Contact for Price", href: "/contact#contact-form" },
+    fade: "118 128 58",
   },
   {
-    title: "Construction",
-    description: "Practical and professional designs for construction companies and contractors.",
-    image: assets.industryConstruction,
-    alt: "High-rise building under construction with tower cranes and workers on a city site",
+    title: "Restaurant & Food Brand",
+    description:
+      "Reach more diners, boost online orders, and build a stronger food brand.",
+    image: {
+      src: assets.industryRestaurantGlance,
+      width: 457,
+      height: 530,
+      alt: "Smiling chef in a restaurant dining room",
+    },
+    qr: {
+      src: assets.industryRestaurantQr,
+      width: 72,
+      height: 72,
+      alt: "QR code: scan to explore our restaurant solutions",
+      caption: { title: "Scan to explore", text: "Our Restaurant Solutions" },
+    },
+    action: { label: "Contact for Price", href: "/contact#contact-form" },
+    fade: "120 78 38",
+  },
+  {
+    title: "Retail Shop & E-Commerce Business",
+    description:
+      "Reach more diners, boost online orders, and build a stronger food brand.",
+    image: {
+      src: assets.industryEcommerceGlance,
+      width: 457,
+      height: 530,
+      alt: "Shop assistant showing a tablet to a smiling customer in a retail store",
+    },
+    qr: {
+      src: assets.industryEcommerceQr,
+      width: 72,
+      height: 72,
+      alt: "QR code: scan to explore our e-commerce solutions",
+      caption: { title: "Scan to explore", text: "Our Retail Solutions" },
+    },
+    action: { label: "Contact for Price", href: "/contact#contact-form" },
+    fade: "98 52 60",
   },
 ];
 

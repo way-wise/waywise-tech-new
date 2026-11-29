@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -75,7 +76,12 @@ function Card({ card, isClone }: { card: ProjectCard; isClone: boolean }) {
         />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-5 lg:px-[clamp(20px,2.083vw,40px)] lg:pb-[clamp(16px,2.083vw,40px)]">
           <h3 className="text-[22px] leading-[1.25] font-semibold text-white lg:text-[clamp(22px,1.875vw,36px)]">
-            {card.title}
+            <Link
+              href="/case-study"
+              className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-white"
+            >
+              {card.title}
+            </Link>
           </h3>
           <ul className="mt-3 flex flex-wrap gap-2 lg:mt-[clamp(8px,0.833vw,16px)] lg:gap-[clamp(6px,0.521vw,10px)]">
             {card.tags.map((tag) => (

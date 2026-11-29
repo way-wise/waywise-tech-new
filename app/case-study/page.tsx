@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { CaseStudyChallenges } from "@/components/case-study/CaseStudyChallenges";
 import { CaseStudyHero } from "@/components/case-study/CaseStudyHero";
-import { CaseStudyOverview } from "@/components/case-study/CaseStudyOverview";
 import { CaseStudyResults } from "@/components/case-study/CaseStudyResults";
 import { CaseStudyTech } from "@/components/case-study/CaseStudyTech";
 import { PinnedSection } from "@/components/motion/PinnedSection";
-import { PortfolioTestimonials } from "@/components/sections/testimonials/PortfolioTestimonials";
+import { Faq } from "@/components/sections/Faq";
 import { Footer } from "@/components/layout/Footer";
 import { RecentProjects } from "@/components/sections/recent-projects/RecentProjects";
-import { OurProcess } from "@/components/sections/our-process/OurProcess";
+import { WorkProcess } from "@/components/sections/WorkProcess";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { caseStudyHero } from "@/lib/content/case-study";
+import { WhyChooseUs } from "@/components/service-details/WhyChooseUs";
+import { caseStudyHero, caseStudyOverviewCards } from "@/lib/content/case-study";
 import { recentProjects } from "@/lib/content/service-details";
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export default function CaseStudyPage() {
           route, so the lookup is safe with kept-mounted pages.
         */}
         <PinnedSection limitCoverTo="#case-study-challenges" hold="30svh">
-          <CaseStudyOverview />
+          <WhyChooseUs id="case-study-overview" {...caseStudyOverviewCards} />
         </PinnedSection>
         {/*
           The Challenge & Our Solution (approved; the component is unchanged) holds while Technologies
@@ -73,9 +73,8 @@ export default function CaseStudyPage() {
         <PinnedSection hold="30svh">
           <CaseStudyResults />
         </PinnedSection>
-        {/* Our Process is one shared 942 frame (2026-11-17): it rests in view for 30svh before the next section rises. */}
-        <PinnedSection hold="var(--op-hold, 30svh)">
-          <OurProcess />
+        <PinnedSection hold="30svh">
+          <WorkProcess idPrefix="case-study-work-process" />
         </PinnedSection>
         {/* 30svh holds here and below: each section rests in its 942 frame before the next rises. */}
         <PinnedSection hold="30svh">
@@ -87,7 +86,7 @@ export default function CaseStudyPage() {
           empty scrolling past it.
         */}
         <PinnedSection limitCoverTo="main:has(#case-study-overview) + footer" hold="30svh">
-          <PortfolioTestimonials />
+          <Faq />
         </PinnedSection>
       </main>
       {/* The shared combined Footer (Final CTA + footer) replaces SiteFooter. */}

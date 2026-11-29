@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { CardStack } from "@/components/motion/CardStack";
 import { stackCard, stackHeader } from "@/components/motion/cardStackClasses";
 import { AssetImage } from "@/components/ui/AssetImage";
@@ -86,7 +87,7 @@ export function OurWork({
           {projects.map((project, index) => (
             <li key={project.number} className={stackCard} style={{ "--i": index } as CSSProperties}>
               <article
-                className={`grid gap-6 rounded-3xl p-4 sm:p-6 md:grid-cols-2 md:items-center lg:grid-cols-[minmax(0,737fr)_minmax(0,683fr)] lg:gap-[clamp(24px,3.125vw,60px)] lg:p-[clamp(24px,2.083vw,40px)] ${project.background}`}
+                className={`relative grid gap-6 rounded-3xl p-4 sm:p-6 md:grid-cols-2 md:items-center lg:grid-cols-[minmax(0,737fr)_minmax(0,683fr)] lg:gap-[clamp(24px,3.125vw,60px)] lg:p-[clamp(24px,2.083vw,40px)] ${project.background}`}
               >
                 <div className="min-w-0">
                   <p className="text-[15px] leading-[22px] text-brand uppercase lg:text-[clamp(14px,0.9375vw,18px)]">
@@ -95,7 +96,12 @@ export function OurWork({
                     {`  /  ${industryLabel}`}
                   </p>
                   <h3 className="mt-1.5 text-[24px] leading-[1.25] font-semibold text-[#0d1d44] lg:text-[clamp(22px,1.667vw,32px)]">
-                    {project.title}
+                    <Link
+                      href="/case-study"
+                      className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-[#0d1d44]"
+                    >
+                      {project.title}
+                    </Link>
                   </h3>
                   <p className="mt-1.5 max-w-[21.5em] text-[17px] leading-[1.364] text-[#3d4e5c] max-[1599px]:text-pretty lg:text-[clamp(16px,1.146vw,22px)]">
                     {summary}

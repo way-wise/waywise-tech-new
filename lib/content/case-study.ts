@@ -1,4 +1,5 @@
 import { assets } from "@/lib/assets";
+import type { WhyChooseUsContent } from "@/lib/content/service-details";
 
 /**
  * The Case Study page Hero, from "Hero Section (1).png" (Case Study version). All wording is the
@@ -8,7 +9,11 @@ import { assets } from "@/lib/assets";
  */
 export const caseStudyHero = {
   eyebrow: "Case Study",
-  heading: { first: "Accident Law Firm Website", second: "That Drives", highlight: "Real Results." },
+  heading: {
+    first: "Accident Law Firm Website",
+    second: "That Drives",
+    highlight: "Real Results.",
+  },
   description:
     "We create intuitive, user-focused designs that turn ideas into beautiful digital products and make every interaction simple and engaging.",
   primaryAction: { label: "Visit Live Website", href: "#" },
@@ -23,7 +28,14 @@ export const caseStudyHero = {
 
 /** Icon names for the Client Overview details. The reference draws one icon for every detail. */
 /** Icons for the Client Overview details ("users" is also used by the trust section's result cards). */
-export type CaseStudyDetailIcon = "users" | "building" | "clock" | "pin" | "globe" | "bulb" | "briefcase";
+export type CaseStudyDetailIcon =
+  | "users"
+  | "building"
+  | "clock"
+  | "pin"
+  | "globe"
+  | "bulb"
+  | "briefcase";
 
 /**
  * The Case Study "Client Overview" section, from Frame 2147239145.png. All wording is the
@@ -43,12 +55,62 @@ export const caseStudyOverview = {
   },
   details: [
     { label: "Industry", value: "Law Farm/Personal Injury", icon: "building" },
-    { label: "Project Duration", value: "Law Farm/Personal Injury", icon: "clock" },
+    {
+      label: "Project Duration",
+      value: "Law Farm/Personal Injury",
+      icon: "clock",
+    },
     { label: "Location", value: "Law Farm/Personal Injury", icon: "pin" },
     { label: "Website", value: "Law Farm/Personal Injury", icon: "globe" },
     { label: "Solution", value: "Law Farm/Personal Injury", icon: "bulb" },
     { label: "Services", value: "Law Farm/Personal Injury", icon: "briefcase" },
   ] satisfies { label: string; value: string; icon: CaseStudyDetailIcon }[],
+};
+
+/**
+ * The Case Study "Client Overview" section (rendered via shared `WhyChooseUs` in
+ * `app/case-study/page.tsx`). All copy, image and cards are managed here.
+ */
+export const caseStudyOverviewCards: WhyChooseUsContent = {
+  eyebrow: "Client Overview",
+  heading: { first: "Client", second: " Overview" },
+  description:
+    "We combine creativity, user research, and business strategy to deliver designs that not only look great, but also drive results.",
+  image: {
+    src: assets.caseStudyOverview,
+    width: 1502,
+    height: 545,
+    alt: "Team collaborating around a presentation screen",
+  },
+  reasons: [
+    {
+      title: ["Call Us", ""],
+      description:
+        "We design with your users in mind to create meaningful experiences.",
+      icon: "lightbulb",
+      tone: "#ecd4ba",
+    },
+    {
+      title: ["Email Us", ""],
+      description:
+        "Skilled UI/UX designers with experience across different industries.",
+      icon: "team",
+      tone: "#c0d0fe",
+    },
+    {
+      title: ["Live Chat", ""],
+      description:
+        "Clear, modern, and easy to scale for future growth and success.",
+      icon: "laptop",
+      tone: "#fedcdd",
+    },
+    {
+      title: ["Meeting", ""],
+      description: "Complete design support from concept to final delivery.",
+      icon: "chat-check",
+      tone: "#cef3e4",
+    },
+  ],
 };
 
 /**
@@ -118,15 +180,35 @@ export const caseStudyTech = {
   description:
     "We used modern and reliable technologies to build a fast, secure and scalable website.",
   items: [
-    { name: "Figma", role: "UI/UX Design", logo: assets.techFigma, size: [53, 53] },
+    {
+      name: "Figma",
+      role: "UI/UX Design",
+      logo: assets.techFigma,
+      size: [53, 53],
+    },
     { name: "HTML5", role: "Markup", logo: assets.techHtml5, size: [53, 53] },
     { name: "CSS3", role: "Styling", logo: assets.techCss3, size: [53, 53] },
-    { name: "JavaScript", role: "Functionality", logo: assets.techJavascript, size: [53, 53] },
-    { name: "WordPress", role: "CMS", logo: assets.techWordpress, size: [53, 53] },
+    {
+      name: "JavaScript",
+      role: "Functionality",
+      logo: assets.techJavascript,
+      size: [53, 53],
+    },
     { name: "PHP", role: "Backend", logo: assets.techPhp, size: [63, 34] },
+    {
+      name: "Laravel",
+      role: "Backend (Framework)",
+      logo: assets.techWordpress,
+      size: [53, 53],
+    },
     { name: "MySQL", role: "Database", logo: assets.techMysql, size: [53, 53] },
     { name: "AWS", role: "Hosting", logo: assets.techAws, size: [72, 72] },
-    { name: "Google Analytics", role: "Tracking", logo: assets.techGoogleAnalytics, size: [58, 58] },
+    {
+      name: "Google Analytics",
+      role: "Tracking",
+      logo: assets.techGoogleAnalytics,
+      size: [58, 58],
+    },
     {
       name: "Rank Math",
       role: "SEO",
@@ -135,7 +217,12 @@ export const caseStudyTech = {
       frame: { x: 0, y: 0, w: 0.26349, h: 1 },
     },
     { name: "React", role: "Frontend", logo: assets.techReact, size: [56, 56] },
-    { name: "Next.js", role: "Framework", logo: assets.techNextjs, size: [53, 53] },
+    {
+      name: "Next.js",
+      role: "Framework",
+      logo: assets.techNextjs,
+      size: [53, 53],
+    },
   ] satisfies CaseStudyTechItem[] as CaseStudyTechItem[],
 };
 
@@ -152,12 +239,29 @@ export const caseStudyTech = {
 export const caseStudyResults = {
   eyebrow: "Why Businesses Choose Us",
   heading: { first: "A Trusted Partner", second: "Across Industries" },
-  description: "We understand different business needs and deliver designs that create real value.",
+  description:
+    "We understand different business needs and deliver designs that create real value.",
   results: [
-    { value: "3.5x", label: "More Inquiries", text: "Significant increase in case inquiries within 3 months." },
-    { value: "60%", label: "Lower Bounce Rate", text: "Significant increase in case inquiries within 3 months." },
-    { value: "2x", label: "Organic Traffic", text: "Significant increase in case inquiries within 3 months." },
-    { value: "High", label: "Client Satisfaction", text: "Significant increase in case inquiries within 3 months." },
+    {
+      value: "3.5x",
+      label: "More Inquiries",
+      text: "Significant increase in case inquiries within 3 months.",
+    },
+    {
+      value: "60%",
+      label: "Lower Bounce Rate",
+      text: "Significant increase in case inquiries within 3 months.",
+    },
+    {
+      value: "2x",
+      label: "Organic Traffic",
+      text: "Significant increase in case inquiries within 3 months.",
+    },
+    {
+      value: "High",
+      label: "Client Satisfaction",
+      text: "Significant increase in case inquiries within 3 months.",
+    },
   ],
   logos: [
     { name: "Seat Waves", size: [165, 46], blend: false },
