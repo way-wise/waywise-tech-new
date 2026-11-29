@@ -29,7 +29,8 @@ const SLIDE_MS = 700;
 
 const subscribeToNothing = () => () => {};
 
-const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
 /** The same fade as the Industries cards: measured against the reference, it matches at every step. */
 const fadeGradient = (rgb: string) =>
@@ -58,8 +59,11 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
 
 function Card({ card, isClone }: { card: ProjectCard; isClone: boolean }) {
   return (
-    <li className="w-[var(--card)] shrink-0 snap-start" aria-hidden={isClone || undefined}>
-      <article className="group relative aspect-[504/616] w-full overflow-hidden rounded-[10px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]">
+    <li
+      className="w(--card) shrink-0 snap-start"
+      aria-hidden={isClone || undefined}
+    >
+      <article className="group relative aspect-504/616 w-full overflow-hidden rounded-[10px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]">
         <Image
           src={card.image}
           alt={isClone ? "" : card.alt}
@@ -75,7 +79,7 @@ function Card({ card, isClone }: { card: ProjectCard; isClone: boolean }) {
           aria-hidden="true"
         />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-5 lg:px-[clamp(20px,2.083vw,40px)] lg:pb-[clamp(16px,2.083vw,40px)]">
-          <h3 className="text-[22px] leading-[1.25] font-semibold text-white lg:text-[clamp(22px,1.875vw,36px)]">
+          <h3 className="text-[22px] leading-tight font-semibold text-white lg:text-[clamp(22px,1.875vw,36px)]">
             <Link
               href="/case-study"
               className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-white"
@@ -99,7 +103,11 @@ function Card({ card, isClone }: { card: ProjectCard; isClone: boolean }) {
   );
 }
 
-export function ProjectCarousel({ cards, heading, intro }: ProjectCarouselProps) {
+export function ProjectCarousel({
+  cards,
+  heading,
+  intro,
+}: ProjectCarouselProps) {
   // Clones exist only once JavaScript runs, so the fallback is a plain scrollable list.
   const looping = useSyncExternalStore(
     subscribeToNothing,
@@ -118,11 +126,13 @@ export function ProjectCarousel({ cards, heading, intro }: ProjectCarouselProps)
   const stepOf = useCallback((el: HTMLDivElement) => {
     const items = el.firstElementChild?.children;
     return items && items.length > 1
-      ? (items[1] as HTMLElement).offsetLeft - (items[0] as HTMLElement).offsetLeft
+      ? (items[1] as HTMLElement).offsetLeft -
+          (items[0] as HTMLElement).offsetLeft
       : 0;
   }, []);
 
-  const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /** Moves into the middle set; the clones make this jump invisible. */
   const normalize = useCallback(
@@ -194,7 +204,8 @@ export function ProjectCarousel({ cards, heading, intro }: ProjectCarouselProps)
   const restartTimer = useCallback(() => {
     if (timer.current !== null) clearInterval(timer.current);
     timer.current = null;
-    if (pauses.current.size > 0 || document.hidden || prefersReducedMotion()) return;
+    if (pauses.current.size > 0 || document.hidden || prefersReducedMotion())
+      return;
     timer.current = setInterval(() => move(1), AUTOPLAY_MS);
   }, [move]);
 
@@ -242,7 +253,13 @@ export function ProjectCarousel({ cards, heading, intro }: ProjectCarouselProps)
     if (settleTimer.current !== null) clearTimeout(settleTimer.current);
     settleTimer.current = setTimeout(() => {
       const el = scroller.current;
-      if (!el || !looping || frame.current !== null || pauses.current.has("touch")) return;
+      if (
+        !el ||
+        !looping ||
+        frame.current !== null ||
+        pauses.current.has("touch")
+      )
+        return;
       normalize(el);
       if (manualScroll.current) {
         manualScroll.current = false;
@@ -262,7 +279,9 @@ export function ProjectCarousel({ cards, heading, intro }: ProjectCarouselProps)
   };
 
   const renderSet = (isClone: boolean, set: string) =>
-    cards.map((card) => <Card key={`${set}-${card.title}`} card={card} isClone={isClone} />);
+    cards.map((card) => (
+      <Card key={`${set}-${card.title}`} card={card} isClone={isClone} />
+    ));
 
   return (
     <div
@@ -282,8 +301,13 @@ export function ProjectCarousel({ cards, heading, intro }: ProjectCarouselProps)
             <div>{heading}</div>
             {/* From lg (942 frame, 2026-11-17): the intro at the top, the arrows under it at the right edge. */}
             <div className="flex items-end justify-between gap-4 lg:flex-col lg:items-end lg:justify-between">
-              <div className="min-w-0 lg:mt-[clamp(28px,2.344vw,45px)] lg:w-full">{intro}</div>
-              <div data-project-arrows className="-mr-1 -mb-1 flex shrink-0 gap-1 lg:-mt-4 lg:-mb-[9px]">
+              <div className="min-w-0 lg:mt-[clamp(28px,2.344vw,45px)] lg:w-full">
+                {intro}
+              </div>
+              <div
+                data-project-arrows
+                className="-mr-1 -mb-1 flex shrink-0 gap-1 lg:-mt-4 lg:-mb-2.25"
+              >
                 <button
                   type="button"
                   aria-label="Previous project"
@@ -308,7 +332,7 @@ export function ProjectCarousel({ cards, heading, intro }: ProjectCarouselProps)
         <div className="relative mt-[clamp(24px,1.719vw,33px)]">
           {/* The thin rule behind the cards, across the content width, showing in the gaps. */}
           <div
-            className="absolute inset-x-[var(--g)] top-1/2 h-px bg-[#adada6]"
+            className="absolute inset-x-(--g) top-1/2 h-px bg-[#adada6]"
             aria-hidden="true"
           />
 
@@ -332,7 +356,7 @@ export function ProjectCarousel({ cards, heading, intro }: ProjectCarouselProps)
             }}
             onTouchEnd={() => resume("touch")}
             onTouchCancel={() => resume("touch")}
-            className="relative ml-[calc(var(--g)-12px)] snap-x lg:mr-[calc(var(--g)-12px)] snap-mandatory scroll-pl-3 overflow-x-auto py-3 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-scrollbar]:hidden"
+            className="relative ml-[calc(var(--g)-12px)] snap-x lg:mr-[calc(var(--g)-12px)] snap-mandatory scroll-pl-3 overflow-x-auto py-3 scrollbar-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-scrollbar]:hidden"
           >
             <ul className="flex w-max gap-6 pl-3">
               {looping && renderSet(true, "before")}

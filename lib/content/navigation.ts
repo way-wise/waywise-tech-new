@@ -122,9 +122,9 @@ export const footerColumns: NavMenu[] = [servicesMenu, industriesMenu, companyMe
 );
 
 export const legalLinks: NavLink[] = [
-  { label: "Cookie Policy", href: "#" },
-  { label: "Terms of Service", href: "#" },
-  { label: "Privacy Policy", href: "#" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
+  { label: "Terms of Service", href: "/terms-of-service" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
 /** The Footer's social buttons: the official WayWiseTech pages (owner, 2026-11-22). Icons by name. */

@@ -104,16 +104,25 @@ const stepVisuals = [
   heading's bottom line, then the five steps.
 */
 const l = {
-  section: "flex items-center bg-[#faf5f1] lg:min-h-[clamp(628px,49.0625vw,942px)]",
-  header: "grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0",
+  section:
+    "flex items-center bg-[#faf5f1] lg:min-h-[clamp(628px,49.0625vw,942px)]",
+  header:
+    "grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0",
   eyebrow: "lg:text-[clamp(14px,0.9375vw,18px)] lg:tracking-[0.09em]",
   heading: "lg:mt-2 lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.1215]",
   description: "lg:mb-[clamp(9px,0.729vw,14px)]",
   steps: "lg:mt-[46px]",
 };
 
-export function OurProcess({ content = ourProcess }: { content?: typeof ourProcess }) {
-  const steps = content.steps.map((step, index) => ({ ...step, ...stepVisuals[index] }));
+export function OurProcess({
+  content = ourProcess,
+}: {
+  content?: typeof ourProcess;
+}) {
+  const steps = content.steps.map((step, index) => ({
+    ...step,
+    ...stepVisuals[index],
+  }));
   const panel = useRef<HTMLDivElement>(null);
 
   // Handled on the list, so the panel stays put while the pointer crosses the gap between steps.
@@ -148,23 +157,22 @@ export function OurProcess({ content = ourProcess }: { content?: typeof ourProce
   };
 
   return (
-    <section
-      aria-labelledby="our-process-heading"
-      className={l.section}
-    >
-      <div className="mx-auto w-full max-w-[1600px] px-5 py-12 md:px-8 md:py-16 lg:pt-12 lg:pb-[49px] xl:px-5">
+    <section aria-labelledby="our-process-heading" className={l.section}>
+      <div className="mx-auto w-full max-w-[1600px] px-5 py-12 md:px-8 md:py-16 lg:pt-12 lg:pb-12.25 xl:px-5">
         <Reveal className={l.header}>
           <div>
-            <p className={`ww-rise flex items-center gap-2 text-[16px] leading-5 font-bold tracking-[0.09em] text-brand uppercase ${l.eyebrow}`}>
+            <p
+              className={`ww-rise flex items-center gap-2 text-[16px] leading-5 font-bold tracking-[0.09em] text-brand uppercase ${l.eyebrow}`}
+            >
               <span
-                className="h-[3px] w-[22px] shrink-0 -translate-y-px bg-brand"
+                className="h-0.75 w-5.5 shrink-0 -translate-y-px bg-brand"
                 aria-hidden="true"
               />
               {content.eyebrow}
             </p>
             <h2
               id="our-process-heading"
-              className={`mt-1 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-[#0d1d44] ${l.heading}`}
+              className={`mt-1 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-navy ${l.heading}`}
             >
               <MaskLine order={1}>{content.heading.first}</MaskLine>{" "}
               <MaskLine order={2} className="text-brand">
@@ -175,7 +183,7 @@ export function OurProcess({ content = ourProcess }: { content?: typeof ourProce
 
           <p
             style={revealOrder(3)}
-            className={`ww-rise text-[18px] leading-[1.45] text-[#0d1d44] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)] ${l.description}`}
+            className={`ww-rise text-[18px] leading-[1.45] text-navy max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)] ${l.description}`}
           >
             {content.description}
           </p>
@@ -185,38 +193,38 @@ export function OurProcess({ content = ourProcess }: { content?: typeof ourProce
           <div ref={panel} className="ww-process__panel" aria-hidden="true" />
           <ProcessJourney />
           <ol
-          onPointerOver={movePanel}
-          onPointerLeave={releasePanel}
-          className="relative grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12 xl:grid-cols-5 xl:gap-x-[clamp(32px,3.333vw,64px)]"
-        >
-          {steps.map((step, index) => (
-            <li
-              key={step.title}
-              style={{ transitionDelay: `${index * 110}ms` }}
-              className="group/step min-w-0 duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-data-[reveal=pending]/steps:translate-y-4 motion-safe:group-data-[reveal=pending]/steps:opacity-0 motion-safe:group-data-[reveal=running]/steps:transition-[opacity,translate]"
-            >
-              <div
-                className={`relative size-[104px] rounded-full duration-300 ease-out motion-safe:transition-[translate,box-shadow] motion-safe:group-hover/step:-translate-y-1 motion-safe:group-hover/step:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_24px_rgb(35_31_32/0.12)] motion-safe:group-data-[state=active]/step:-translate-y-1 motion-safe:group-data-[state=active]/step:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_24px_rgb(35_31_32/0.12)] motion-safe:group-data-[state=done]/step:-translate-y-1 motion-safe:group-data-[state=done]/step:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_24px_rgb(35_31_32/0.12)] after:pointer-events-none after:absolute after:-inset-2 after:scale-90 after:rounded-full after:border-2 after:border-[#24a872]/50 after:opacity-0 after:transition-[opacity,scale] after:duration-500 group-data-[state=active]/step:after:scale-100 group-data-[state=active]/step:after:opacity-100 ${step.circle}`}
+            onPointerOver={movePanel}
+            onPointerLeave={releasePanel}
+            className="relative grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12 xl:grid-cols-5 xl:gap-x-[clamp(32px,3.333vw,64px)]"
+          >
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                style={{ transitionDelay: `${index * 110}ms` }}
+                className="group/step min-w-0 duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-data-[reveal=pending]/steps:translate-y-4 motion-safe:group-data-[reveal=pending]/steps:opacity-0 motion-safe:group-data-[reveal=running]/steps:transition-[opacity,translate]"
               >
-                <StepIcon>{step.icon}</StepIcon>
-              </div>
-              {/* Journey states (ProcessJourney): steps not reached yet rest dimmed; a completed step's number turns green. */}
-              <div className="transition-opacity duration-500 ease-out group-data-[state=todo]/step:opacity-45">
-                <p
-                  style={{ transitionDelay: `${index * 110 + 120}ms` }}
-                  className="mt-6 text-[28px] leading-10 font-medium text-black duration-500 ease-out group-data-[state=done]/step:text-[#24a872] group-data-[state=active]/step:text-[#24a872] motion-safe:group-data-[reveal=pending]/steps:opacity-0 motion-safe:group-data-[reveal=running]/steps:transition-opacity lg:text-[clamp(26px,1.667vw,32px)]"
+                <div
+                  className={`relative size-26 rounded-full duration-300 ease-out motion-safe:transition-[translate,box-shadow] motion-safe:group-hover/step:-translate-y-1 motion-safe:group-hover/step:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_24px_rgb(35_31_32/0.12)] motion-safe:group-data-[state=active]/step:-translate-y-1 motion-safe:group-data-[state=active]/step:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_24px_rgb(35_31_32/0.12)] motion-safe:group-data-[state=done]/step:-translate-y-1 motion-safe:group-data-[state=done]/step:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_24px_rgb(35_31_32/0.12)] after:pointer-events-none after:absolute after:-inset-2 after:scale-90 after:rounded-full after:border-2 after:border-[#24a872]/50 after:opacity-0 after:transition-[opacity,scale] after:duration-500 group-data-[state=active]/step:after:scale-100 group-data-[state=active]/step:after:opacity-100 ${step.circle}`}
                 >
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-1 text-[24px] leading-9 font-medium text-black lg:text-[clamp(20px,1.458vw,28px)]">
-                  {step.title}
-                </h3>
-                <p className="mt-[23px] text-[17px] leading-[1.364] text-[#3d4e5c] max-[1599px]:text-pretty lg:text-[clamp(16px,1.146vw,22px)]">
-                  {step.description}
-                </p>
-              </div>
-            </li>
-          ))}
+                  <StepIcon>{step.icon}</StepIcon>
+                </div>
+                {/* Journey states (ProcessJourney): steps not reached yet rest dimmed; a completed step's number turns green. */}
+                <div className="transition-opacity duration-500 ease-out group-data-[state=todo]/step:opacity-45">
+                  <p
+                    style={{ transitionDelay: `${index * 110 + 120}ms` }}
+                    className="mt-6 text-[28px] leading-10 font-medium text-black duration-500 ease-out group-data-[state=done]/step:text-[#24a872] group-data-[state=active]/step:text-[#24a872] motion-safe:group-data-[reveal=pending]/steps:opacity-0 motion-safe:group-data-[reveal=running]/steps:transition-opacity lg:text-[clamp(26px,1.667vw,32px)]"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-1 text-[24px] leading-9 font-medium text-black lg:text-[clamp(20px,1.458vw,28px)]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-5.75 text-[17px] leading-[1.364] text-steel max-[1599px]:text-pretty lg:text-[clamp(16px,1.146vw,22px)]">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            ))}
           </ol>
           <ProcessPill />
         </Reveal>

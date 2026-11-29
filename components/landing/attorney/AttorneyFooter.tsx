@@ -62,8 +62,8 @@ const companyLinks = [
 ];
 
 const legalLinks = [
-  { label: "Cookie Policy", href: "#" },
-  { label: "Terms of Service", href: "/terms-and-conditions" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
+  { label: "Terms of Service", href: "/terms-of-service" },
   { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
@@ -162,9 +162,7 @@ const AttorneyFooter = () => {
                     aria-label={label}
                     className="flex size-9 items-center justify-center rounded-md border border-[#3A3A3A] text-[#B8B8B8] transition-colors duration-200 hover:border-[#00A3FF] hover:text-[#00A3FF]"
                   >
-                    <svg
-                     width="14" height="14" viewBox="0 0 14 14" fill="none"
-                    >
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                       <path d={path} stroke="#B8B8B8" strokeWidth="1.16667" />
                     </svg>
                   </a>
@@ -180,7 +178,7 @@ const AttorneyFooter = () => {
               <Link
                 href="/contact"
                 style={bodyTypography}
-                className="block rounded-md bg-[#00A3FF] py-3 text-center text-white transition-colors duration-200 hover:bg-[#0091e6] font-medium !text-[14px]"
+                className="block rounded-md bg-[#00A3FF] py-3 text-center text-white transition-colors duration-200 hover:bg-[#0091e6] font-medium text-[14px]!"
               >
                 Get in Touch
               </Link>

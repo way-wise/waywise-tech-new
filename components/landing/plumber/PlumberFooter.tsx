@@ -78,8 +78,8 @@ const industryLinks = [
 ];
 
 const legalLinks = [
-  { label: "Cookie Policy", href: "#" },
-  { label: "Terms of Service", href: "/terms-and-conditions" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
+  { label: "Terms of Service", href: "/terms-of-service" },
   { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
