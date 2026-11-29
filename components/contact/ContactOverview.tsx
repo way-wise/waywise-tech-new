@@ -93,15 +93,15 @@ export function ContactOverview() {
 
           <div
             style={revealOrder(2)}
-            // From lg the reference crops the image to 750x246 (centred) with 14px corners and a faint
-            // 1px outline; below lg the whole image shows, its corners baked into the file.
-            className="ww-rise relative aspect-[1500/545] w-full lg:aspect-[750/246] lg:overflow-hidden lg:rounded-[clamp(10px,0.729vw,14px)] lg:after:pointer-events-none lg:after:absolute lg:after:inset-0 lg:after:rounded-[inherit] lg:after:ring-1 lg:after:ring-black/8 lg:after:ring-inset"
+            // The owner's image (2026-11-29), shown whole at its own 751x211 shape; its rounded corners
+            // are in the file.
+            className="ww-rise relative aspect-[751/211] w-full"
           >
             <AssetImage
               src={image.src}
               alt={image.alt}
               sizes="(min-width: 1600px) 750px, (min-width: 1024px) 48vw, 100vw"
-              className="object-contain lg:object-cover"
+              className="object-contain"
             />
           </div>
         </Reveal>

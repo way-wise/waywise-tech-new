@@ -37,7 +37,7 @@ export default function Home() {
         <PinnedSection hold="30svh">
           {/* 2026-11-16 redesign: one 1920x942 frame, Homepage-only card copy. */}
           {/* No header button since 2026-11-29 (owner). */}
-          <Services services={homeServiceCards} action={null} />
+          <Services services={homeServiceCards} action={null} roomy />
         </PinnedSection>
         {/* 2026-11-16 redesign (three cards in view, no Phase cards); hold as above, for Our Work. */}
         <PinnedSection hold="30svh">

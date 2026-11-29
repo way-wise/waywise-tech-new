@@ -37,9 +37,9 @@ export const contactOverview = {
     "We combine creativity, user research, and business strategy to deliver designs that not only look great, but also drive results.",
   image: {
     src: assets.contactClientOverview,
-    width: 1500,
-    height: 545,
-    alt: "Laptop, phone and tablet on stone blocks showing a property website design, with wireframe cards above",
+    width: 751,
+    height: 211,
+    alt: "A Way-Wise Tech presenter showing the team our core solutions on a meeting-room screen",
   },
   channels: [
     {
