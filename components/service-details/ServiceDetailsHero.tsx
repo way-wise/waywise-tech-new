@@ -67,7 +67,7 @@ export function ServiceDetailsHero({
                   </>
                 )}
                 {/* A space between lines for screen readers. */}
-                {index === 0 && " "}
+                {index < headline.length - 1 && " "}
               </MaskLine>
             ))}
           </h1>

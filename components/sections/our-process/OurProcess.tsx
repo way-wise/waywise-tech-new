@@ -98,8 +98,6 @@ const stepVisuals = [
   },
 ];
 
-const steps = ourProcess.steps.map((step, index) => ({ ...step, ...stepVisuals[index] }));
-
 /*
   One design on every page (owner, 2026-11-17), from `Frame 2147239038.png` (1920x942): the content
   centred in a 942px frame, an 18px eyebrow, a 53.5px heading on 60px lines, the description on the
@@ -114,7 +112,8 @@ const l = {
   steps: "lg:mt-[46px]",
 };
 
-export function OurProcess() {
+export function OurProcess({ content = ourProcess }: { content?: typeof ourProcess }) {
+  const steps = content.steps.map((step, index) => ({ ...step, ...stepVisuals[index] }));
   const panel = useRef<HTMLDivElement>(null);
 
   // Handled on the list, so the panel stays put while the pointer crosses the gap between steps.
@@ -161,15 +160,15 @@ export function OurProcess() {
                 className="h-[3px] w-[22px] shrink-0 -translate-y-px bg-brand"
                 aria-hidden="true"
               />
-              {ourProcess.eyebrow}
+              {content.eyebrow}
             </p>
             <h2
               id="our-process-heading"
               className={`mt-1 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-[#0d1d44] ${l.heading}`}
             >
-              <MaskLine order={1}>{ourProcess.heading.first}</MaskLine>{" "}
+              <MaskLine order={1}>{content.heading.first}</MaskLine>{" "}
               <MaskLine order={2} className="text-brand">
-                {ourProcess.heading.accent}
+                {content.heading.accent}
               </MaskLine>
             </h2>
           </div>
@@ -178,7 +177,7 @@ export function OurProcess() {
             style={revealOrder(3)}
             className={`ww-rise text-[18px] leading-[1.45] text-[#0d1d44] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)] ${l.description}`}
           >
-            {ourProcess.description}
+            {content.description}
           </p>
         </Reveal>
 
