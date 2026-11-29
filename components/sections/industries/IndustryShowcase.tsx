@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import "./industry-showcase.css";
 import type {
@@ -78,6 +78,9 @@ type Theme = (typeof themes)[IndustryShowcaseTheme];
   From xl the four cards sit in one row; md-xl two by two; below md one column.
   Sizes are the design's at 1920 and scale down with the width from xl (clamp ... vw).
 */
+
+/** Autoplay: the next industry after this long on screen (owner, 2026-11-29). */
+const AUTOPLAY_MS = 6000;
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (
@@ -165,9 +168,14 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
   return (
     <li data-phase-card className={`flex flex-col overflow-hidden rounded-2xl border ${theme.card}`}>
       <div className={`${theme.top} px-6 pt-6 pb-7 text-white xl:px-[clamp(20px,1.458vw,28px)] xl:pt-[clamp(20px,1.302vw,25px)] xl:pb-[clamp(22px,1.406vw,27px)]`}>
-        <div className="md:min-h-(--top-h)">
-        <div data-top-content>
-        <div className="flex items-start gap-4">
+        {/*
+          Even spacing whatever the text length (owner, 2026-11-29): the header (icon, phase, title)
+          takes the tallest header's height, so every description starts on one line, and each
+          description is centred in a box as tall as the longest one, so spare space splits evenly
+          above and below it instead of collecting at the bottom.
+        */}
+        <div className="md:min-h-(--head-h)">
+        <div data-head className="flex items-start gap-4">
           <span className={`flex size-[60px] shrink-0 items-center justify-center rounded-full ${theme.icon} xl:size-[clamp(48px,3.125vw,60px)]`}>
             <PhaseIcon name={phase.icon} />
           </span>
@@ -178,8 +186,9 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
             </p>
           </div>
         </div>
-        <p className={`mt-2.5 text-[18px] leading-6 ${theme.description}`}>{phase.description}</p>
         </div>
+        <div className="mt-2.5 md:flex md:min-h-(--desc-h) md:items-center">
+          <p data-desc className={`text-[18px] leading-6 ${theme.description}`}>{phase.description}</p>
         </div>
       </div>
 
@@ -294,17 +303,77 @@ type IndustryShowcaseProps = {
 };
 
 export function IndustryShowcase({ industries, heading, intro, action }: IndustryShowcaseProps) {
-  const [{ index, dir }, setView] = useState<{ index: number; dir?: "next" | "prev" }>({ index: 0 });
+  const [{ index, dir, turn }, setView] = useState<{ index: number; dir?: "next" | "prev"; turn: number }>({
+    index: 0,
+    turn: 0,
+  });
   const count = industries.length;
   const industry = industries[index];
-  const step = (delta: number) =>
-    setView((current) => ({ index: (current.index + delta + count) % count, dir: delta > 0 ? "next" : "prev" }));
   const list = useRef<HTMLUListElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState({ hover: false, focus: false, away: true, hidden: false, reduced: false });
+  /*
+    The row that is leaving (owner, 2026-11-29: a crossfade). It keeps the measured sizes of the
+    moment it left, so it does not re-flow while fading out, and is dropped when its fade ends. Not kept with reduced motion (nothing would end it).
+  */
+  const [leaving, setLeaving] = useState<{ industry: IndustryShowcaseItem; style: string; turn: number } | null>(null);
+  // turn changes on every move, so the autoplay countdown restarts after an arrow press too.
+  const step = (delta: number) => {
+    if (!paused.reduced) setLeaving({ industry, style: list.current?.getAttribute("style") ?? "", turn });
+    setView((current) => ({
+      index: (current.index + delta + count) % count,
+      dir: delta > 0 ? "next" : "prev",
+      turn: current.turn + 1,
+    }));
+  };
+  const pause = useCallback(
+    (key: keyof typeof paused, value: boolean) =>
+      setPaused((current) => (current[key] === value ? current : { ...current, [key]: value })),
+    [],
+  );
+
+  /*
+    Autoplay (owner, 2026-11-29): the next industry every AUTOPLAY_MS, looping. It waits while a mouse
+    rests on the section, keyboard focus is inside it, less than 40% of it is on screen, the tab is
+    hidden, or reduced motion is on, and it never switches away from a feature list someone opened.
+  */
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotion = () => pause("reduced", motion.matches);
+    const onVisibility = () => pause("hidden", document.hidden);
+    const observer = new IntersectionObserver(([entry]) => pause("away", entry.intersectionRatio < 0.4), {
+      threshold: [0, 0.4, 1],
+    });
+    onMotion();
+    onVisibility();
+    observer.observe(el);
+    motion.addEventListener("change", onMotion);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", onMotion);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [pause]);
+
+  const stopped = count < 2 || Object.values(paused).some(Boolean);
+  useEffect(() => {
+    if (stopped) return;
+    const timer = window.setTimeout(() => {
+      if (list.current?.querySelector('[aria-expanded="true"]')) setView((current) => ({ ...current, turn: current.turn + 1 }));
+      else step(1);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+    // step only depends on count, which is covered.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stopped, turn, count]);
 
   /*
     Opening a feature list grows only that phase card (owner, 2026-11-26): the cards sit at the top
-    of the row, and their closed sizes are measured instead of shared through the grid. --top-h and
-    --bottom-h are the tallest closed brown top and closed bottom (open lists subtracted), so the
+    of the row, and their closed sizes are measured instead of shared through the grid. --head-h and
+    --desc-h are the tallest header and description (the brown top), --bottom-h the tallest closed bottom (open lists subtracted), so the
     closed cards stay level; --card-h, a closed card's height, sizes the image card.
   */
   useLayoutEffect(() => {
@@ -315,19 +384,21 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
       const height = (node: Element | null) => (node as HTMLElement | null)?.offsetHeight ?? 0;
       const openHeight = (card: Element) =>
         [...card.querySelectorAll("[data-panel]")].reduce((sum, panel) => sum + height(panel), 0);
-      const top = Math.max(...cards.map((card) => height(card.querySelector("[data-top-content]"))));
+      const head = Math.max(...cards.map((card) => height(card.querySelector("[data-head]"))));
+      const desc = Math.max(...cards.map((card) => height(card.querySelector("[data-desc]"))));
+      el.style.setProperty("--head-h", `${head}px`);
+      el.style.setProperty("--desc-h", `${desc}px`);
       const bottom = Math.max(
         ...cards.map(
           (card) => height(card.querySelector("[data-feature-list]")) - openHeight(card) + height(card.querySelector("[data-note]")),
         ),
       );
-      el.style.setProperty("--top-h", `${top}px`);
       el.style.setProperty("--bottom-h", `${bottom}px`);
       el.style.setProperty("--card-h", `${Math.max(...cards.map((card) => card.offsetHeight - openHeight(card)))}px`);
     };
     measure();
     const observer = new ResizeObserver(measure);
-    el.querySelectorAll("[data-top-content], [data-feature-list], [data-note]").forEach((node) => observer.observe(node));
+    el.querySelectorAll("[data-head], [data-desc], [data-feature-list], [data-note]").forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, [industry]);
 
@@ -335,7 +406,16 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
     "flex size-11 items-center justify-center rounded-lg text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-default disabled:opacity-35 disabled:hover:text-ink";
 
   return (
-    <div className="mx-auto w-full max-w-[1600px] px-5 md:px-8 xl:px-5">
+    <div
+      ref={root}
+      onPointerEnter={(event) => event.pointerType === "mouse" && pause("hover", true)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && pause("hover", false)}
+      onFocus={(event) => pause("focus", event.target.matches(":focus-visible"))}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) pause("focus", false);
+      }}
+      className="mx-auto w-full max-w-[1600px] px-5 md:px-8 xl:px-5"
+    >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,868fr)_minmax(0,692fr)] lg:gap-0">
         <div>{heading}</div>
         <div>
@@ -355,21 +435,48 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
       </div>
 
       {/*
-        Keyed by industry, so switching replays the slide (industry-showcase.css; none on load,
-        before an arrow is pressed) and resets the open accordion rows.
+        A crossfade: on a switch the current row fades out while the next row fades in under it
+        (industry-showcase.css). The incoming row is keyed by industry, which replays its fade and resets the open accordion rows; the leaving row is laid
+        over it (absolute, same top) and removed when its fade ends. Nothing moves on load.
       */}
-      <ul
-        key={industry.title}
-        ref={list}
-        aria-label={industry.title}
-        data-is-dir={dir}
-        className="is-list mt-10 grid gap-5 md:grid-cols-2 md:items-start xl:mt-[clamp(40px,3.125vw,60px)] xl:grid-cols-[minmax(0,465fr)_repeat(3,minmax(0,347fr))]"
-      >
-        <ImageCard industry={industry} />
-        {industry.phases.map((phase) => (
-          <PhaseCard key={phase.phase} phase={phase} theme={themes[industry.theme]} />
-        ))}
-      </ul>
+      <div className="relative mt-10 xl:mt-[clamp(40px,3.125vw,60px)]">
+        {leaving && dir && (
+          <ul
+            key={`${leaving.industry.title}-${leaving.turn}`}
+            aria-hidden="true"
+            inert
+            data-is-dir={dir}
+            data-is-out=""
+            style={Object.fromEntries(
+              leaving.style
+                .split(";")
+                .map((rule) => rule.split(":").map((part) => part.trim()))
+                .filter(([name, value]) => name && value),
+            )}
+            onAnimationEnd={(event) => {
+              if (event.target === event.currentTarget) setLeaving(null);
+            }}
+            className="is-list grid gap-5 md:grid-cols-2 md:items-start xl:grid-cols-[minmax(0,465fr)_repeat(3,minmax(0,347fr))] pointer-events-none absolute inset-x-0 top-0"
+          >
+            <ImageCard industry={leaving.industry} />
+            {leaving.industry.phases.map((phase) => (
+              <PhaseCard key={phase.phase} phase={phase} theme={themes[leaving.industry.theme]} />
+            ))}
+          </ul>
+        )}
+        <ul
+          key={industry.title}
+          ref={list}
+          aria-label={industry.title}
+          data-is-dir={dir}
+          className="is-list grid gap-5 md:grid-cols-2 md:items-start xl:grid-cols-[minmax(0,465fr)_repeat(3,minmax(0,347fr))]"
+        >
+          <ImageCard industry={industry} />
+          {industry.phases.map((phase) => (
+            <PhaseCard key={phase.phase} phase={phase} theme={themes[industry.theme]} />
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

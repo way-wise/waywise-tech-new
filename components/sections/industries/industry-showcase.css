@@ -1,44 +1,20 @@
 /*
-  Industry switch (IndustryShowcase.tsx), only on a switch (data-is-dir is set by the arrows),
-  never on load:
-  - the image card (first item) fades in where it stands;
-  - the three phase cards slide in from the side of the arrow pressed (Next from the right,
-    Previous from the left), one after another, opaque the whole time. They come in from beyond
-    the screen edge, which body's overflow-x: clip hides.
+  Industry switch (IndustryShowcase.tsx), a crossfade (owner, 2026-11-29; replaced the sliding
+  carousel): on a switch (arrows or autoplay; data-is-dir is unset on load, so nothing moves then)
+  the current row of four cards fades out where it stands while the next row fades in over it, on
+  one shared duration and curve, so the two blend smoothly with no gap or jump.
 */
 @media (prefers-reduced-motion: no-preference) {
-  .is-list[data-is-dir] > li:first-child {
-    animation: is-fade 900ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  .is-list[data-is-dir] {
+    animation: is-in 1200ms cubic-bezier(0.45, 0, 0.55, 1) both;
   }
 
-  .is-list[data-is-dir] > li:not(:first-child) {
-    animation: is-slide 1100ms cubic-bezier(0.33, 1, 0.68, 1) both;
-    animation-delay: calc(var(--is-i, 0) * 90ms);
-  }
-
-  .is-list[data-is-dir="prev"] > li {
-    --is-from: -100vw;
-  }
-
-  .is-list > li:nth-child(3) {
-    --is-i: 1;
-  }
-  .is-list > li:nth-child(4) {
-    --is-i: 2;
-  }
-  /* Previous: the rightmost card is nearest the incoming side, so the order runs backwards. */
-  .is-list[data-is-dir="prev"] > li:nth-child(2) {
-    --is-i: 2;
-  }
-  .is-list[data-is-dir="prev"] > li:nth-child(3) {
-    --is-i: 1;
-  }
-  .is-list[data-is-dir="prev"] > li:nth-child(4) {
-    --is-i: 0;
+  .is-list[data-is-dir][data-is-out] {
+    animation-name: is-out;
   }
 }
 
-@keyframes is-fade {
+@keyframes is-in {
   from {
     opacity: 0;
   }
@@ -47,11 +23,11 @@
   }
 }
 
-@keyframes is-slide {
+@keyframes is-out {
   from {
-    transform: translateX(var(--is-from, 100vw));
+    opacity: 1;
   }
   to {
-    transform: none;
+    opacity: 0;
   }
 }
