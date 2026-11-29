@@ -306,7 +306,7 @@ export const homeFooter = {
       title: "Company",
       links: [
         { label: "About Us", href: "/about" },
-        { label: "How We Work", href: "#" },
+        { label: "How We Work", href: "/how-we-work" },
         { label: "FAQ", href: "/faq" },
         { label: "Our Work", href: "/our-work" },
       ],
