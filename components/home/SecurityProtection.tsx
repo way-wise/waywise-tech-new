@@ -49,7 +49,7 @@ export function SecurityProtection() {
     >
       <Reveal each>
         <div className="relative">
-          <Container className="py-16 md:py-20 lg:py-20 xl:py-24">
+          <Container className="relative z-10 py-16 md:py-20 lg:py-20 xl:py-24">
             <div className="lg:max-w-[54%] xl:max-w-[880px]">
               <div className="ww-rise">
                 <SectionEyebrow size="lg" tracking="0.078em">
@@ -109,9 +109,9 @@ export function SecurityProtection() {
 
           <div
             style={revealOrder(2)}
-            className="ww-rise px-5 pb-16 md:px-8 md:pb-20 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:flex lg:w-[44%] lg:items-center lg:justify-end lg:p-0 xl:w-[45%]"
+            className="ww-rise px-5 pb-16 md:px-8 md:pb-20 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:flex lg:w-[44%] lg:items-center lg:justify-end lg:p-0 xl:w-[45%]"
           >
-            <div className="mx-auto w-full max-w-160 lg:flex lg:h-full lg:max-w-none lg:justify-end">
+            <div className="relative mx-auto w-full max-w-160 lg:flex lg:h-full lg:max-w-none lg:justify-end">
               <Image
                 src={assets.securityDataProtectionLaptop}
                 alt="Laptop displaying security shield surrounded by data protection icons"
@@ -119,13 +119,22 @@ export function SecurityProtection() {
                 height={700}
                 style={{
                   maskImage:
-                    "linear-gradient(to right, transparent 0%, #000 7%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%)",
+                    "linear-gradient(to right, transparent 0%, #000 7%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
                   maskComposite: "intersect",
                   WebkitMaskImage:
-                    "linear-gradient(to right, transparent 0%, #000 7%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%)",
+                    "linear-gradient(to right, transparent 0%, #000 7%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
                   WebkitMaskComposite: "source-in",
                 }}
                 className="h-auto w-full object-contain lg:h-full lg:w-auto lg:max-w-full"
+              />
+              {/* Soft top & bottom blur + colour fade so edges mix into #f8ece5 */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[10%] bg-linear-to-b from-[#f8ece5] to-transparent backdrop-blur-[5px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[10%] bg-linear-to-t from-[#f8ece5] to-transparent backdrop-blur-[5px]"
               />
             </div>
           </div>
