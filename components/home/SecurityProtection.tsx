@@ -125,7 +125,7 @@ export function SecurityProtection() {
                     "linear-gradient(to right, transparent 0%, #000 7%, #000 96%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%)",
                   WebkitMaskComposite: "source-in",
                 }}
-                className="h-auto w-full object-contain lg:h-full lg:w-auto lg:max-w-full"
+                className="hidden lg:block h-auto w-full object-contain lg:h-full lg:w-auto lg:max-w-full"
               />
               {/* Soft top & bottom blur + colour fade so edges mix into #f8ece5 */}
               <div
