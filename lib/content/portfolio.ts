@@ -206,3 +206,34 @@ export const portfolioShowcase = {
     ...referenceProject,
   })) satisfies PortfolioProject[],
 };
+
+/**
+ * The project grid after the Hero on /our-work (components/portfolio/PortfolioProjects.tsx, owner
+ * 2026-11-29). Same header and categories as `portfolioShowcase`. The category buttons filter the
+ * cards by `categories`; the six cards are still the reference's sample project (the real projects
+ * are not supplied yet), so each lists every category and every button shows all six. The first card
+ * uses the real-estate website photo, as drawn; the others the property dashboard.
+ */
+export const portfolioProjects = {
+  eyebrow: portfolioShowcase.eyebrow,
+  /** Two centred lines: "Why Businesses Choose" / red "WayWise for UI/UX". */
+  heading: { first: "Why Businesses Choose", accent: "WayWise for UI/UX" },
+  description: portfolioShowcase.description,
+  categories: portfolioShowcase.categories,
+  /** Accessible name of the category buttons. */
+  filterLabel: "Filter projects by category",
+  projects: portfolioShowcase.projects.map((project, index) => ({
+    ...project,
+    categories: portfolioShowcase.categories,
+    image:
+      index === 0
+        ? {
+            src: assets.projectRealEstate,
+            width: 1008,
+            height: 1232,
+            alt: "Laptop and phone on a desk showing a real estate website with featured properties",
+          }
+        : project.image,
+  })),
+};
+

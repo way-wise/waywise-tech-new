@@ -3,6 +3,7 @@ import { AboutHero } from "@/components/about/AboutHero";
 import { AboutLeadership } from "@/components/about/AboutLeadership";
 import { AboutPresence } from "@/components/about/AboutPresence";
 import { AboutStory } from "@/components/about/AboutStory";
+import { MissionVision } from "@/components/about/MissionVision";
 import { PinnedSection } from "@/components/motion/PinnedSection";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
 };
 
 /*
-  The About Us page: the combined Hero + Client Logo strip (one section, AboutHero), Our Story, the
-  leadership messages with the stats bar and Our Global Presence, then the shared Our Process and
+  The About Us page: the combined Hero + Client Logo strip (one section, AboutHero), Our Story,
+  Mission & Vision (moved here from the Homepage, owner 2026-11-29), the leadership messages with the stats bar and Our Global Presence, then the shared Our Process and
   Final CTA, reused unchanged, and the shared Footer. Each section holds while the next rises over
   it, ending with the Footer, as on /services and the Service Details pages.
 */
@@ -35,12 +36,20 @@ export default function AboutPage() {
           <AboutHero />
         </PinnedSection>
         {/*
-          Our Story holds while the leadership section rises over it, capped at that section's height
+          Our Story holds while Mission & Vision rises over it, capped at that section's height
           (it can be shorter than this pin on some screens). Since the 942 frame fit (2026-11-17) it
           rests fully in view for 30svh before that section rises, as the Homepage sections do.
         */}
-        <PinnedSection limitCoverTo="#about-leadership" hold="30svh">
+        <PinnedSection limitCoverTo="#mission-vision" hold="30svh">
           <AboutStory />
+        </PinnedSection>
+        {/*
+          Mission & Vision (owner, 2026-11-29: About page only, after Our Story; it was on the
+          Homepage). Same 30svh rest as on the Homepage, then the leadership section rises over it,
+          capped at that section's height.
+        */}
+        <PinnedSection limitCoverTo="#about-leadership" hold="30svh">
+          <MissionVision />
         </PinnedSection>
         {/*
           The leadership section (frozen, reused unchanged) holds while Our Global Presence rises over

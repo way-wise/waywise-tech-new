@@ -108,7 +108,7 @@ function StepCard({ step, order }: { step: WorkProcessStep; order: number }) {
   );
 }
 
-function VennDiagram() {
+function VennDiagram({ clipId }: { clipId: string }) {
   const { leftLabel, middleLabel, rightLabel } = homeWorkProcess.center;
 
   return (
@@ -161,7 +161,7 @@ function VennDiagram() {
       <div className="relative z-10 mx-auto w-[300px] sm:w-[340px] lg:w-[310px] xl:w-[380px]">
         <svg viewBox="0 0 380 260" aria-hidden="true" className="block h-auto w-full">
           <defs>
-            <clipPath id="work-process-venn-left">
+            <clipPath id={clipId}>
               <circle cx="128" cy="130" r="114" />
             </clipPath>
           </defs>
@@ -187,7 +187,7 @@ function VennDiagram() {
             cy="130"
             r="114"
             fill="#D71920"
-            clipPath="url(#work-process-venn-left)"
+            clipPath={`url(#${clipId})`}
           />
         </svg>
 
@@ -240,18 +240,23 @@ function VennDiagram() {
 }
 
 /**
- * Homepage Our Work Process section (placed after Our Work).
- * All copy and step definitions come from `homeWorkProcess` in `lib/content/home.ts`.
+ * The Our Work Process section, on the Homepage (after Our Work) and on /our-work (owner, 2026-11-29,
+ * in place of Our Process there). All copy and step definitions come from `homeWorkProcess` in
+ * `lib/content/home.ts`.
+ *
+ * `idPrefix` keeps the section, heading and SVG clip-path ids unique per page: visited pages stay
+ * mounted (hidden), and a duplicate clip-path id would make the Venn diagram resolve to the hidden
+ * copy. The Homepage uses the default.
  */
-export function WorkProcess() {
+export function WorkProcess({ idPrefix = "work-process" }: { idPrefix?: string }) {
   const { eyebrow, heading, description, steps } = homeWorkProcess;
   const leftSteps = steps.slice(0, 4);
   const rightSteps = steps.slice(4, 8);
 
   return (
     <section
-      id="work-process"
-      aria-labelledby="work-process-heading"
+      id={idPrefix}
+      aria-labelledby={`${idPrefix}-heading`}
       className="relative bg-[#EEE9E1]"
     >
       <Reveal each>
@@ -261,7 +266,7 @@ export function WorkProcess() {
               <SectionEyebrow size="lg" tracking="0.078em">
                 {eyebrow}
               </SectionEyebrow>
-              <SectionHeading id="work-process-heading" tone="navy" className="mt-2">
+              <SectionHeading id={`${idPrefix}-heading`} tone="navy" className="mt-2">
                 {heading.first}{" "}
                 <span className="text-[#D71920]">{heading.accent}</span>
               </SectionHeading>
@@ -282,7 +287,7 @@ export function WorkProcess() {
             </div>
 
             <div style={revealOrder(1)} className="ww-rise order-1 mb-4 lg:order-2 lg:mb-0">
-              <VennDiagram />
+              <VennDiagram clipId={`${idPrefix}-venn-left`} />
             </div>
 
             <div className="order-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">

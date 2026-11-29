@@ -9,7 +9,7 @@ import { homeMissionVision } from "@/lib/content/home";
 const { eyebrow, heading, description, image, cards } = homeMissionVision;
 
 /*
-  The Homepage Mission & Vision section (2026-11-16 redesign, reference `Frame 2147239025.png`,
+  The Mission & Vision section, on the About page since 2026-11-29 (built for the Homepage in the 2026-11-16 redesign, reference `Frame 2147239025.png`,
   1920x942). At 1920 the content runs from y 100 to 842: on the left the eyebrow, a two-line heading,
   a three-line description and the 750x431.5 image (its corners are in the file), its bottom level
   with the second card's; on the right two 750px white cards, 24px apart, filling the same height.
