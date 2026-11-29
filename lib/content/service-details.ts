@@ -143,14 +143,17 @@ export const recentProjects: RecentProjectsContent = {
 
 export const uiUxProductDesign: ServiceDetails = {
   slug: "ui-ux-product-design",
-  title: "UI/UX & Product Design",
+  title: "UI/UX Design Services",
   metaDescription:
-    "We create intuitive, user-focused designs that turn ideas into beautiful digital products and make every interaction simple and engaging.",
+    "Great design makes your website or app effortless to use. We build real user insights, clear screen layouts, and ready-to-code design systems to boost conversions, keep customers happy, and grow your business faster.",
   hero: {
-    breadcrumb: "UI/UX & Product Design",
-    headline: [{ text: "Design Experiences" }, { text: "That", highlight: "People Love" }],
+    breadcrumb: "UI/UX Design Services",
+    headline: [
+      { text: "Build Smart, User-Friendly Digital Products" },
+      { text: "With", highlight: "Top UI/UX Experts" },
+    ],
     description:
-      "We create intuitive, user-focused designs that turn ideas into beautiful digital products and make every interaction simple and engaging.",
+      "Great design makes your website or app effortless to use. We build real user insights, clear screen layouts, and ready-to-code design systems to boost conversions, keep customers happy, and grow your business faster.",
     // The complete Figma export, shown whole. At 3840x1616 it has the hero frame's exact ratio.
     image: {
       src: assets.serviceDetailsHero,
@@ -159,16 +162,19 @@ export const uiUxProductDesign: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for UI/UX" },
+    eyebrow: "Why Choose Way Wise Tech",
+    heading: {
+      first: "Benefits of Choosing",
+      second: "Way Wise Tech UI/UX Design Services",
+    },
     description:
-      "We design simple, modern, and easy-to-use digital products. As a Top Rated Seller on Upwork, our team has experience helping businesses turn ideas into designs that people enjoy using.",
+      "Our UI/UX experts team creates attractive, easy-to-use digital experiences that keep customers engaged. We design user-friendly websites and apps that improve customer satisfaction, build brand trust, and encourage more conversions.",
     points: [
       "User Research & UX Strategy",
       "Wireframes & Prototypes",
       "Modern & Responsive UI Design",
-      "Design Systems & Style Guides",
-      "Collaboration With Our Development Team",
+      "Development Team Collaboration",
+      "User Testing & Improvements",
       "Ongoing Design Support",
     ],
     image: {
@@ -179,10 +185,13 @@ export const uiUxProductDesign: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Designs That Make a", second: "Real Difference" },
+    eyebrow: "Full-Cycle UI/UX Solutions",
+    heading: {
+      first: "Comprehensive UI/UX Design Services",
+      second: "for Business Success",
+    },
     description:
-      "We combine creativity, user research, and business strategy to deliver designs that not only look great, but also drive results.",
+      "Great software fails if people find it hard to use. Way Wise Tech guides your product through every stage-from research and interactive prototypes to clean, developer-ready design systems that drive real market growth.",
     image: {
       src: assets.serviceDetailsDifference,
       width: 1500,
@@ -191,26 +200,30 @@ export const uiUxProductDesign: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["User-Focused", "Approach"],
-        description: "We design with your users in mind to create meaningful experiences.",
+        title: ["UX Research & Strategy", ""],
+        description:
+          "User personas, competitor insights, and clear step-by-step user journey maps.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "Design Team"],
-        description: "Skilled UI/UX designers with experience across different industries.",
+        title: ["Wireframes & Prototypes", ""],
+        description:
+          "Low-to-high fidelity wireframes and clickable previews you can test before coding.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Modern &", "Scalable Designs"],
-        description: "Clear, modern, and easy to scale for future growth and success.",
+        title: ["Web & Mobile UI Design", ""],
+        description:
+          "Clean, modern, mobile-friendly screens built for websites, SaaS, and mobile apps.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["From Idea to Final", "Design"],
-        description: "Complete design support from concept to final delivery.",
+        title: ["UX Audit & Redesign", ""],
+        description:
+          "Practical usability fixes that reduce drop-offs, improve speed, and increase sales.",
         icon: "chat-check",
         tone: "#cef3e4",
       },
@@ -231,7 +244,10 @@ export const customSoftwareDevelopment: ServiceDetails = {
     "We plan, design, and build custom software that simplifies your operations, connects your tools, and grows with your business.",
   hero: {
     breadcrumb: "Custom Software Development",
-    headline: [{ text: "Software Built for" }, { text: "The Way", highlight: "You Work" }],
+    headline: [
+      { text: "Software Built for" },
+      { text: "The Way", highlight: "You Work" },
+    ],
     description:
       "We plan, design, and build custom software that simplifies your operations, connects your tools, and grows with your business.",
     image: {
@@ -274,25 +290,29 @@ export const customSoftwareDevelopment: ServiceDetails = {
     reasons: [
       {
         title: ["Built Around", "Your Workflow"],
-        description: "Software shaped around your processes and the way your team already works.",
+        description:
+          "Software shaped around your processes and the way your team already works.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
         title: ["Experienced", "Development Team"],
-        description: "Skilled developers who write clean, reliable, and maintainable code.",
+        description:
+          "Skilled developers who write clean, reliable, and maintainable code.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
         title: ["Secure &", "Scalable Systems"],
-        description: "Built to protect your data and handle more users as you grow.",
+        description:
+          "Built to protect your data and handle more users as you grow.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
         title: ["From Planning", "to Launch"],
-        description: "Full support from requirements and development to deployment.",
+        description:
+          "Full support from requirements and development to deployment.",
         icon: "chat-check",
         tone: "#cef3e4",
       },
@@ -313,7 +333,10 @@ export const webDevelopment: ServiceDetails = {
     "We design and develop fast, secure, and responsive websites that attract customers, build trust, and grow with your business.",
   hero: {
     breadcrumb: "Web Development",
-    headline: [{ text: "Websites Built to" }, { text: "Help", highlight: "You Grow" }],
+    headline: [
+      { text: "Websites Built to" },
+      { text: "Help", highlight: "You Grow" },
+    ],
     description:
       "We design and develop fast, secure, and responsive websites that attract customers, build trust, and grow with your business.",
     image: {
@@ -356,19 +379,22 @@ export const webDevelopment: ServiceDetails = {
     reasons: [
       {
         title: ["Built Around", "Your Goals"],
-        description: "We plan every website around your business and its goals.",
+        description:
+          "We plan every website around your business and its goals.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
         title: ["Experienced", "Web Team"],
-        description: "Skilled designers and developers who build reliable websites.",
+        description:
+          "Skilled designers and developers who build reliable websites.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
         title: ["Fast &", "Responsive Sites"],
-        description: "Fast-loading websites that work smoothly on every screen.",
+        description:
+          "Fast-loading websites that work smoothly on every screen.",
         icon: "laptop",
         tone: "#fedcdd",
       },
@@ -395,7 +421,10 @@ export const mobileAppDevelopment: ServiceDetails = {
     "We design and build user-friendly iOS and Android apps that make your services easy to access, simple to use, and ready to grow.",
   hero: {
     breadcrumb: "Mobile App Development",
-    headline: [{ text: "Mobile Apps Built" }, { text: "for", highlight: "Your Customers" }],
+    headline: [
+      { text: "Mobile Apps Built" },
+      { text: "for", highlight: "Your Customers" },
+    ],
     description:
       "We design and build user-friendly iOS and Android apps that make your services easy to access, simple to use, and ready to grow.",
     image: {
@@ -477,7 +506,10 @@ export const aiDataAutomation: ServiceDetails = {
     "We build practical AI, data, and automation solutions that save your team time, reduce manual work, and support better decisions.",
   hero: {
     breadcrumb: "AI, Data & Automation",
-    headline: [{ text: "Save Time With" }, { text: "AI &", highlight: "Automation" }],
+    headline: [
+      { text: "Save Time With" },
+      { text: "AI &", highlight: "Automation" },
+    ],
     description:
       "We build practical AI, data, and automation solutions that save your team time, reduce manual work, and support better decisions.",
     image: {
@@ -526,7 +558,8 @@ export const aiDataAutomation: ServiceDetails = {
       },
       {
         title: ["Experienced", "AI & Data Team"],
-        description: "Skilled developers who work with AI, data, and automation.",
+        description:
+          "Skilled developers who work with AI, data, and automation.",
         icon: "team",
         tone: "#c0d0fe",
       },
@@ -560,7 +593,10 @@ export const brandingDigitalGrowth: ServiceDetails = {
     "We help businesses build a clear, consistent brand and grow their online visibility through SEO, content, and digital marketing.",
   hero: {
     breadcrumb: "Branding & Digital Growth",
-    headline: [{ text: "Build a Brand" }, { text: "People", highlight: "Remember" }],
+    headline: [
+      { text: "Build a Brand" },
+      { text: "People", highlight: "Remember" },
+    ],
     description:
       "We help businesses build a clear, consistent brand and grow their online visibility through SEO, content, and digital marketing.",
     image: {
@@ -603,7 +639,8 @@ export const brandingDigitalGrowth: ServiceDetails = {
     reasons: [
       {
         title: ["Strategy-Led", "Branding"],
-        description: "Every brand decision starts with your goals and audience.",
+        description:
+          "Every brand decision starts with your goals and audience.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
@@ -642,7 +679,10 @@ export const cloudApiDevops: ServiceDetails = {
     "We set up secure cloud infrastructure, build reliable APIs, and automate deployments so your systems stay fast, stable, and easy to scale.",
   hero: {
     breadcrumb: "Cloud, API & DevOps",
-    headline: [{ text: "Cloud Systems" }, { text: "Built to", highlight: "Scale" }],
+    headline: [
+      { text: "Cloud Systems" },
+      { text: "Built to", highlight: "Scale" },
+    ],
     description:
       "We set up secure cloud infrastructure, build reliable APIs, and automate deployments so your systems stay fast, stable, and easy to scale.",
     image: {
@@ -691,7 +731,8 @@ export const cloudApiDevops: ServiceDetails = {
       },
       {
         title: ["Experienced", "DevOps Team"],
-        description: "Skilled engineers who work with cloud, APIs, and automation.",
+        description:
+          "Skilled engineers who work with cloud, APIs, and automation.",
         icon: "team",
         tone: "#c0d0fe",
       },
@@ -724,7 +765,10 @@ export const supportMaintenance: ServiceDetails = {
     "We keep your websites, apps, and software secure, up to date, and running smoothly with ongoing support you can count on.",
   hero: {
     breadcrumb: "Support & Maintenance",
-    headline: [{ text: "Software That" }, { text: "Keeps", highlight: "Running" }],
+    headline: [
+      { text: "Software That" },
+      { text: "Keeps", highlight: "Running" },
+    ],
     description:
       "We keep your websites, apps, and software secure, up to date, and running smoothly with ongoing support you can count on.",
     image: {

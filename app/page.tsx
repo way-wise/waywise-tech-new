@@ -2,9 +2,8 @@ import { ClientLogos } from "@/components/sections/ClientLogos";
 import { ClientTestimonials } from "@/components/home/ClientTestimonials";
 import { Hero } from "@/components/home/Hero";
 import { SecurityProtection } from "@/components/home/SecurityProtection";
-import { WorkProcess } from "@/components/home/WorkProcess";
+import { WorkProcess } from "@/components/sections/WorkProcess";
 import { Industries } from "@/components/sections/industries/Industries";
-import { MissionVision } from "@/components/home/MissionVision";
 import { OurWork } from "@/components/home/OurWork";
 import { PinnedSection } from "@/components/motion/PinnedSection";
 import { Services } from "@/components/sections/Services";
@@ -38,10 +37,6 @@ export default function Home() {
         <PinnedSection hold="30svh">
           {/* 2026-11-16 redesign: one 1920x942 frame, Homepage-only card copy. */}
           <Services services={homeServiceCards} />
-        </PinnedSection>
-        {/* Same 30svh hold as Services, so Industries does not peek into its 1920x942 frame. */}
-        <PinnedSection hold="30svh">
-          <MissionVision />
         </PinnedSection>
         {/* 2026-11-16 redesign (three cards in view, no Phase cards); hold as above, for Our Work. */}
         <PinnedSection hold="30svh">

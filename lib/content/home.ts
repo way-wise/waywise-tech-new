@@ -206,7 +206,7 @@ export const servicesPageCards = allServiceCards.map((card) => ({
 }));
 
 /**
- * The Homepage Mission & Vision section (components/home/MissionVision.tsx), transcribed from the
+ * The Mission & Vision section (components/about/MissionVision.tsx, on the About page since 2026-11-29; it was on the Homepage), transcribed from the
  * 2026-11-16 reference (`Frame 2147239025.png`) exactly as drawn.
  *
  * TO CONFIRM WITH THE OWNER: the eyebrow and heading repeat the Case Study's "The Challenge & Our
@@ -270,7 +270,7 @@ export const homeIndustryCards = industryCards.map((card) => ({
  */
 export const homeFooter = {
   /** The owner's exact button text (the reference reads "Start Our Free Consultation"). */
-  cta: { label: "START YOUR FREE CONSULTATION", href: "/contact#contact-form" },
+  cta: { label: "BOOK YOUR FREE CONSULTATION", href: "/contact#contact-form" },
   columns: [
     {
       title: "Services",
@@ -536,7 +536,7 @@ export type WorkProcessStep = {
 };
 
 /**
- * The Homepage Our Work Process section (components/home/WorkProcess.tsx), placed after Our Work.
+ * The Our Work Process section (components/sections/WorkProcess.tsx): on the Homepage after Our Work, and on /our-work since 2026-11-29.
  */
 export const homeWorkProcess = {
   eyebrow: "Our Work Process",

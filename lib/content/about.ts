@@ -35,21 +35,14 @@ export const aboutStory = {
     "Today, our designers, developers, and technology experts work together to build websites, mobile apps, custom software, and AI-powered solutions that solve real business problems. We believe technology should be simple, useful, and built around the needs of every business.",
   ],
   locations: [
-    {
-      label: "California, USA",
-      image: { src: assets.aboutStoryTeam, width: 706, height: 573, alt: "The Way Wise Tech team standing together in their office" },
-    },
+    
     {
       label: "California, USA",
       image: { src: assets.aboutStoryCalifornia, width: 706, height: 573, alt: "City skyline of high-rise towers at sunset across the water" },
     },
     {
-      label: "Dubai, UAE",
+      label: "South Asia",
       image: { src: assets.aboutStoryDubai, width: 706, height: 573, alt: "Dubai skyline with the Burj Khalifa under a blue sky" },
-    },
-    {
-      label: "Dhaka, Bangladesh",
-      image: { src: assets.aboutStoryDhaka, width: 706, height: 573, alt: "Aerial view of a dense city at dusk" },
     },
   ],
 };
@@ -102,18 +95,32 @@ export const aboutLeadership = {
   stats: industryStats,
 };
 
-/** "Our Global Presence" on the About Us page, as written in its reference (Frame 2147239135.png). */
+/** Icons drawn in AboutPresence.tsx for the office cards. */
+export type AboutOfficeIcon = "team" | "gear";
+
+/**
+ * "Our Global Presence" on the About Us page. Redesigned 2026-11-29 (owner's reference): two office
+ * cards, each with an icon, the office name, its role and six operations in two columns. The
+ * operations are listed column by column, as they read in the design.
+ */
 export const aboutPresence = {
   eyebrow: "Our Global Presence",
   heading: { first: "A Global Team", second: "Working as One" },
   description:
     "Our team works across different locations to provide reliable service, clear communication, and modern digital solutions for businesses worldwide.",
-  operationsLabel: "Key Operations:",
   offices: [
     {
-      title: "Headquarters",
-      location: "Santa Clarita, CA 91351, USA",
-      operations: ["Business Strategy", "Sales & Marketing", "Client Support", "Finance & Administration"],
+      title: "Way Wise Tech USA",
+      subtitle: "Admin & Operations",
+      icon: "team" as AboutOfficeIcon,
+      operations: [
+        "Business Administration",
+        "Client Management",
+        "Offshore Team Management",
+        "Sales & Marketing",
+        "Legal & Compliance",
+        "Finance & Operations",
+      ],
       image: {
         src: assets.aboutOfficeUsa,
         width: 1008,
@@ -122,25 +129,23 @@ export const aboutPresence = {
       },
     },
     {
-      title: "Development Center",
-      location: "Dubai, UAE",
-      operations: ["UI/UX & Product Design", "Software Development", "Mobile App Development", "AI & Automation", "Cloud & DevOps"],
+      title: "Way Wise Tech South Asia",
+      subtitle: "Production House",
+      icon: "gear" as AboutOfficeIcon,
+      operations: [
+        "Research & Development",
+        "Software Production",
+        "Project Delivery Management",
+        "UI/UX & Product Engineering",
+        "Quality Control (QC)",
+        "System Maintenance",
+      ],
+      // As drawn: the design shows the Dubai skyline on this card.
       image: {
         src: assets.aboutOfficeUae,
         width: 1008,
         height: 700,
         alt: "Dubai skyline at dusk with the Burj Khalifa at its centre",
-      },
-    },
-    {
-      title: "Operations Office",
-      location: "Remote & International Support",
-      operations: ["Project Coordination", "Quality Assurance", "SEO & Digital Marketing", "Technical Support"],
-      image: {
-        src: assets.aboutOfficeInternational,
-        width: 1008,
-        height: 700,
-        alt: "City lights reflected in a river at night",
       },
     },
   ],
