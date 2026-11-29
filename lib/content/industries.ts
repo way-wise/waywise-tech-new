@@ -287,7 +287,7 @@ export type IndustryPhaseCard = {
 };
 
 /** Colour theme of an industry's phase cards (the colours are set in IndustryShowcase.tsx). */
-export type IndustryShowcaseTheme = "gold" | "navy" | "olive" | "rust";
+export type IndustryShowcaseTheme = "gold" | "navy" | "olive" | "rust" | "maroon";
 
 export type IndustryShowcaseItem = {
   title: string;
@@ -804,8 +804,6 @@ export const industryShowcase: IndustryShowcaseItem[] = [
       caption: { title: "Scan to explore", text: "Our Restaurant Solutions" },
     },
     action: { label: "Contact for Price", href: "/contact" },
-    // Phase 2 and 3 accordion titles are as drawn; the design repeats the healthcare titles there,
-    // so they are expected to change with this industry's own feature list.
     phases: [
       {
         phase: "Phase 1",
@@ -814,10 +812,43 @@ export const industryShowcase: IndustryShowcaseItem[] = [
           "Build a professional brand and website that attracts local diners and brings more customers through your doors.",
         icon: "monitor",
         features: [
-          { title: "Brand & Identity", points: [] },
-          { title: "Business Website", points: [] },
-          { title: "Local SEO & Lead Generation", points: [] },
-          { title: "Hosting & Security", points: [] },
+          {
+            title: "Brand & Identity",
+            points: [
+              "Logo & Brand Guide",
+              "Print & Digital Menu Design",
+              "Business Cards, Signs & Packaging Design",
+            ],
+          },
+          {
+            title: "Restaurant Website",
+            points: [
+              "UX Research & Competitor Analysis",
+              "Design System, UI Design & Prototyping",
+              "Responsive Wireframe Design (Mobile, Tablet & Desktop)",
+              "5–10 Page Responsive Website",
+              "ADA / WCAG Ready",
+              "Catering & Event Inquiry Forms",
+              "Interactive Menu with Photos & Dietary Labels",
+              "Photo Gallery & Chef/Team Profiles",
+            ],
+          },
+          {
+            title: "Local SEO & Lead Generation",
+            points: [
+              "Local SEO & Google Business Profile Setup",
+              "Menu, Business Hours & Location Setup",
+              "Click-to-Call & Google Maps Integration",
+              "Reservation Request Form (Name, Phone & Email)",
+            ],
+          },
+          {
+            title: "Hosting & Security",
+            points: [
+              "Domain, Hosting & Email (First Year)",
+              "SSL & Daily Backups",
+            ],
+          },
         ],
         note: { label: "FREE", text: "30 days of post-launch support" },
       },
@@ -828,10 +859,41 @@ export const industryShowcase: IndustryShowcaseItem[] = [
           "Let customers explore your menu, place orders, reserve tables, and pay online anytime.",
         icon: "users",
         features: [
-          { title: "Online Booking & Intake", points: [] },
-          { title: "Secure Patient Portal", points: [] },
-          { title: "Appointment Reminders & Communication", points: [] },
-          { title: "Grow Your Practice", points: [] },
+          {
+            title: "Commission-Free Ordering",
+            points: [
+              "Online Pickup & Delivery Ordering",
+              "QR Code-Based Table Ordering",
+              "Catering & Bulk Order Management",
+              "Scheduled Pickup & Delivery Times",
+            ],
+          },
+          {
+            title: "Reservation & Guest Management",
+            points: [
+              "24/7 Real-Time Table Booking",
+              "Private Dining & Event Booking",
+              "Guest Accounts & Order History",
+              "Secure Online Payments",
+            ],
+          },
+          {
+            title: "Order Updates & Notifications",
+            points: [
+              "Automated SMS & Email Order Alerts",
+              "Real-Time Order Ready Notifications",
+              "Automated Reservation Reminders",
+            ],
+          },
+          {
+            title: "Guest Retention & Growth",
+            points: [
+              "Targeted Local SEO Strategy",
+              "Loyalty Programs & Gift Cards",
+              "Automated Customer Review Requests",
+              "Coupons & Promotional Codes",
+            ],
+          },
         ],
         note: { label: "FREE", text: "60 days of support + staff training session" },
       },
@@ -842,11 +904,196 @@ export const industryShowcase: IndustryShowcaseItem[] = [
           "Everything in Phases 1 & 2, plus your own custom system to manage orders, inventory, staff, and daily operations.",
         icon: "layers",
         features: [
-          { title: "Patient Records & Care", points: [] },
-          { title: "Scheduling & Billing", points: [] },
-          { title: "Reports & AI", points: [] },
-          { title: "Team & Staff Management", points: [] },
-          { title: "Security & Growth", points: [] },
+          {
+            title: "Order & Kitchen Management",
+            points: [
+              "Centralized Order Management",
+              "Kitchen Display System",
+              "Reservations & Table Management",
+              "POS System Integration",
+              "In-House & Third-Party Delivery Sync (Uber Eats)",
+            ],
+          },
+          {
+            title: "Menu, Inventory & Cost Control",
+            points: [
+              "Manage Menus Across Locations",
+              "Recipe & Food Cost Tracking",
+              "Stock & Inventory Alerts",
+              "Ingredient & Supplier Management",
+            ],
+          },
+          {
+            title: "Team & Store Management",
+            points: [
+              "Staff Portal & Shift Scheduling",
+              "Role-Based Staff Access",
+              "Multi-Location Staff Management",
+            ],
+          },
+          {
+            title: "Reports & Analytics",
+            points: [
+              "Sales & Revenue Dashboard",
+              "Best-Selling Items & Peak-Hour Reports",
+              "AI-Powered Sales Insights & Forecasting",
+            ],
+          },
+          {
+            title: "Guest & Loyalty Management",
+            points: [
+              "Loyalty & Rewards Program",
+              "SMS & Email Marketing",
+              "Guest Segmentation & Personalized Offers",
+              "Automated Promotional Campaigns",
+            ],
+          },
+        ],
+        note: { label: "FREE", text: "90 days of support + staff training session" },
+      },
+    ],
+  },
+  {
+    // A word joiner after the hyphen keeps "E-Commerce" on one line, as drawn.
+    title: "Retail Shop & E-⁠Commerce Business",
+    theme: "maroon",
+    // As drawn: this repeats the Restaurant description ("diners", "food brand"); to confirm.
+    description: "Reach more diners, boost online orders, and build a stronger food brand.",
+    image: {
+      src: assets.industryEcommerceShowcase,
+      width: 457,
+      height: 530,
+      alt: "Shop assistant showing a tablet to a smiling customer in a retail store",
+    },
+    qr: {
+      src: assets.industryEcommerceQr,
+      width: 72,
+      height: 72,
+      alt: "QR code: scan to explore our e-commerce solutions",
+      caption: { title: "Scan to explore", text: "Our E-Commerce Solutions" },
+    },
+    action: { label: "Contact for Price", href: "/contact" },
+    phases: [
+      {
+        phase: "Phase 1",
+        title: "Retail Launch",
+        description:
+          "Establish a professional brand and website that attracts shoppers and builds customer trust.",
+        icon: "monitor",
+        features: [
+          {
+            title: "Brand & Identity",
+            points: ["Logo & Brand Guide", "Social Media & Promo Graphics", "Business Cards, Signs & Packaging Design"],
+          },
+          {
+            title: "Store Website",
+            points: [
+              "UX Research & Competitor Analysis",
+              "Design System, UI Design & Prototyping",
+              "Responsive Wireframe Design (Mobile, Tablet & Desktop)",
+              "5–10 Page Responsive Website",
+              "ADA / WCAG Ready",
+              "Product & Category Pages",
+              "Photo Gallery & Brand Story",
+              "Store Hours, Location & Directions",
+            ],
+          },
+          {
+            title: "Local SEO & Lead Generation",
+            points: ["Local SEO & Google Business Profile Setup", "Contact & Product Inquiry Forms", "Social Profile Setup"],
+          },
+          {
+            title: "Hosting & Security",
+            points: ["Domain, Hosting & Email (First Year)", "SSL & Daily Backups"],
+          },
+        ],
+        note: { label: "FREE", text: "30 days of post-launch support" },
+      },
+      {
+        phase: "Phase 2",
+        title: "Online Store Platform",
+        description:
+          "Sell products online, accept secure payments, and give customers a seamless shopping experience.",
+        icon: "users",
+        features: [
+          {
+            title: "Your Online Store",
+            points: [
+              "Full Online Store & Shopping Cart",
+              "Fast & Secure Mobile Checkout",
+              "Customer Accounts, Wishlists & Order History",
+              "Buy Online & Pick Up in Store",
+            ],
+          },
+          {
+            title: "Product & Order Management",
+            points: [
+              "Easy Product & Variant Management",
+              "Inventory Tracking & Low-Stock Alerts",
+              "Shipping & Order Tracking",
+              "Automatic Sales Tax Management",
+            ],
+          },
+          {
+            title: "Sales & Marketing",
+            points: ["Discount Codes & Promotional Campaigns", "Abandoned Cart Emails & SMS", "Google Shopping Listings"],
+          },
+          {
+            title: "Customer Retention & Growth",
+            points: [
+              "Product Reviews & Photo Testimonials",
+              "Automated Customer Follow-Ups & Retention",
+              "Targeted SEO Strategy",
+            ],
+          },
+        ],
+        note: { label: "FREE", text: "60 days of support + staff training session" },
+      },
+      {
+        phase: "Phase 3",
+        title: "Smart Commerce Management",
+        description:
+          "Everything in Phases 1 & 2, plus your own custom system to manage inventory, sales, staff, and daily operations.",
+        icon: "layers",
+        features: [
+          {
+            title: "Order & Sales Management",
+            points: [
+              "Centralized Order Management",
+              "POS & In-Store Sync",
+              "Marketplace Order Sync",
+              "Returns & Exchanges",
+              "Wholesale & B2B Order Management",
+            ],
+          },
+          {
+            title: "Inventory & Supplier Management",
+            points: [
+              "Multi-Store & Warehouse Inventory",
+              "Barcode Scanning & Stock Audits",
+              "Purchase Orders & Supplier Management",
+            ],
+          },
+          {
+            title: "Team & Store Management",
+            points: ["Multi-Store Management", "User Roles & Permissions", "Staff Portal & Multi-User Access"],
+          },
+          {
+            title: "Reports & Analytics",
+            points: [
+              "Sales & Profitability Dashboard",
+              "Best-Selling Products & Inventory Reports",
+              "AI Product Suggestions & Demand Forecasts",
+            ],
+          },
+          {
+            title: "Customers & Loyalty",
+            points: [
+              "Email & SMS Marketing Automation",
+              "Customer Profiles & Segmentation",
+              "Loyalty Programs & Gift Card Management",
+            ],
+          },
         ],
         note: { label: "FREE", text: "90 days of support + staff training session" },
       },

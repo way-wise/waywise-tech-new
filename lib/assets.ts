@@ -32,6 +32,8 @@ export const assets = {
   industryPlumberQr: "/images/industries/plumber-qr.png", // 75x72, the bare QR code on transparent (frame and caption drawn in code)
   industryRestaurantQr: "/images/industries/restaurant-qr.png", // 72x72, the bare QR code on transparent (frame and caption drawn in code)
   industryRestaurant: "/images/industries/restaurant.png", // 457x530, chef with a rust fade, rounded corners in the file (replaced 2026-11-26)
+  industryEcommerceShowcase: "/images/industries/ecommerce.png", // 457x530, retail shop with a maroon fade, rounded corners in the file
+  industryEcommerceQr: "/images/industries/ecommerce-qr.png", // 72x72, the bare QR code on transparent (frame and caption drawn in code)
   industryRetailers: "/images/industries/retailers.png",
   industryDoctor: "/images/industries/doctor.png",
   industryPlumbers: "/images/industries/plumbers.png",
