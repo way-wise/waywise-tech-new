@@ -1,4 +1,5 @@
 import { assets } from "@/lib/assets";
+import type { ourProcess } from "@/lib/content/process";
 
 /*
   Content for the Service Details pages, one entry per service. Every page renders through
@@ -93,13 +94,14 @@ export type ServiceDetails = {
   hero: {
     /** The current page in the breadcrumb, after "Home". */
     breadcrumb: string;
-    /** Exactly two lines, as in the design. */
-    headline: [HeadlineLine, HeadlineLine];
+    /** Headline lines, each rendered on its own line. */
+    headline: HeadlineLine[];
     description: string;
     image: HeroArtwork;
   };
   whyChoose: WhyChooseContent;
   whyChooseUs: WhyChooseUsContent;
+  process?: typeof ourProcess;
 };
 
 /** Recent Projects, identical on every Service Details page (owner decision). */
@@ -149,8 +151,13 @@ export const uiUxProductDesign: ServiceDetails = {
   hero: {
     breadcrumb: "UI/UX Design Services",
     headline: [
-      { text: "Build Smart, User-Friendly Digital Products" },
-      { text: "With", highlight: "Top UI/UX Experts" },
+      { text: "Build Smart," },
+      { text: "User-Friendly" },
+      { text: "Digital Products" },
+      {
+        text: "With",
+        highlight: "Top UI/UX Experts",
+      },
     ],
     description:
       "Great design makes your website or app effortless to use. We build real user insights, clear screen layouts, and ready-to-code design systems to boost conversions, keep customers happy, and grow your business faster.",
@@ -416,22 +423,60 @@ export const webDevelopment: ServiceDetails = {
 */
 export const mobileAppDevelopment: ServiceDetails = {
   slug: "mobile-app-development",
-  title: "Mobile App Development",
+  title: "Mobile Application Development",
   metaDescription:
-    "We design and build user-friendly iOS and Android apps that make your services easy to access, simple to use, and ready to grow.",
+    "We build custom iOS, Android, and cross-platform mobile applications designed around your business goals and your users needs. Using a transparent development process, we deliver fast, secure, and scalable apps that keep customers engaged and simplify daily operations.",
   hero: {
     breadcrumb: "Mobile App Development",
     headline: [
-      { text: "Mobile Apps Built" },
-      { text: "for", highlight: "Your Customers" },
+      { text: "Turn Your Ideas Into" },
+      { text: "Intuitive, High-Performing" },
+      { text: "Mobile Apps Built to" },
+      { text: "Grow", highlight: "Your Business." },
     ],
     description:
-      "We design and build user-friendly iOS and Android apps that make your services easy to access, simple to use, and ready to grow.",
+      "We build custom iOS, Android, and cross-platform mobile applications designed around your business goals and your users needs. Using a transparent development process, we deliver fast, secure, and scalable apps that keep customers engaged and simplify daily operations.",
     image: {
       src: assets.mobileAppHero,
       width: 3840,
       height: 1616,
     },
+  },
+  process: {
+    eyebrow: "Road Map / Work Process",
+    heading: {
+      first: "Our Mobile App Development",
+      accent: "Road Map / Work Process",
+    },
+    description:
+      "From strategy to launch, we deliver mobile app solutions that fit your business goals.",
+    steps: [
+      {
+        title: "Discovery & Strategy",
+        description:
+          "We understand your vision, define project goals, identify user needs, and prioritize key features for measurable success.",
+      },
+      {
+        title: "Planning & Architecture",
+        description:
+          "We establish the right tools, technology, roadmap, and system architecture to ensure a smooth development journey.",
+      },
+      {
+        title: "Design, Development & QA",
+        description:
+          "Transform ideas into engaging designs, build essential features, and maintain quality at every step.",
+      },
+      {
+        title: "User Acceptance Testing (UAT)",
+        description:
+          "Test real-world functionality, usability, and performance to ensure everything works smoothly for your users.",
+      },
+      {
+        title: "Launch & Ongoing Support",
+        description:
+          "Launch your app on the App Store and Google Play, with continuous updates, monitoring, and reliable support.",
+      },
+    ],
   },
   whyChoose: {
     eyebrow: "Why Choose WayWise",

@@ -36,7 +36,7 @@ export function ServiceDetailsPage({ service }: { service: ServiceDetails }) {
         </PinnedSection>
         {/* The /services section, reused exactly as it is, with the same 30svh rest in its 942 frame. */}
         <PinnedSection hold="var(--op-hold, 30svh)">
-          <OurProcess />
+          <OurProcess content={service.process} />
         </PinnedSection>
         {/* A 942 frame since 2026-11-17: it rests in view for 30svh before the next section rises. */}
         <PinnedSection hold="30svh">
