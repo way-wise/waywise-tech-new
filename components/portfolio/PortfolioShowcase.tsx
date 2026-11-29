@@ -4,7 +4,10 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { Reveal } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/revealOrder";
-import { portfolioShowcase, type PortfolioProject } from "@/lib/content/portfolio";
+import {
+  portfolioShowcase,
+  type PortfolioProject,
+} from "@/lib/content/portfolio";
 import { ShowcaseFan } from "./ShowcaseFan";
 
 /*
@@ -39,7 +42,7 @@ const card = (px: number) => `calc(var(--sf-w)*${(px / 513).toFixed(4)})`;
 function ProjectCard({ project }: { project: PortfolioProject }) {
   return (
     <article className="relative flex flex-col overflow-hidden rounded-[inherit] bg-white">
-      <div className="relative aspect-[1026/840]">
+      <div className="relative aspect-1026/840">
         <AssetImage
           src={project.image.src}
           alt={project.image.alt}
@@ -64,8 +67,11 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
           ))}
         </ul>
         <h3
-          className="leading-[1.25] font-semibold tracking-[-0.005em] text-ink"
-          style={{ marginTop: `max(10px, ${card(12)})`, fontSize: `max(20px, ${card(28)})` }}
+          className="leading-tight font-semibold tracking-[-0.005em] text-ink"
+          style={{
+            marginTop: `max(10px, ${card(12)})`,
+            fontSize: `max(20px, ${card(28)})`,
+          }}
         >
           <Link
             href="/case-study"
@@ -75,8 +81,11 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
           </Link>
         </h3>
         <p
-          className="leading-[1.5] text-ink-muted"
-          style={{ marginTop: `max(6px, ${card(13)})`, fontSize: `max(16px, ${card(20)})` }}
+          className="leading-normal text-ink-muted"
+          style={{
+            marginTop: `max(6px, ${card(13)})`,
+            fontSize: `max(16px, ${card(20)})`,
+          }}
         >
           {project.description}
         </p>
@@ -96,7 +105,8 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
  * the text comes first and the fan follows, centred at full width.
  */
 export function PortfolioShowcase() {
-  const { eyebrow, heading, description, categories, listLabel, projects } = portfolioShowcase;
+  const { eyebrow, heading, description, categories, listLabel, projects } =
+    portfolioShowcase;
 
   return (
     <section
@@ -107,7 +117,10 @@ export function PortfolioShowcase() {
       <div
         className={`grid gap-10 py-12 md:gap-12 md:py-16 lg:py-20 xl:grid-cols-[var(--g)_minmax(0,510fr)_minmax(0,1050fr)_var(--g)] xl:items-center xl:gap-0 xl:pt-[calc(var(--u)*82)] xl:pb-[calc(var(--u)*68)] ${layout}`}
       >
-        <Reveal each className="min-w-0 px-[var(--g)] xl:col-start-2 xl:-mt-[calc(var(--u)*16)] xl:px-0">
+        <Reveal
+          each
+          className="min-w-0 px-(--g) xl:col-start-2 xl:mt-[calc(-16*var(--u))] xl:px-0"
+        >
           <SectionEyebrow weight="bold" tracking="0.1em" className="ww-rise">
             {eyebrow}
           </SectionEyebrow>
@@ -147,7 +160,7 @@ export function PortfolioShowcase() {
           </ul>
         </Reveal>
 
-        <Reveal className="min-w-0 px-[var(--g)] xl:col-[3/5] xl:px-0">
+        <Reveal className="min-w-0 px-(--g) xl:col-[3/5] xl:px-0">
           <div className="ww-rise">
             <ShowcaseFan
               label={listLabel}

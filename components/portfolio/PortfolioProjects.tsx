@@ -11,7 +11,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/revealOrder";
 import { portfolioProjects } from "@/lib/content/portfolio";
 
-const { eyebrow, heading, description, categories, filterLabel, projects } = portfolioProjects;
+const { eyebrow, heading, description, categories, filterLabel, projects } =
+  portfolioProjects;
 
 /**
  * The project grid after the Hero + logos on /our-work (owner's reference, 2026-11-29). At 1920: a
@@ -24,7 +25,9 @@ const { eyebrow, heading, description, categories, filterLabel, projects } = por
  */
 export function PortfolioProjects() {
   const [active, setActive] = useState(categories[0]);
-  const shown = projects.filter((project) => project.categories.includes(active));
+  const shown = projects.filter((project) =>
+    project.categories.includes(active),
+  );
 
   return (
     <section
@@ -35,10 +38,17 @@ export function PortfolioProjects() {
       <Container className="py-14 md:py-20 lg:py-[calc(var(--u)*100)]">
         <Reveal each>
           <div className="flex flex-col items-center text-center">
-            <SectionEyebrow weight="bold" tracking="0.069em" className="ww-rise">
+            <SectionEyebrow
+              weight="bold"
+              tracking="0.069em"
+              className="ww-rise"
+            >
               {eyebrow}
             </SectionEyebrow>
-            <SectionHeading id="portfolio-projects-heading" className="mt-2 lg:mt-[calc(var(--u)*10)]">
+            <SectionHeading
+              id="portfolio-projects-heading"
+              className="mt-2 lg:mt-[calc(var(--u)*10)]"
+            >
               <MaskLine order={1}>{heading.first}</MaskLine>
               <MaskLine order={2} className="text-brand">
                 {heading.accent}
@@ -80,9 +90,13 @@ export function PortfolioProjects() {
 
           <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:mt-[calc(var(--u)*41)] lg:grid-cols-3 lg:gap-x-[calc(var(--u)*24)] lg:gap-y-[calc(var(--u)*25)]">
             {shown.map((project, index) => (
-              <li key={project.id} style={revealOrder(5 + (index % 3))} className="ww-rise">
+              <li
+                key={project.id}
+                style={revealOrder(5 + (index % 3))}
+                className="ww-rise"
+              >
                 <article className="relative flex h-full flex-col overflow-hidden rounded-xl bg-white transition-[translate,box-shadow] duration-300 ease-out focus-within:shadow-[0_8px_20px_rgba(35,31,32,0.1)] hover:shadow-[0_8px_20px_rgba(35,31,32,0.1)] motion-safe:focus-within:-translate-y-1 motion-safe:hover:-translate-y-1">
-                  <div className="relative aspect-[504/360] overflow-hidden">
+                  <div className="relative aspect-504/360 overflow-hidden">
                     <AssetImage
                       src={project.image.src}
                       alt={project.image.alt}
@@ -101,7 +115,7 @@ export function PortfolioProjects() {
                         </li>
                       ))}
                     </ul>
-                    <h3 className="mt-3 text-[24px] leading-[1.25] font-semibold text-ink lg:mt-[calc(var(--u)*14)] lg:text-[max(20px,calc(var(--u)*28))]">
+                    <h3 className="mt-3 text-[24px] leading-tight font-semibold text-ink lg:mt-[calc(var(--u)*14)] lg:text-[max(20px,calc(var(--u)*28))]">
                       <Link
                         href="/case-study"
                         className="outline-none transition-colors hover:text-brand after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-ink"
@@ -109,7 +123,7 @@ export function PortfolioProjects() {
                         {project.title}
                       </Link>
                     </h3>
-                    <p className="mt-2 text-[16px] leading-[1.5] text-ink-muted lg:mt-[calc(var(--u)*10)] lg:text-[max(15px,calc(var(--u)*20))]">
+                    <p className="mt-2 text-[16px] leading-normal text-ink-muted lg:mt-[calc(var(--u)*10)] lg:text-[max(15px,calc(var(--u)*20))]">
                       {project.description}
                     </p>
                   </div>

@@ -50,8 +50,7 @@ const columns = [
   },
 ];
 
-// Labels and icons are shared; the social and legal links below stay "#" placeholders.
-const legal = legalLinks.map((link) => link.label);
+// Labels and icons are shared; the social links below stay "#" placeholders.
 
 const focusRing =
   "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -146,13 +145,13 @@ export function SiteFooter() {
           <p>© 2026 Way Wise Tech. All rights reserved.</p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-[30px] gap-y-2">
-              {legal.map((item) => (
-                <li key={item}>
+              {legalLinks.map((item) => (
+                <li key={item.label}>
                   <Link
-                    href="#"
+                    href={item.href}
                     className={`inline-block transition-colors duration-200 hover:text-white ${focusRing}`}
                   >
-                    {item}
+                    {item.label}
                   </Link>
                 </li>
               ))}
