@@ -9,13 +9,13 @@
   owner.
 */
 export const companyProfile = {
-  /** Served from public/. A sample file until the owner supplies the final profile. */
+  /** Served from public/. The owner's company profile (updated 2026-11-29: 14 A3-landscape spreads, 13.7 MB). */
   pdf: "/file/company-profile.pdf",
   /**
    * How the PDF is laid out:
    * - "spreads": a printed fold-out brochure. Every PDF page is two booklet pages side by side; the
    *   first PDF page is the outside (back cover on the left, front cover on the right), the rest are
-   *   the inside spreads in order. The booklet cuts each into its two pages (the sample file).
+   *   the inside spreads in order. The booklet cuts each into its two pages (the current file).
    * - "pages": one booklet page per PDF page, the first being the front cover.
    */
   format: "spreads" as "spreads" | "pages",
