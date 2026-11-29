@@ -184,7 +184,11 @@ export const contactMessage = {
   submitLabel: "Send Message",
 };
 
-/** "Our Offices" on the Contact Us page, as written in its reference (section.png). */
+/**
+ * "Our Offices" on the Contact Us page, as written in the owner's reference (2026-11-29): two
+ * offices (photo, name, address), then the phone numbers and email addresses. The email domain is
+ * transcribed as drawn ("waywsie.pro"); to confirm with the owner.
+ */
 export const contactOffices = {
   eyebrow: "Our Offices",
   heading: { first: "We’re Global,", accent: "Always", second: "Close to You" },
@@ -192,10 +196,9 @@ export const contactOffices = {
     "With offices in the USA and UAE, our team is available across multiple time zones to support your business.",
   offices: [
     {
-      name: "Los Angeles Office",
-      address: "Saddleback Ridge rd, Santa Clarita, California, USA",
-      phone: "+1 (310) 528-6170",
-      hours: "Mon – Fri: 9 AM – 5 PM",
+      name: "USA Office",
+      /** \n: a line break from sm (as drawn); a space on phones. */
+      address: "23216 Lyons Avenue Newhall,\nCalifornia, USA",
       image: {
         src: assets.contactOfficeLosAngeles,
         width: 302,
@@ -204,11 +207,9 @@ export const contactOffices = {
       },
     },
     {
-      name: "Dubai Office",
+      name: "South Asia Office",
       address:
-        "Arzoo Building, 3rd floor (306-14), 171 Al Nahda St, Al Qusais 2, Dubai",
-      phone: "+971 52 144-2416",
-      hours: "Mon – Fri: 9 AM – 5 PM",
+        "Arzoo Building, 3rd floor (306-14), 171 Al Nahda Street, Al Qusais 2, Devika Business Center, Dubai",
       image: {
         src: assets.contactOfficeDubai,
         width: 300,
@@ -216,20 +217,16 @@ export const contactOffices = {
         alt: "Dubai skyline with the Burj Khalifa",
       },
     },
-    {
-      name: "Dhaka Office",
-      address:
-        "House: B/148, Road: 22, Mohakhali DOHS, Dhaka, Bangladesh, 1212",
-      phone: "+880 1748-771945",
-      hours: "Sun – Thu: 9 AM – 5 PM",
-      image: {
-        src: assets.contactOfficeDhaka,
-        width: 300,
-        height: 300,
-        alt: "Aerial view of Dhaka",
-      },
-    },
   ],
+  contacts: {
+    phoneLabel: "Phone No:",
+    emailLabel: "Email:",
+    phones: [
+      { number: "+1 310-528-6170", name: "Firoz Bari (USA)" },
+      { number: "+1 310-756-5533", name: "Seung Lee (USA)" },
+    ],
+    emails: ["firoz@waywsie.pro", "seung@waywsie.pro"],
+  },
 };
 
 /**
@@ -252,12 +249,12 @@ export const finalCta = {
     {
       name: "Firoz Bari",
       role: "Chairman",
-      photo: { src: assets.ctaChairman, width: 330, height: 358 },
+      photo: { src: assets.ctaChairman, width: 224, height: 219 },
     },
     {
       name: "Seung Lee",
       role: "CEO",
-      photo: { src: assets.ctaCeo, width: 330, height: 358 },
+      photo: { src: assets.ctaCeo, width: 224, height: 219 },
     },
     {
       name: "Fiona Bari",

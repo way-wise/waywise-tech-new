@@ -3,7 +3,6 @@ import { ClientLogos } from "@/components/sections/ClientLogos";
 import { PinnedSection } from "@/components/motion/PinnedSection";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactHero } from "@/components/contact/ContactHero";
-import { ContactLocations } from "@/components/contact/ContactLocations";
 import { ContactOverview } from "@/components/contact/ContactOverview";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -29,35 +28,25 @@ export default function ContactPage() {
       <main>
         {/*
           Hero + Client Logo strip standard: one combined section, pinned as one unit, held while
-          Client Overview rises over both.
+          the form section rises over both.
         */}
         <PinnedSection>
           <ContactHero />
           {/* The Homepage's 100px strip: Hero (842) + strip fill the 1920x942 frame. */}
           <ClientLogos height="compact" />
         </PinnedSection>
-        {/*
-          Held while "Have a Project Idea?" rises over it, capped at that section's height (it can be
-          shorter than this one's pin: 802px against 842px at 1440x900). The cap was needed while
-          that section ended the page; with sections after it, it only shortens the hold slightly.
-          Since its 942 frame fit (2026-11-17) it first rests fully in view for 30svh.
-          Only one Contact page is ever mounted, so the selector finds the visible section.
-        */}
-        <PinnedSection limitCoverTo='[aria-labelledby="contact-locations-heading"]' hold="30svh">
-          <ContactOverview />
-        </PinnedSection>
-        {/*
-          Held while the form and offices section rises over it, capped at that section's height. The
-          cap was needed while that section ended the page (1080px against 1431px at 2560x1440); with
-          sections after it, it only shortens the hold on wide screens.
-        */}
-        {/* A 942 frame since 2026-11-17: it rests fully in view for 30svh before the form section rises. */}
-        <PinnedSection limitCoverTo="#contact-form" hold="30svh">
-          <ContactLocations />
-        </PinnedSection>
-        {/* Held while the FAQ rises over it; a 942 frame since 2026-11-17, so it first rests for 30svh. */}
-        <PinnedSection hold="30svh">
+        {/* The form and offices section, held while Client Overview rises over it (30svh rest first). */}
+        <PinnedSection limitCoverTo='[aria-labelledby="contact-overview-heading"]' hold="30svh">
           <ContactForm />
+        </PinnedSection>
+        {/*
+          Client Overview, after the form since 2026-11-29 (owner); the "Have a Project Idea?" map
+          section was removed the same day (ContactLocations kept, unused). Held while the FAQ rises
+          over it, after a 30svh rest. Only one Contact page is ever mounted, so the selectors find
+          the visible sections.
+        */}
+        <PinnedSection hold="30svh">
+          <ContactOverview />
         </PinnedSection>
         {/*
           Held while the shared Footer rises over it. The shared Footer (942px at 1920) can be shorter

@@ -335,10 +335,10 @@ export const homeFooter = {
   ],
   copyright: "© 2026 Way Wise Tech. All rights reserved.",
   /**
-   * Homepage-only designations (owner, 2026-11-16), in the team's order (Firoz Bari, Seung Lee,
-   * Fiona Bari). The shared `finalCta.team` roles stay unchanged for the inner pages' Final CTA.
+   * The Footer CTA's designations (owner, updated 2026-11-29), in the team's order (Firoz Bari,
+   * Seung Lee, Fiona Bari). The shared `finalCta.team` roles stay unchanged for the old Final CTA.
    */
-  teamRoles: ["CEO Founding Partner", "CTO Founding Partner", "CFO"],
+  teamRoles: ["CEO (Co-Founder)", "CTO (Co-Founder)", "CFO & Head Of Design"],
 };
 
 export type HomeClientTestimonial = {

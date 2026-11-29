@@ -28,9 +28,9 @@ function PinIcon() {
  * "Our Story" on the About Us page, from Frame 2147239133.png, fitted to the 942 frame on 2026-11-17
  * (Frame 2147239036.png: same design, less padding). At 1920 the section is 942px tall
  * on sand: the text on the left (eyebrow, two-line heading, three paragraphs) and, on the right, a
- * 730px grid of four 353x286 photo cards, 24px apart, each with a white location label in its
- * top-right corner. The photos' rounded corners are in the files. Below lg the text comes first;
- * the cards are two across from sm, one below.
+ * 730px row of two 353x448 portrait photo cards (owner's reference, 2026-11-29; the 706x573 files
+ * cropped by object-cover, 16px corners), 24px apart, each with a white location label in its
+ * top-right corner. Below lg the text comes first, then the two cards side by side.
  */
 export function AboutStory() {
   const { eyebrow, heading, paragraphs, locations } = aboutStory;
@@ -71,25 +71,24 @@ export function AboutStory() {
             </div>
           </div>
 
-          <ul className="grid gap-4 sm:grid-cols-2 lg:gap-[clamp(14px,1.25vw,24px)]">
+          <ul className="grid grid-cols-2 gap-3 lg:gap-[clamp(14px,1.25vw,24px)]">
             {locations.map((location, index) => (
               <li
                 key={location.image.src}
                 style={revealOrder(2 + index)}
-                className="group/card ww-rise relative aspect-[706/573]"
+                className="group/card ww-rise relative aspect-[353/449]"
               >
                 {/*
-                  Hover zooms the photo only, inside a frame clipped to the photo's own rounded
-                  corners (26px in each 706x573 file, so 3.683% x 4.538% at any size). The card, its
+                  Hover zooms the photo only, inside a frame with 16px rounded corners. The card, its
                   size and its label never move. hover: applies only on devices that can hover, and
                   motion-safe: drops the zoom for reduced motion.
                 */}
-                <div className="absolute inset-0 isolate overflow-hidden rounded-[3.683%_/_4.538%]">
+                <div className="absolute inset-0 isolate overflow-hidden rounded-[clamp(10px,0.833vw,16px)]">
                   <AssetImage
                     src={location.image.src}
                     alt={location.image.alt}
                     sizes="(min-width: 1024px) 19vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-contain transition-transform duration-500 ease-out motion-safe:group-hover/card:scale-[1.03]"
+                    className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover/card:scale-[1.03]"
                   />
                 </div>
                 <p className="absolute top-[clamp(8px,0.521vw,10px)] right-[clamp(8px,0.521vw,10px)] flex h-[clamp(30px,1.823vw,35px)] items-center gap-[clamp(4px,0.339vw,6.5px)] rounded-[clamp(6px,0.417vw,8px)] bg-white pr-[clamp(9px,0.625vw,12px)] pl-[clamp(8px,0.599vw,11.5px)] text-[clamp(14px,0.833vw,16px)] leading-none font-medium whitespace-nowrap text-navy">
