@@ -349,7 +349,7 @@ The Figma design was redesigned. Every section's reference frame is now **1920 �
     - **Navbar:** the shared floating Navbar is used; the reference draws a flat bar.
   - **QA (Playwright CLI):** at 320, 360, 375, 378, 390, 414, 430, 480, 560 and 639, no horizontal overflow, one-line eyebrow and two-line heading. Section 641–897px tall. No console errors; `tsc` and `eslint` pass.
 
-- **Animated AI head (owner, 2026-11-29):** the owner's transparent cut-out `public/images/hero-ai-head.png` (259×280, asset `heroAiHead`) is laid over the head in the AI tile (`hero-ai.png` is 880×1124; the head sits at x 186, y 252, 517px wide, found by template matching). An `aria-hidden` box inside the tile (`@container-[size]`) repeats `object-cover` (`w-[max(100cqw,calc(100cqh*880/1124))]`, centred), so the overlay stays on the head at any crop. `components/home/hero-head.css`: a 7s ease-in-out sway (rotate −1.6° to +1.3°, scale up to 1.012) pivoting at the bottom of the neck, motion-safe only. At rest the overlay matches the photo (mean difference about 2/255 at 1920, 1024 and 390).
+- **Animated AI head (owner, 2026-11-29):** the owner's transparent cut-out `public/images/hero-ai-head.png` (259×280, asset `heroAiHead`) is laid over the head in the AI tile (`hero-ai.png` is 880×1124; the head sits at x 186, y 252, 517px wide, found by template matching). An `aria-hidden` box inside the tile (`@container-[size]`) repeats `object-cover` (`w-[max(100cqw,calc(100cqh*880/1124))]`, centred), so the overlay stays on the head at any crop. `components/home/hero-head.css`: a 7s ease-in-out sway (rotate −1.6° to +1.3°, scale up to 1.012) pivoting at the bottom of the neck, motion-safe only (a head up/down nod was tried and reverted by the owner, 2026-11-29). At rest the overlay matches the photo (mean difference about 2/255 at 1920, 1024 and 390).
 
 ### Homepage Client Logo Strip, 100px (owner-approved 2026-11-16, **awaiting the owner's visual approval**)
 
@@ -764,6 +764,10 @@ Bottom padding reduced to 24px at every width (owner, 2026-11-29; was 100px from
   - **Reduced motion:** page height equal to the sum of the sections.
   - **Checks:** `tsc` and `eslint` pass.
   - **Bug found and fixed during QA:** inline links and the button carried their parent's 24px line box (+9px in total). The column links, "View All…" links and the CTA button are now block or flex boxes (`w-fit`).
+
+### Footer legal links hidden (owner, 2026-11-29)
+
+`Footer.tsx` no longer renders Cookie Policy, Terms of Service and Privacy Policy in its bottom row (copyright left, regions right). The pages still work at `/cookie-policy`, `/terms-of-service` and `/privacy-policy` (200), and `legalLinks` stays in `navigation.ts`; the comment in `Footer.tsx` shows how to restore the list.
 
 ### Footer CTA team designations (owner, 2026-11-29)
 
