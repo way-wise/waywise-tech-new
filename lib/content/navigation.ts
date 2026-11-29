@@ -80,7 +80,7 @@ export const aboutUsLink: NavLink = { label: "About Us", href: "/about" };
 /** The Footer's "Company" column. "Our Work" is listed here, while the Navbar also has it at the top level. */
 export const companyLinks: NavLink[] = [
   aboutUsLink,
-  { label: "How We Work", href: "#" },
+  { label: "How We Work", href: "/how-we-work" },
   // { label: "Our Team", href: "#" },
   // { label: "Global Delivery", href: "#" },
   // { label: "Careers", href: "#" },
