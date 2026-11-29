@@ -4,23 +4,34 @@ import { CardStack } from "@/components/motion/CardStack";
 import { stackCard, stackHeader } from "@/components/motion/cardStackClasses";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { homeOurWork } from "@/lib/content/home";
+import { homeOurWork, type OurWorkContent } from "@/lib/content/home";
 
-// The section's content comes from lib/content/home.ts. UNVERIFIED CONTENT: the project and client
-// details there are copied from the Figma reference and have not been confirmed (see its note).
-const { eyebrow, heading, description, action, industryLabel, summary, details } = homeOurWork;
 
 // Each card's background colour, in the content's order.
 const cardBackgrounds = ["bg-[#d0c7ae]", "bg-[#d5d9cc]", "bg-[#ead3bb]", "bg-[#e1daed]", "bg-[#c3dbf6]"];
 
-const projects = homeOurWork.projects.map((project, index) => ({
-  ...project,
-  background: cardBackgrounds[index],
-}));
+/**
+ * The Our Work card stack: on the Homepage (default content, `homeOurWork`) and, since 2026-11-29
+ * (owner), on every Service Details page after Why Choose, with that service's content (no button).
+ * UNVERIFIED CONTENT: the sample projects and clients are copied from the Figma reference.
+ * `idPrefix` keeps the heading id unique per page (visited pages stay mounted).
+ */
+export function OurWork({
+  content = homeOurWork,
+  idPrefix = "our-work",
+}: {
+  content?: OurWorkContent;
+  idPrefix?: string;
+}) {
+  const { eyebrow, heading, description, action, industryLabel, summary, details } = content;
+  // Each card's background colour, by position (cycles past five).
+  const projects = content.projects.map((project, index) => ({
+    ...project,
+    background: cardBackgrounds[index % cardBackgrounds.length],
+  }));
 
-export function OurWork() {
   return (
-    <section aria-labelledby="our-work-heading" className="bg-[#eee9e1]">
+    <section aria-labelledby={`${idPrefix}-heading`} className="bg-[#eee9e1]">
       <div className="mx-auto w-full max-w-[1600px] px-5 py-12 md:px-8 md:py-16 lg:pt-[98px] lg:pb-[100px] xl:px-5">
         <div className={`grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:gap-0 ${stackHeader}`}>
           <div>
@@ -32,7 +43,7 @@ export function OurWork() {
               {eyebrow}
             </p>
             <h2
-              id="our-work-heading"
+              id={`${idPrefix}-heading`}
               className="mt-1 text-[clamp(26px,7vw,36px)] leading-[1.365] font-semibold tracking-[-0.015em] text-[#0d1d44] lg:text-[clamp(32px,2.1875vw,42px)]"
             >
               {/* One text node ("Real Projects. "), as before: a separate " " node shifts the red words' sub-pixel rendering. */}
@@ -47,6 +58,7 @@ export function OurWork() {
             <p className="text-[18px] leading-[1.45] text-[#0d1d44] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)]">
               {description}
             </p>
+            {action ? (
             <ButtonLink
               href={action.href}
               variant="outline"
@@ -54,6 +66,7 @@ export function OurWork() {
             >
               {action.label}
             </ButtonLink>
+            ) : null}
           </div>
         </div>
 

@@ -53,7 +53,8 @@ export const assets = {
   ctaChairman: "/images/cto/Chairman.png",
   ctaCeo: "/images/cto/CEO.png",
   ctaCfo: "/images/cto/CFO.png",
-  serviceListHero: "/images/service%20List/Service%20list%20hero.png",
+  // /services Hero banner (owner, 2026-11-29): 1920x816, laptop and phone on a desk, empty peach wall on the left for the text.
+  serviceListHero: "/images/service%20List/services-banner.png",
   serviceDetailsHero: "/images/service%20details/service%20details%20hero.png",
   serviceDetailsWhyChoose:
     "/images/service%20details/why%20business%20choose.png",

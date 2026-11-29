@@ -124,7 +124,7 @@ export function ServiceDetailsHero({
                 />
                 <path d="M8.2 6.6v6.8l5.2-3.4-5.2-3.4Z" fill="currentColor" />
               </svg>
-              <StaggerText text="Watch Our Work / View Portfolio" />
+              <StaggerText text="View Our Work" />
             </Link>
           </div>
         </div>
