@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { Container } from "@/components/ui/Container";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { Reveal } from "@/components/motion/Reveal";
 import { RollingNumber } from "@/components/motion/RollingNumber";
@@ -45,101 +45,94 @@ const statPadding = [
   "lg:pl-[clamp(26px,2.292vw,44px)]",
 ];
 
-/**
- * Space between paragraphs from xl, per message as in the reference: about 11px in the Chairman's
- * message and 15px in the CEO's. Below xl both use the same spacing.
- */
-const paragraphGap = ["xl:mt-[clamp(7px,0.573vw,11px)]", "xl:mt-[clamp(10px,0.781vw,15px)]"];
+type Person = (typeof aboutLeadership.people)[number];
+
+/** A leader's card: photo, name, red badge, a quote with a red rule, then the statement. */
+function PersonCard({ person, index, wide }: { person: Person; index: number; wide: boolean }) {
+  return (
+    <article
+      aria-labelledby={`about-leader-${index + 1}`}
+      style={revealOrder(3 + index)}
+      className={`ww-rise h-full rounded-2xl border border-brand/35 bg-linear-to-br from-white to-[#f1e8e3] p-4 sm:p-6 lg:rounded-[calc(var(--u)*16)] lg:p-[calc(var(--u)*26)] ${
+        wide ? "" : "md:grid md:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] md:items-start md:gap-[max(24px,calc(var(--u)*40))]"
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden rounded-xl lg:rounded-[calc(var(--u)*16)] ${
+          wide ? "aspect-[490/577]" : "aspect-[342/419]"
+        }`}
+      >
+        <AssetImage
+          src={person.image.src}
+          alt={person.image.alt}
+          sizes={wide ? "(min-width: 1024px) 26vw, 100vw" : "(min-width: 768px) 18vw, 100vw"}
+          className="object-cover object-top"
+        />
+      </div>
+      <div className={wide ? "mt-5 lg:mt-[calc(var(--u)*24)]" : "mt-5 md:mt-0"}>
+        <h3
+          id={`about-leader-${index + 1}`}
+          className="text-[32px] leading-[1.15] font-bold tracking-[0.01em] text-black lg:text-[max(30px,calc(var(--u)*48))]"
+        >
+          {person.name}
+        </h3>
+        <p className="mt-3 inline-block rounded-md bg-brand px-3 py-1.5 text-[16px] leading-[1.4] text-white lg:mt-[calc(var(--u)*20)] lg:rounded-[calc(var(--u)*6)] lg:px-[calc(var(--u)*16)] lg:py-[calc(var(--u)*9)] lg:text-[max(15px,calc(var(--u)*19))]">
+          <strong className="font-bold">{person.badge.strong}</strong>
+          {person.badge.rest}
+        </p>
+        <p className="mt-5 max-w-[12em] border-l-[3px] border-brand pl-5 text-[20px] leading-[1.36] text-ink lg:mt-[calc(var(--u)*22)] lg:pl-[calc(var(--u)*25)] lg:text-[max(18px,calc(var(--u)*22))]">
+          {person.quote}
+        </p>
+        <p className="mt-5 text-[16px] leading-[1.45] text-ink lg:mt-[calc(var(--u)*30)] lg:text-[max(14px,calc(var(--u)*15))] lg:leading-[1.34]">
+          {person.text}
+        </p>
+      </div>
+    </article>
+  );
+}
 
 /**
- * The Chairman's and CEO's messages on the About Us page, from Frame 2147239134.png. At 1920 the
- * section is 1080px tall on #f4f0e9: two 750px messages 60px apart, each a 240x400 portrait (12px
- * corners), 40px, then a 470px text column (eyebrow, two-line heading, three paragraphs, name, role
- * and company); 81px below, the 1560x150 stats bar. From xl the messages sit side by side and scale
- * with the width; below xl they stack, the portrait beside the text from md and above it below md.
+ * "Meet The People Behind Our Vision" on the About Us page (owner's reference, 2026-11-29). At 1920:
+ * a centred 42px heading and an 18px two-line description, then a 543px card on the left (Firoz
+ * Bari: 490x577 photo above the text) beside two stacked 975px cards (Seung Lee, Fiona Bari: a
+ * 342x419 photo beside the text), 42px apart; each card has a light red border and a white-to-sand
+ * gradient. Then the 1560x150 stats bar, 60px below. Sizes are the 1920 values times --u. Below lg
+ * the cards stack; the right cards keep the photo beside the text from md.
  */
 export function AboutLeadership() {
-  const { messages, stats } = aboutLeadership;
+  const { heading, description, people, stats } = aboutLeadership;
+  const [lead, ...others] = people;
 
   return (
-    <section id="about-leadership" aria-label="Leadership messages" className="bg-[#f4f0e9]">
-      <Container className="py-14 md:py-20 xl:pt-[clamp(64px,4.948vw,95px)] xl:pb-[clamp(63px,5.052vw,97px)]">
+    <section
+      id="about-leadership"
+      aria-labelledby="about-leadership-heading"
+      className="bg-[#f4f0e9] [--u:0.9px] lg:[--u:clamp(0.6667px,0.05208vw,1px)]"
+    >
+      <Container className="py-14 md:py-20 lg:pt-[calc(var(--u)*100)] lg:pb-[calc(var(--u)*100)]">
         <Reveal each>
-          <div className="grid gap-14 xl:grid-cols-2 xl:gap-[clamp(32px,3.125vw,60px)]">
-            {messages.map((message, index) => {
-              const headingId = `about-leadership-heading-${index + 1}`;
-              return (
-                <article
-                  key={message.name}
-                  aria-labelledby={headingId}
-                  className="grid gap-8 md:grid-cols-[minmax(0,240fr)_minmax(0,470fr)] md:items-start md:gap-10 xl:gap-[clamp(24px,2.083vw,40px)]"
-                >
-                  {/* The text's eyebrow sits 2px above the portrait's top edge in the reference. */}
-                  <div
-                    style={revealOrder(1)}
-                    className="ww-rise relative aspect-[480/800] w-full max-w-[240px] overflow-hidden rounded-xl md:max-w-none md:mt-[2px] xl:mt-[clamp(1px,0.104vw,2px)] xl:rounded-[clamp(8px,0.625vw,12px)]"
-                  >
-                    <AssetImage
-                      src={message.image.src}
-                      alt={message.image.alt}
-                      sizes="(min-width: 1280px) 13vw, (min-width: 768px) 30vw, 240px"
-                      className="object-cover"
-                    />
-                  </div>
+          <div className="text-center">
+            <SectionHeading id="about-leadership-heading">
+              <MaskLine order={1}>
+                {`${heading.first} `}
+                <span className="text-brand">{heading.accent}</span>
+              </MaskLine>
+            </SectionHeading>
+            <p
+              style={revealOrder(2)}
+              className="ww-rise mx-auto mt-4 max-w-[27.2em] text-[17px] leading-[1.5] text-ink lg:mt-[calc(var(--u)*34)] lg:text-[max(15px,calc(var(--u)*18))]"
+            >
+              {description}
+            </p>
+          </div>
 
-                  {/*
-                    From xl the text runs 4px past its 470px column into the 60px gap, as in the
-                    reference, where "long-" ends a 469px line.
-                  */}
-                  <div className="min-w-0 xl:w-[calc(100%+clamp(2px,0.208vw,4px))]">
-                    <SectionEyebrow weight="bold" tracking="0.066em" className="ww-rise">
-                      {message.eyebrow}
-                    </SectionEyebrow>
-
-                    <h2
-                      id={headingId}
-                      className="mt-3 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-ink xl:mt-[clamp(2px,0.182vw,3.5px)] lg:text-[clamp(32px,2.1875vw,42px)] xl:leading-[1.286]"
-                    >
-                      {/*
-                        942 frame (2026-11-17, Frame 2147239037.png): the short connecting word ("a",
-                        "and") ends the first line and the red words take the second, as drawn.
-                      */}
-                      <MaskLine order={1}>{`${message.heading.first} ${message.heading.second}`}</MaskLine>{" "}
-                      <MaskLine order={2}>
-                        <span className="text-brand">{message.heading.accent}</span>
-                      </MaskLine>
-                    </h2>
-
-                    <div className="mt-6 xl:mt-[clamp(8px,0.677vw,13px)]">
-                      {message.paragraphs.map((paragraph, paragraphIndex) => (
-                        <p
-                          key={paragraph}
-                          style={revealOrder(3 + paragraphIndex)}
-                          className={`ww-rise mt-3 text-[18px] leading-[1.45] text-ink first:mt-0 ${paragraphGap[index] ?? paragraphGap[0]} xl:text-[clamp(16px,1.146vw,22px)] xl:leading-[1.273] xl:first:mt-0`}
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
-
-                    <p
-                      style={revealOrder(6)}
-                      className="ww-rise mt-5 text-[22px] leading-[1.3] font-semibold text-ink xl:mt-[clamp(10px,0.833vw,16px)] xl:text-[clamp(18px,1.354vw,26px)]"
-                    >
-                      {message.name}
-                    </p>
-                    <p
-                      style={revealOrder(7)}
-                      className="ww-rise mt-1 text-[20px] leading-[1.27] text-ink-muted xl:mt-[clamp(3px,0.313vw,6px)] xl:text-[clamp(17px,1.354vw,26px)]"
-                    >
-                      {message.role}
-                      <br />
-                      {message.company}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="mt-10 grid gap-6 lg:mt-[calc(var(--u)*58)] lg:grid-cols-[minmax(0,543fr)_minmax(0,975fr)] lg:gap-[calc(var(--u)*42)]">
+            <PersonCard person={lead} index={0} wide />
+            <div className="grid gap-6 lg:gap-[calc(var(--u)*42)]">
+              {others.map((person, i) => (
+                <PersonCard key={person.name} person={person} index={i + 1} wide={false} />
+              ))}
+            </div>
           </div>
 
           {/*
@@ -149,7 +142,7 @@ export function AboutLeadership() {
           */}
           <ul
             style={revealOrder(4)}
-            className="ww-rise relative mt-14 grid overflow-clip gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0 xl:mt-[clamp(31px,3.073vw,59px)]"
+            className="ww-rise relative mt-14 grid overflow-clip gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0 lg:mt-[calc(var(--u)*60)]"
           >
             {stats.map((stat, index) => (
               <li

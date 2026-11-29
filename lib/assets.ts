@@ -48,8 +48,8 @@ export const assets = {
   workClient4: "/images/our-work/client-4.png",
   workClient5: "/images/our-work/client-5.png",
   ctaBackground: "/images/cto/final-cta-background.png",
-  ctaChairman: "/images/cto/Chairman.png",
-  ctaCeo: "/images/cto/CEO.png",
+  ctaChairman: "/images/cto/firoz-bari.png",
+  ctaCeo: "/images/cto/seung-lee.png",
   ctaCfo: "/images/cto/CFO.png",
   // /services Hero banner (owner, 2026-11-29): 1920x816, laptop and phone on a desk, empty peach wall on the left for the text.
   serviceListHero: "/images/service%20List/services-banner.png",
@@ -181,8 +181,8 @@ export const assets = {
   // About Us "Our Story" photo cards, each 706x573 (2x its 353x286.5 card), rounded corners in the
   // files. Mapped to the reference by pixel comparison.
   aboutStoryTeam: "/images/about_us/team.png", // the team in their office
-  aboutStoryCalifornia: "/images/about_us/california.png", // city skyline at sunset over water
-  aboutStoryDubai: "/images/about_us/dubai.png", // Dubai skyline with the Burj Khalifa
+  aboutStoryCalifornia: "/images/about_us/story-california.png", // 353x449, city skyline at sunset over water (owner, 2026-11-29)
+  aboutStoryDubai: "/images/about_us/story-dubai.png", // 353x449, Dubai skyline with the Burj Khalifa (owner, 2026-11-29)
   aboutStoryDhaka: "/images/about_us/dhaka.png", // aerial city view at dusk
   // About Us leadership portraits, each 480x800 (2x its 240x400 frame), square corners (the
   // frame rounds them).

@@ -38,57 +38,60 @@ export const aboutStory = {
     
     {
       label: "California, USA",
-      image: { src: assets.aboutStoryCalifornia, width: 706, height: 573, alt: "City skyline of high-rise towers at sunset across the water" },
+      image: { src: assets.aboutStoryCalifornia, width: 353, height: 449, alt: "City skyline of high-rise towers at sunset across the water" },
     },
     {
       label: "South Asia",
-      image: { src: assets.aboutStoryDubai, width: 706, height: 573, alt: "Dubai skyline with the Burj Khalifa under a blue sky" },
+      image: { src: assets.aboutStoryDubai, width: 353, height: 449, alt: "Dubai skyline with the Burj Khalifa under a blue sky" },
     },
   ],
 };
 
 /**
- * The leadership messages on the About Us page, as written in their reference
- * (Frame 2147239134.png): the Chairman's and the CEO's message side by side, then the stats bar.
- * The stats are the Industries page figures (same values, labels and icons in the reference), so
- * they are shared rather than copied.
+ * "Meet The People Behind Our Vision" on the About Us page (owner's reference, 2026-11-29). The
+ * first person has the tall card on the left; the other two the stacked cards on the right. In each
+ * badge `strong` is bold and `rest` regular. Text as drawn (double spaces removed; a missing full
+ * stop added after "long-lasting value"). Seung Lee's quote reads "CEO’s Statement" in the design,
+ * although his badge says CTO; to confirm.
  */
 export const aboutLeadership = {
-  messages: [
+  heading: { first: "Meet The People Behind", accent: "Our Vision" },
+  description: "Building strong businesses, creating opportunities, and making a global impact",
+  people: [
     {
-      eyebrow: "Chairman’s Message",
-      heading: { first: "Building Solutions for", second: "a", accent: "Better Tomorrow" },
-      paragraphs: [
-        "At Way Wise Tech, we believe technology should make life easier and help businesses grow.",
-        "Our goal is to understand our clients' needs and build digital solutions that bring real value. We focus on quality, clear communication, and long-term relationships.",
-        "We are committed to helping businesses succeed through modern technology, creative ideas, and reliable service.",
-      ],
       name: "Firoz Bari",
-      role: "Chairman",
-      company: "Way Wise Tech",
+      badge: { strong: "CEO", rest: " (Co-Founder)" },
+      quote: "Vision That Moves Businesses Forward.",
+      text: "At Way Wise Global, we turn bold visions into successful businesses. Driven by strong values and the right people, we create lasting value, solve real market needs, and unlock new opportunities across industries, while fostering innovation, collaboration, and sustainable global growth.",
       image: {
         src: assets.aboutChairman,
-        width: 480,
-        height: 800,
-        alt: "Firoz Bari, Chairman of Way Wise Tech, standing beside a Way-Wise Global sign",
+        width: 3355,
+        height: 4119,
+        alt: "Firoz Bari, CEO and Co-Founder, standing beside a Way-Wise Global sign",
       },
     },
     {
-      eyebrow: "CEO’s Message",
-      heading: { first: "People, Technology,", second: "and", accent: "Lasting Success" },
-      paragraphs: [
-        "At Way Wise Tech, our success comes from our people and the trust our clients place in us.",
-        "We believe great digital products are built through teamwork, creativity, and a clear understanding of business needs.",
-        "Our team works hard to deliver simple, modern, and reliable solutions that help businesses move forward.",
-      ],
       name: "Seung Lee",
-      role: "CEO",
-      company: "Way Wise Tech",
+      badge: { strong: "CTO", rest: " (Co-Founder)" },
+      quote: "CEO’s Statement",
+      text: "Through technology, creativity, and teamwork, we develop smart solutions that drive innovation, empower people, and create lasting opportunities. Together, we bring positive change to businesses and communities worldwide, building a brighter, more connected, and sustainable future.",
       image: {
         src: assets.aboutCeo,
         width: 480,
         height: 800,
-        alt: "Seung Lee, CEO of Way Wise Tech, seated at his desk with a laptop",
+        alt: "Seung Lee, CTO and Co-Founder, seated at his desk with a laptop",
+      },
+    },
+    {
+      name: "Fiona Bari",
+      badge: { strong: "CFO & Head Of Design", rest: "" },
+      quote: "Vision That Moves Businesses Forward.",
+      text: "At Way Wise, we believe strong financial management is essential for long-term growth. We focus on using resources wisely, working with honesty and making smart decisions that create long-lasting value. We also believe in the potential of every individual. We value talent, support second chances, and encourage everyone to grow, achieve their goals, and build a sustainable financial future.",
+      image: {
+        src: assets.ctaCfo,
+        width: 682,
+        height: 682,
+        alt: "Fiona Bari, CFO and Head of Design",
       },
     },
   ],
