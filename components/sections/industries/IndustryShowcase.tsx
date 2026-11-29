@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import "./industry-showcase.css";
 import type {
   IndustryPhaseCard,
   IndustryPhaseIcon,
@@ -54,6 +55,16 @@ const themes: Record<
     accent: "text-[#532a13]",
     hover: "hover:text-[#532a13] focus-visible:outline-[#532a13]",
     dot: "bg-[#87441f]",
+  },
+  /** Retail Shop & E-Commerce Business. */
+  maroon: {
+    card: "border-[#67303e] bg-[#f9f2f3]",
+    top: "bg-[#67303e]",
+    description: "text-white",
+    icon: "bg-[#f9f2f3] text-[#67303e]",
+    accent: "text-[#67303e]",
+    hover: "hover:text-[#67303e] focus-visible:outline-[#67303e]",
+    dot: "bg-[#67303e]",
   },
 };
 
@@ -167,7 +178,7 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
             </p>
           </div>
         </div>
-        <p className={`mt-2.5 text-[18px]  leading-6 xl:text-[clamp(16px,1.042vw,20px)] xl:leading-[1.2] ${theme.description}`}>{phase.description}</p>
+        <p className={`mt-2.5 text-[18px] leading-6 ${theme.description}`}>{phase.description}</p>
         </div>
         </div>
       </div>
@@ -283,10 +294,11 @@ type IndustryShowcaseProps = {
 };
 
 export function IndustryShowcase({ industries, heading, intro, action }: IndustryShowcaseProps) {
-  const [index, setIndex] = useState(0);
+  const [{ index, dir }, setView] = useState<{ index: number; dir?: "next" | "prev" }>({ index: 0 });
   const count = industries.length;
   const industry = industries[index];
-  const step = (delta: number) => setIndex((current) => (current + delta + count) % count);
+  const step = (delta: number) =>
+    setView((current) => ({ index: (current.index + delta + count) % count, dir: delta > 0 ? "next" : "prev" }));
   const list = useRef<HTMLUListElement>(null);
 
   /*
@@ -342,12 +354,16 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
         </div>
       </div>
 
-      {/* Keyed by industry, so switching replays the fade and resets the open accordion rows. */}
+      {/*
+        Keyed by industry, so switching replays the slide (industry-showcase.css; none on load,
+        before an arrow is pressed) and resets the open accordion rows.
+      */}
       <ul
         key={industry.title}
         ref={list}
         aria-label={industry.title}
-        className="mt-10 grid gap-5 motion-safe:animate-hero-fade md:grid-cols-2 md:items-start xl:mt-[clamp(40px,3.125vw,60px)] xl:grid-cols-[minmax(0,465fr)_repeat(3,minmax(0,347fr))]"
+        data-is-dir={dir}
+        className="is-list mt-10 grid gap-5 md:grid-cols-2 md:items-start xl:mt-[clamp(40px,3.125vw,60px)] xl:grid-cols-[minmax(0,465fr)_repeat(3,minmax(0,347fr))]"
       >
         <ImageCard industry={industry} />
         {industry.phases.map((phase) => (
