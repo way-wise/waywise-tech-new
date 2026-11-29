@@ -6,7 +6,7 @@ import { revealOrder } from "@/components/motion/revealOrder";
 import { assets } from "@/lib/assets";
 import { finalCta } from "@/lib/content/contact";
 import { homeFooter } from "@/lib/content/home";
-import { legalLinks, navBrandCard } from "@/lib/content/navigation";
+import { navBrandCard } from "@/lib/content/navigation";
 import { FooterSocialLinks } from "./FooterSocialLinks";
 
 /*
@@ -169,17 +169,12 @@ export function Footer() {
           <div className="mt-10 border-t border-white/95 pt-5 xl:mt-[calc(var(--u)*40.5)] xl:pt-[calc(var(--u)*19.5)]">
             <div className="flex flex-col gap-4 text-[16px] leading-[22px] text-[#f3f3f3] md:flex-row md:items-center md:justify-between xl:text-[max(15px,calc(var(--u)*17.6))] xl:leading-[calc(var(--u)*22)]">
               <p>{copyright}</p>
-              <nav aria-label="Legal">
-                <ul className="flex flex-wrap gap-x-8 gap-y-2">
-                  {legalLinks.map((link) => (
-                    <li key={link.label}>
-                      <Link href={link.href} className="transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+              {/*
+                The legal links (Cookie Policy, Terms of Service, Privacy Policy) are hidden from the
+                Footer by the owner (2026-11-29); their pages stay live at their URLs (`legalLinks` in
+                lib/content/navigation.ts). To show them again, restore:
+                <nav aria-label="Legal"><ul className="flex flex-wrap gap-x-8 gap-y-2">{legalLinks.map(...)}</ul></nav>
+              */}
               <p>{navBrandCard.regions}</p>
             </div>
           </div>
