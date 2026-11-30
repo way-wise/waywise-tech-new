@@ -14,9 +14,7 @@ import {
 } from "@/lib/content/home";
 
 const stepIcons: Record<WorkProcessIcon, ReactNode> = {
-  onboarding: (
-    <path d="M12 20a8 8 0 1 0-6.9-4L4 20l4.2-1.1A8 8 0 0 0 12 20Z" />
-  ),
+  onboarding: <path d="M12 20a8 8 0 1 0-6.9-4L4 20l4.2-1.1A8 8 0 0 0 12 20Z" />,
   brief: (
     <>
       <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
@@ -76,11 +74,11 @@ function StepCard({ step, order }: { step: WorkProcessStep; order: number }) {
   return (
     <article
       style={revealOrder(order)}
-      className="ww-rise group flex items-center gap-4 rounded-2xl border border-black/6 bg-white p-5 shadow-[0_2px_10px_rgba(13,29,68,0.03)] transition-[translate,box-shadow,border-color] duration-300 ease-out hover:border-[#D71920]/30 hover:shadow-[0_8px_20px_rgba(35,31,32,0.1)] motion-safe:hover:-translate-y-1"
+      className="ww-rise group flex items-center gap-4 rounded-2xl border border-black/6 bg-white p-5 shadow-[0_2px_10px_rgba(13,29,68,0.03)] transition-[translate,box-shadow,border-color] duration-300 ease-out hover:border-brand/30 hover:shadow-[0_8px_20px_rgba(35,31,32,0.1)] motion-safe:hover:-translate-y-1"
     >
       <div
         aria-hidden="true"
-        className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-[#F3E2DF] text-[#D71920] transition-colors duration-300 ease-out group-hover:bg-[#D71920] group-hover:text-white sm:size-[72px]"
+        className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-[#F3E2DF] text-brand transition-colors duration-300 ease-out group-hover:bg-brand group-hover:text-white sm:size-18"
       >
         <svg
           viewBox="0 0 24 24"
@@ -95,13 +93,13 @@ function StepCard({ step, order }: { step: WorkProcessStep; order: number }) {
         </svg>
       </div>
       <div className="min-w-0">
-        <p className="text-[15px] leading-[22px] font-semibold text-[#D71920] lg:text-[clamp(14px,0.9375vw,18px)]">
+        <p className="text-[15px] leading-5.5 font-semibold text-brand lg:text-[clamp(14px,0.9375vw,18px)]">
           {step.number}
         </p>
-        <h3 className="mt-1 text-[20px] leading-[26px] font-semibold text-navy">
+        <h3 className="mt-1 text-[20px] leading-6.5 font-semibold text-navy">
           {step.title}
         </h3>
-        <p className="mt-1.5 text-[16px] leading-[22px] tracking-[0.025em] text-[#626262] lg:text-[clamp(15px,0.885vw,17px)]">
+        <p className="mt-1.5 text-[16px] leading-5.5 tracking-wide text-ink-muted lg:text-[clamp(15px,0.885vw,17px)]">
           {step.description}
         </p>
       </div>
@@ -135,16 +133,40 @@ function VennDiagram({
           vectorEffect="non-scaling-stroke"
         >
           {/* Left 4 cards -> Left Venn circle */}
-          <path d="M 0 11 C 18 11, 26 24, 38 36" vectorEffect="non-scaling-stroke" />
-          <path d="M 0 37 C 14 37, 22 41, 32 45" vectorEffect="non-scaling-stroke" />
-          <path d="M 0 63 C 14 63, 22 59, 32 55" vectorEffect="non-scaling-stroke" />
-          <path d="M 0 89 C 18 89, 26 76, 38 64" vectorEffect="non-scaling-stroke" />
+          <path
+            d="M 0 11 C 18 11, 26 24, 38 36"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M 0 37 C 14 37, 22 41, 32 45"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M 0 63 C 14 63, 22 59, 32 55"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M 0 89 C 18 89, 26 76, 38 64"
+            vectorEffect="non-scaling-stroke"
+          />
 
           {/* Right 4 cards -> Right Venn circle */}
-          <path d="M 100 11 C 82 11, 74 24, 62 36" vectorEffect="non-scaling-stroke" />
-          <path d="M 100 37 C 86 37, 78 41, 68 45" vectorEffect="non-scaling-stroke" />
-          <path d="M 100 63 C 86 63, 78 59, 68 55" vectorEffect="non-scaling-stroke" />
-          <path d="M 100 89 C 82 89, 74 76, 62 64" vectorEffect="non-scaling-stroke" />
+          <path
+            d="M 100 11 C 82 11, 74 24, 62 36"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M 100 37 C 86 37, 78 41, 68 45"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M 100 63 C 86 63, 78 59, 68 55"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M 100 89 C 82 89, 74 76, 62 64"
+            vectorEffect="non-scaling-stroke"
+          />
         </g>
       </svg>
 
@@ -153,20 +175,24 @@ function VennDiagram({
         <span
           key={`left-${topClass}`}
           aria-hidden="true"
-          className={`pointer-events-none absolute left-0 z-20 hidden size-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D71920] lg:block ${topClass}`}
+          className={`pointer-events-none absolute left-0 z-20 hidden size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand lg:block ${topClass}`}
         />
       ))}
       {CONNECTOR_ANCHORS.map((topClass) => (
         <span
           key={`right-${topClass}`}
           aria-hidden="true"
-          className={`pointer-events-none absolute right-0 z-20 hidden size-[9px] translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D71920] lg:block ${topClass}`}
+          className={`pointer-events-none absolute right-0 z-20 hidden size-2.25 translate-x-1/2 -translate-y-1/2 rounded-full bg-brand lg:block ${topClass}`}
         />
       ))}
 
       {/* Venn circles */}
-      <div className="relative z-10 mx-auto w-[300px] sm:w-[340px] lg:w-[310px] xl:w-[380px]">
-        <svg viewBox="0 0 380 260" aria-hidden="true" className="block h-auto w-full">
+      <div className="relative z-10 mx-auto w-75 sm:w-85 lg:w-77.5 xl:w-95">
+        <svg
+          viewBox="0 0 380 260"
+          aria-hidden="true"
+          className="block h-auto w-full"
+        >
           <defs>
             <clipPath id={clipId}>
               <circle cx="128" cy="130" r="114" />
@@ -279,14 +305,18 @@ export function WorkProcess({
               <SectionEyebrow size="lg" tracking="0.078em">
                 {eyebrow}
               </SectionEyebrow>
-              <SectionHeading id={`${idPrefix}-heading`} tone="navy" className="mt-2">
+              <SectionHeading
+                id={`${idPrefix}-heading`}
+                tone="navy"
+                className="mt-2"
+              >
                 {heading.first}{" "}
-                <span className="text-[#D71920]">{heading.accent}</span>
+                <span className="text-brand">{heading.accent}</span>
               </SectionHeading>
             </div>
             <p
               style={revealOrder(1)}
-              className="ww-rise text-[18px] leading-[1.45] text-[#626262] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)]"
+              className="ww-rise text-[18px] leading-[1.45] text-ink-muted max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)]"
             >
               {description}
             </p>
@@ -299,7 +329,10 @@ export function WorkProcess({
               ))}
             </div>
 
-            <div style={revealOrder(1)} className="ww-rise order-1 mb-4 lg:order-2 lg:mb-0">
+            <div
+              style={revealOrder(1)}
+              className="ww-rise order-1 mb-4 lg:order-2 lg:mb-0"
+            >
               <VennDiagram clipId={`${idPrefix}-venn-left`} center={center} />
             </div>
 
