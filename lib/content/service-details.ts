@@ -1,6 +1,12 @@
 import { assets } from "@/lib/assets";
 import type { ourProcess } from "@/lib/content/process";
-import { homeOurWork, type OurWorkContent, type OurWorkProject } from "@/lib/content/home";
+import {
+  homeOurWork,
+  homeWorkProcess,
+  type OurWorkContent,
+  type OurWorkProject,
+  type WorkProcessContent,
+} from "@/lib/content/home";
 
 /*
   Content for the Service Details pages, one entry per service. Every page renders through
@@ -93,19 +99,30 @@ export type ServiceDetails = {
   /** Page description for search results. */
   metaDescription: string;
   hero: {
+    /** Optional parent segment between "Home" and `breadcrumb`. */
+    parentBreadcrumb?: { label: string; href: string };
+    /** Separator between breadcrumb items (defaults to "•"). */
+    breadcrumbSeparator?: string;
     /** The current page in the breadcrumb, after "Home". */
     breadcrumb: string;
     /** Headline lines, each rendered on its own line. */
     headline: HeadlineLine[];
     description: string;
+    primaryAction?: { label: string; href: string };
+    secondaryAction?: { label: string; href: string };
     image: HeroArtwork;
   };
   whyChoose: WhyChooseContent;
   whyChooseUs: WhyChooseUsContent;
   process?: typeof ourProcess;
+  workProcess?: WorkProcessContent;
   /**
-   * This service's portfolio cards in the Our Work section. Not supplied yet for any service, so
-   * every page falls back to the sample projects in `serviceOurWork`; add each service's own here.
+   * Optional per-service Our Work section content. When omitted, ServiceDetailsPage falls back to
+   * `homeOurWork` (the Homepage's Our Work content).
+   */
+  ourWork?: OurWorkContent;
+  /**
+   * Optional per-service project cards override (merged into `homeOurWork` if `ourWork` is omitted).
    */
   portfolio?: OurWorkProject[];
 };
@@ -118,7 +135,11 @@ export type ServiceDetails = {
 export const serviceOurWork: OurWorkContent = {
   ...homeOurWork,
   eyebrow: "Our Work",
-  heading: { first: "Real Projects.", accent: "Real", second: "Digital Solutions." },
+  heading: {
+    first: "Real Projects.",
+    accent: "Real",
+    second: "Digital Solutions.",
+  },
   description:
     "Explore some of the websites, apps, and software solutions we've designed and developed for different businesses.",
   action: undefined,
@@ -173,20 +194,19 @@ export const uiUxProductDesign: ServiceDetails = {
   slug: "ui-ux-product-design",
   title: "UI/UX Design Services",
   metaDescription:
-    "Great design makes your website or app effortless to use. We build real user insights, clear screen layouts, and ready-to-code design systems to boost conversions, keep customers happy, and grow your business faster.",
+    "Design smarter websites and apps that simplify user journeys, improve engagement, boost conversions, and support your business growth.",
   hero: {
+    parentBreadcrumb: { label: "Services", href: "/services" },
+    breadcrumbSeparator: "»",
     breadcrumb: "UI/UX Design Services",
     headline: [
-      { text: "Build Smart," },
-      { text: "User-Friendly" },
-      { text: "Digital Products" },
-      {
-        text: "With",
-        highlight: "Top UI/UX Experts",
-      },
+      { text: "Turning Ideas into Better" },
+      { text: "", highlight: "Digital Experiences" },
     ],
     description:
-      "Great design makes your website or app effortless to use. We build real user insights, clear screen layouts, and ready-to-code design systems to boost conversions, keep customers happy, and grow your business faster.",
+      "Design smarter websites and apps that simplify user journeys, improve engagement, boost conversions, and support your business growth.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     // The complete Figma export, shown whole. At 3840x1616 it has the hero frame's exact ratio.
     image: {
       src: assets.serviceDetailsHero,
@@ -197,17 +217,19 @@ export const uiUxProductDesign: ServiceDetails = {
   whyChoose: {
     eyebrow: "Why Choose Way Wise Tech",
     heading: {
-      first: "Benefits of Choosing",
-      second: "Way Wise Tech UI/UX Design Services",
+      first: "Benefits of Choosing Way Wise Tech",
+      second: "UI/UX Design Services",
     },
     description:
       "Our UI/UX experts team creates attractive, easy-to-use digital experiences that keep customers engaged. We design user-friendly websites and apps that improve customer satisfaction, build brand trust, and encourage more conversions.",
     points: [
       "User Research & UX Strategy",
-      "Wireframes & Prototypes",
+      "Wireframing & Prototyping",
       "Modern & Responsive UI Design",
-      "Development Team Collaboration",
-      "User Testing & Improvements",
+      "Design Systems & Consistency",
+      "User-Friendly & Accessible Design",
+      "Developer Collaboration & Handoff",
+      "Usability Testing & Optimization",
       "Ongoing Design Support",
     ],
     image: {
@@ -224,7 +246,7 @@ export const uiUxProductDesign: ServiceDetails = {
       second: "for Business Success",
     },
     description:
-      "Great software fails if people find it hard to use. Way Wise Tech guides your product through every stage-from research and interactive prototypes to clean, developer-ready design systems that drive real market growth.",
+      "Great software starts with great experiences. From research and strategy to wireframes, prototypes, and final designs, we create intuitive digital experiences built for users and business growth.",
     image: {
       src: assets.serviceDetailsDifference,
       width: 1500,
@@ -259,6 +281,74 @@ export const uiUxProductDesign: ServiceDetails = {
           "Practical usability fixes that reduce drop-offs, improve speed, and increase sales.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  workProcess: {
+    eyebrow: "Our Work Process",
+    heading: {
+      first: "From Ideas to",
+      accent: "Exceptional User Experiences",
+    },
+    description:
+      "A structured UI/UX design process that transforms ideas into intuitive, engaging, user-friendly, and development-ready digital experiences.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Discovery & Research",
+        description:
+          "Understand project goals, user needs, and market opportunities.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "User Analysis & Strategy",
+        description:
+          "Turn user insights into clear, goal-driven design strategies.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Information Architecture",
+        description:
+          "Structure content and navigation for seamless user journeys.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Wireframing & Layout",
+        description:
+          "Build clear wireframes to plan layouts and core functionality.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "UI Design & Prototyping",
+        description:
+          "Create engaging interfaces and interactive design prototypes.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Usability Testing & Feedback",
+        description:
+          "Test user experiences and refine designs through feedback.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Responsive Design & Refinement",
+        description:
+          "Optimize layouts for seamless experiences across all devices.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Developer Handoff & Support",
+        description:
+          "Deliver polished design files and developer-ready specifications.",
+        icon: "support",
       },
     ],
   },
@@ -451,17 +541,20 @@ export const mobileAppDevelopment: ServiceDetails = {
   slug: "mobile-app-development",
   title: "Mobile Application Development",
   metaDescription:
-    "We build custom iOS, Android, and cross-platform mobile applications designed around your business goals and your users needs. Using a transparent development process, we deliver fast, secure, and scalable apps that keep customers engaged and simplify daily operations.",
+    "We build fast, secure, and scalable iOS, Android, and cross-platform apps that simplify operations, engage users, and support business growth.",
   hero: {
+    parentBreadcrumb: { label: "Services", href: "/services" },
+    breadcrumbSeparator: "»",
     breadcrumb: "Mobile App Development",
     headline: [
-      { text: "Turn Your Ideas Into" },
-      { text: "Intuitive, High-Performing" },
-      { text: "Mobile Apps Built to" },
-      { text: "Grow", highlight: "Your Business." },
+      { text: "Custom Mobile Apps" },
+      { text: "Built for Your" },
+      { text: "", highlight: "Business Growth" },
     ],
     description:
-      "We build custom iOS, Android, and cross-platform mobile applications designed around your business goals and your users needs. Using a transparent development process, we deliver fast, secure, and scalable apps that keep customers engaged and simplify daily operations.",
+      "We build fast, secure, and scalable iOS, Android, and cross-platform apps that simplify operations, engage users, and support business growth.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.mobileAppHero,
       width: 3840,
@@ -505,17 +598,22 @@ export const mobileAppDevelopment: ServiceDetails = {
     ],
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for Apps" },
+    eyebrow: "Why Choose Way Wise Tech",
+    heading: {
+      first: "Why Choose Way Wise Tech for",
+      second: "Mobile App Development?",
+    },
     description:
-      "We build mobile apps that are fast, reliable, and easy to use. Our team guides you from idea and design to launch, so your app is ready for real users.",
+      "Way Wise Tech develops app ideas into fast, reliable iOS and Android experiences-combining intuitive design, seamless integrations, thorough testing, launch, and ongoing support.",
     points: [
       "iOS & Android App Development",
-      "User-Friendly App Design",
-      "API & Third-Party Integrations",
-      "Testing Across Devices",
-      "App Store & Google Play Launch",
-      "Ongoing Updates & Maintenance",
+      "Intuitive UI/UX Design",
+      "Custom Features & Functionality",
+      "Backend & API Integration",
+      "Security & Data Protection",
+      "Quality Assurance & Performance Testing",
+      "App Store Deployment & Launch",
+      "Ongoing Updates & Maintenance Support",
     ],
     image: {
       src: assets.mobileAppWhyChoose,
@@ -525,10 +623,13 @@ export const mobileAppDevelopment: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Apps Designed for", second: "Everyday Use" },
+    eyebrow: "WORK FEATURES",
+    heading: {
+      first: "End-to-End Our Mobile App",
+      second: "Development Expertise",
+    },
     description:
-      "We combine clear design with reliable development to build mobile apps that feel natural and perform well on every device.",
+      "We build intuitive, scalable, and high-performance mobile applications through innovative design, custom engineering, and advanced technologies for businesses worldwide.",
     image: {
       src: assets.mobileAppWhyChooseUs,
       width: 1500,
@@ -537,28 +638,103 @@ export const mobileAppDevelopment: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["User-First", "App Design"],
-        description: "Every screen is designed to be clear and easy to use.",
+        title: ["Mobile App UI/UX Design", ""],
+        description:
+          "User-focused designs for intuitive and engaging mobile experiences.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "Mobile Team"],
-        description: "Skilled designers and developers for iOS and Android.",
+        title: ["Custom & Cross-Platform App Development", ""],
+        description:
+          "Scalable iOS and Android apps with seamless integrations.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Fast &", "Reliable Apps"],
-        description: "Smooth performance across phones and tablets.",
+        title: ["Startup & MVP App Development", ""],
+        description:
+          "Launch-ready MVPs built for faster market validation and growth.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["From Idea to", "App Store"],
-        description: "Full support from planning to app store release.",
+        title: ["Enterprise & IoT App Development", ""],
+        description:
+          "Intelligent mobile solutions with cloud connectivity and IoT integration.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "Our Work Process",
+    heading: {
+      first: "Our Mobile App Development",
+      accent: "Work Process",
+    },
+    description:
+      "We turn ideas into secure, scalable, and user-friendly mobile apps, guiding every stage from planning and design to launch and ongoing support.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Discovery & Strategy",
+        description:
+          "Understand your vision, business goals, and target audience.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Requirements & Project Planning",
+        description:
+          "Define app features, project requirements, timelines, and milestones.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Technical Architecture & Planning",
+        description:
+          "Choose the right technologies and architecture for scalable development.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "UI/UX Design & Prototyping",
+        description:
+          "Create intuitive interfaces and interactive prototypes for better user experiences.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "App Development & Integration",
+        description:
+          "Build essential app features and integrate APIs, databases, and systems.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Quality Assurance & Testing",
+        description:
+          "Test functionality, security, and performance for a reliable app experience.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "User Acceptance & Deployment",
+        description:
+          "Validate app functionality and prepare for successful store submission.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Launch & Ongoing Support",
+        description:
+          "Monitor performance, deliver updates, and keep your app running smoothly.",
+        icon: "support",
       },
     ],
   },

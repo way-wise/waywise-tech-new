@@ -5,7 +5,8 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Faq } from "@/components/sections/Faq";
 import { OurProcess } from "@/components/sections/our-process/OurProcess";
 import { WorkProcess } from "@/components/sections/WorkProcess";
-import { serviceOurWork, type ServiceDetails } from "@/lib/content/service-details";
+import { homeOurWork } from "@/lib/content/home";
+import { type ServiceDetails } from "@/lib/content/service-details";
 import { OurWork } from "@/components/sections/OurWork";
 import { ServiceDetailsHero } from "./ServiceDetailsHero";
 import { WhyChoose } from "./WhyChoose";
@@ -55,7 +56,10 @@ export function ServiceDetailsPage({
         */}
         <div className="relative">
           <OurWork
-            content={{ ...serviceOurWork, projects: service.portfolio ?? serviceOurWork.projects }}
+            content={
+              service.ourWork ??
+              (service.portfolio ? { ...homeOurWork, projects: service.portfolio } : homeOurWork)
+            }
             idPrefix={`${service.slug}-our-work`}
           />
         </div>
@@ -72,7 +76,10 @@ export function ServiceDetailsPage({
         {/* The process section, before the FAQ since 2026-11-29 (owner); it rests 30svh before the FAQ rises. */}
         <PinnedSection hold="var(--op-hold, 30svh)">
           {process === "work-process" ? (
-            <WorkProcess idPrefix={`${service.slug}-work-process`} />
+            <WorkProcess
+              idPrefix={`${service.slug}-work-process`}
+              content={service.workProcess}
+            />
           ) : (
             <OurProcess content={service.process} />
           )}
