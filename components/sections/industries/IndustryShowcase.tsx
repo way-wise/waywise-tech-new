@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import "./industry-showcase.css";
 import type {
@@ -14,57 +14,77 @@ import type {
 /** Colours per industry theme (the content names the theme; the classes live here). */
 const themes: Record<
   IndustryShowcaseTheme,
-  { card: string; top: string; description: string; icon: string; accent: string; hover: string; dot: string }
+  {
+    card: string;
+    top: string;
+    title: string;
+    description: string;
+    icon: string;
+    accent: string;
+    hover: string;
+    dot: string;
+    arrow: string;
+  }
 > = {
   /** Attorney & Lawyers. */
   gold: {
     card: "border-[#725020] bg-[#f6eddf]",
     top: "bg-[#725020]",
+    title: "text-[#e4c89f]",
     description: "text-[#f7f4ec]",
     icon: "bg-[#e4c89f] text-[#725020]",
     accent: "text-[#725020]",
     hover: "hover:text-[#725020] focus-visible:outline-[#725020]",
     dot: "bg-[#725020]",
+    arrow: "text-[#5a3720]",
   },
   /** Doctor, Dentist & Healthcare Professionals. */
   navy: {
     card: "border-[#244d71] bg-[#f3f7f9]",
     top: "bg-[#244d71]",
+    title: "text-[#bcdcf7]",
     description: "text-[#f7f4ec]",
     icon: "bg-[#deeffc] text-[#244d71]",
     accent: "text-[#244d71]",
     hover: "hover:text-[#244d71] focus-visible:outline-[#244d71]",
     dot: "bg-[#244d71]",
+    arrow: "text-[#1a3a57]",
   },
   /** Plumbers, Electricians, Technicians & Other Repair Vendor. */
   olive: {
     card: "border-[#6e7228] bg-[#efefe6]",
     top: "bg-[#6e7228]",
+    title: "text-[#e3e5b5]",
     description: "text-white",
     icon: "bg-[#efefe6] text-[#6e7228]",
     accent: "text-[#494c1a]",
     hover: "hover:text-[#494c1a] focus-visible:outline-[#494c1a]",
     dot: "bg-[#6e7228]",
+    arrow: "text-[#494c1a]",
   },
   /** Restaurant & Food Brand. */
   rust: {
     card: "border-[#87441f] bg-[#faf5ef]",
     top: "bg-[#87441f]",
+    title: "text-[#f3c9a8]",
     description: "text-white",
     icon: "bg-[#faf5ef] text-[#87441f]",
     accent: "text-[#532a13]",
     hover: "hover:text-[#532a13] focus-visible:outline-[#532a13]",
     dot: "bg-[#87441f]",
+    arrow: "text-[#532a13]",
   },
   /** Retail Shop & E-Commerce Business. */
   maroon: {
     card: "border-[#67303e] bg-[#f9f2f3]",
     top: "bg-[#67303e]",
+    title: "text-[#f0c6cf]",
     description: "text-white",
     icon: "bg-[#f9f2f3] text-[#67303e]",
     accent: "text-[#67303e]",
     hover: "hover:text-[#67303e] focus-visible:outline-[#67303e]",
     dot: "bg-[#67303e]",
+    arrow: "text-[#4a2230]",
   },
 };
 
@@ -166,8 +186,11 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <li data-phase-card className={`flex flex-col overflow-hidden rounded-2xl border ${theme.card}`}>
-      <div className={`${theme.top} px-6 pt-6 pb-7 text-white xl:px-[clamp(20px,1.458vw,28px)] xl:pt-[clamp(20px,1.302vw,25px)] xl:pb-[clamp(22px,1.406vw,27px)]`}>
+    <li
+      data-phase-card
+      className={`flex flex-col overflow-hidden rounded-t-[64px] rounded-b-[48px] border ${theme.card} xl:mt-[max(0px,calc((var(--img-h,0px)-var(--card-h,0px))/2))] xl:rounded-t-[clamp(56px,4.167vw,80px)] xl:rounded-b-[clamp(40px,2.917vw,56px)]`}
+    >
+      <div className={`${theme.top} px-6 pt-6 pb-6 text-white xl:px-[clamp(18px,1.25vw,24px)] xl:pt-[clamp(20px,1.302vw,25px)] xl:pb-[clamp(18px,1.146vw,22px)]`}>
         {/*
           Even spacing whatever the text length (owner, 2026-11-29): the header (icon, phase, title)
           takes the tallest header's height, so every description starts on one line, and each
@@ -175,24 +198,24 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
           above and below it instead of collecting at the bottom.
         */}
         <div className="md:min-h-(--head-h)">
-        <div data-head className="flex items-start gap-4">
+        <div data-head className="flex items-start justify-center gap-4">
           <span className={`flex size-[60px] shrink-0 items-center justify-center rounded-full ${theme.icon} xl:size-[clamp(48px,3.125vw,60px)]`}>
             <PhaseIcon name={phase.icon} />
           </span>
           <div className="min-w-0">
-            <h3 className="text-[22px] text-[#F7F4EC] leading-6 font-bold uppercase xl:text-[clamp(20px,1.25vw,24px)]">{phase.phase}</h3>
-            <p className="mt-[10px] text-[19px] leading-6 font-semibold xl:mt-[clamp(7px,0.521vw,10px)] xl:text-[clamp(17px,1.042vw,20px)] xl:leading-[1.2]">
+            <h3 className="mt-0.5 text-[22px] leading-6 font-bold text-[#F7F4EC] uppercase xl:text-[clamp(18px,1.146vw,22px)]">{phase.phase}</h3>
+            <p className={`mt-2 text-[18px] leading-[1.28] font-semibold ${theme.title} xl:mt-[clamp(6px,0.417vw,8px)] xl:text-[clamp(15px,0.9375vw,18px)]`}>
               {phase.title}
             </p>
           </div>
         </div>
         </div>
-        <div className="mt-2.5 md:flex md:min-h-(--desc-h) md:items-center">
-          <p data-desc className={`text-[18px] leading-6 ${theme.description}`}>{phase.description}</p>
+        <div className="mt-3 md:flex md:min-h-(--desc-h) md:items-center md:justify-center">
+          <p data-desc className={`text-center text-[16px] leading-[1.45] ${theme.description} xl:text-[clamp(14px,0.833vw,16px)]`}>{phase.description}</p>
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col px-6 pt-[22px] pb-[26px] xl:px-[clamp(20px,1.458vw,28px)] xl:pt-[clamp(16px,1.146vw,22px)] xl:pb-[clamp(20px,1.354vw,26px)]">
+      <div className="flex flex-1 flex-col px-6 pt-3 pb-9 xl:px-[clamp(16px,1.198vw,23px)] xl:pt-[clamp(10px,0.625vw,12px)] xl:pb-[clamp(28px,1.875vw,36px)]">
         <div className="flex flex-1 flex-col md:min-h-(--bottom-h)">
         <ul data-feature-list>
           {phase.features.map((feature, index) => {
@@ -206,7 +229,7 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(open ? null : index)}
                   title={feature.title}
-                  className={`flex w-full items-center justify-between gap-3 py-2 text-left text-[17px] leading-none text-black transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.hover} xl:text-[clamp(15px,0.9375vw,18px)]`}
+                  className={`flex w-full items-center justify-between gap-3 py-2 text-left text-[16px] leading-none text-black transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.hover} xl:text-[clamp(14px,0.833vw,16px)]`}
                 >
                   <span className="-my-[0.125em] min-w-0 truncate leading-[1.25]">{feature.title}</span>
                   <Chevron open={open} />
@@ -236,7 +259,7 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
           })}
         </ul>
 
-        <p data-note className={`mt-auto pt-8 text-[17px] leading-[1.3] ${theme.accent} xl:text-[clamp(15px,0.9375vw,18px)]`}>
+        <p data-note className={`mt-auto pt-5 text-[16px] leading-[1.3] ${theme.accent} xl:text-[clamp(14px,0.833vw,16px)]`}>
           <span className="font-semibold">{phase.note.label} —</span> {phase.note.text}
         </p>
         </div>
@@ -247,7 +270,10 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
 
 function ImageCard({ industry }: { industry: IndustryShowcaseItem }) {
   return (
-    <li className="relative flex min-h-[calc((100vw-40px)*530/457)] flex-col justify-end overflow-hidden rounded-[10px] md:min-h-[var(--card-h,480px)] xl:mr-[1.72%]">
+    <li
+      data-image-card
+      className="relative flex min-h-[calc((100vw-40px)*530/457)] flex-col justify-end overflow-hidden rounded-[10px] md:min-h-[var(--card-h,480px)] xl:aspect-[457/602] xl:min-h-0"
+    >
       <Image
         src={industry.image.src}
         alt={industry.image.alt}
@@ -301,6 +327,49 @@ function ImageCard({ industry }: { industry: IndustryShowcaseItem }) {
   );
 }
 
+/**
+ * The connecting arrow between the cards (redesign 2026-11-30): a filled block arrow, larger after the
+ * image card. From xl only, in its own grid column, level with the image card's middle.
+ */
+function StepArrow({ theme, large }: { theme: Theme; large?: boolean }) {
+  return (
+    <li
+      aria-hidden="true"
+      className={`hidden justify-center xl:mt-[calc(var(--img-h,0px)/2-12px)] xl:flex xl:self-start ${theme.arrow}`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className={large ? "w-[clamp(28px,1.875vw,36px)]" : "w-[clamp(18px,1.198vw,23px)]"}
+        fill="currentColor"
+      >
+        <path d="M2 8.5h11V3l9.5 9-9.5 9v-5.5H2z" />
+      </svg>
+    </li>
+  );
+}
+
+function Row({ industry }: { industry: IndustryShowcaseItem }) {
+  const theme = themes[industry.theme];
+  return (
+    <>
+      <ImageCard industry={industry} />
+      {industry.phases.map((phase, index) => (
+        <Fragment key={phase.phase}>
+          <StepArrow theme={theme} large={index === 0} />
+          <PhaseCard phase={phase} theme={theme} />
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/*
+  At 1920 (redesign 2026-11-30): image card 457x602, phase cards about 320 wide and 503 tall, centred
+  on the image card, with the arrows in their own columns (67px after the image, 32px between phases).
+*/
+const listClass =
+  "is-list grid gap-5 md:grid-cols-2 md:items-start xl:grid-cols-[minmax(0,457fr)_minmax(0,67fr)_minmax(0,320fr)_minmax(0,32fr)_minmax(0,320fr)_minmax(0,32fr)_minmax(0,331fr)] xl:gap-0";
+
 type IndustryShowcaseProps = {
   industries: IndustryShowcaseItem[];
   heading: ReactNode;
@@ -317,6 +386,7 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
   const industry = industries[index];
   const list = useRef<HTMLUListElement>(null);
   const root = useRef<HTMLDivElement>(null);
+  const measureBox = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState({ hover: false, focus: false, away: true, hidden: false, reduced: false });
   /*
     The row that is leaving (owner, 2026-11-29: a crossfade). It keeps the measured sizes of the
@@ -384,9 +454,15 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
   */
   useLayoutEffect(() => {
     const el = list.current;
-    if (!el) return;
+    const all = measureBox.current;
+    if (!el || !all) return;
     const measure = () => {
-      const cards = [...el.querySelectorAll<HTMLElement>("[data-phase-card]")];
+      /*
+        One height for every industry (owner, 2026-11-30): the header, description and bottom sizes
+        are the largest across all industries (measured in the hidden copy below, where nothing is
+        open), so the phase cards keep the same height whichever industry is shown.
+      */
+      const cards = [...all.querySelectorAll<HTMLElement>("[data-phase-card]")];
       const height = (node: Element | null) => (node as HTMLElement | null)?.offsetHeight ?? 0;
       const openHeight = (card: Element) =>
         [...card.querySelectorAll("[data-panel]")].reduce((sum, panel) => sum + height(panel), 0);
@@ -400,11 +476,14 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
         ),
       );
       el.style.setProperty("--bottom-h", `${bottom}px`);
-      el.style.setProperty("--card-h", `${Math.max(...cards.map((card) => card.offsetHeight - openHeight(card)))}px`);
+      const shown = [...el.querySelectorAll<HTMLElement>("[data-phase-card]")];
+      el.style.setProperty("--card-h", `${Math.max(...shown.map((card) => card.offsetHeight - openHeight(card)))}px`);
+      el.style.setProperty("--img-h", `${height(el.querySelector("[data-image-card]"))}px`);
     };
     measure();
     const observer = new ResizeObserver(measure);
-    el.querySelectorAll("[data-head], [data-desc], [data-feature-list], [data-note]").forEach((node) => observer.observe(node));
+    all.querySelectorAll("[data-head], [data-desc], [data-feature-list], [data-note]").forEach((node) => observer.observe(node));
+    el.querySelectorAll("[data-image-card]").forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, [industry]);
 
@@ -462,12 +541,9 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
             onAnimationEnd={(event) => {
               if (event.target === event.currentTarget) setLeaving(null);
             }}
-            className="is-list grid gap-5 md:grid-cols-2 md:items-start xl:grid-cols-[minmax(0,465fr)_repeat(3,minmax(0,347fr))] pointer-events-none absolute inset-x-0 top-0"
+            className={`${listClass} pointer-events-none absolute inset-x-0 top-0`}
           >
-            <ImageCard industry={leaving.industry} />
-            {leaving.industry.phases.map((phase) => (
-              <PhaseCard key={phase.phase} phase={phase} theme={themes[leaving.industry.theme]} />
-            ))}
+            <Row industry={leaving.industry} />
           </ul>
         )}
         <ul
@@ -475,24 +551,25 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
           ref={list}
           aria-label={industry.title}
           data-is-dir={dir}
-          className="is-list grid gap-5 md:grid-cols-2 md:items-start xl:grid-cols-[minmax(0,465fr)_repeat(3,minmax(0,347fr))]"
+          className={listClass}
         >
-          <ImageCard industry={industry} />
-          {industry.phases.map((phase) => (
-            <PhaseCard key={phase.phase} phase={phase} theme={themes[industry.theme]} />
-          ))}
+          <Row industry={industry} />
         </ul>
         {/*
-          No blank photo on a switch (owner, 2026-11-30): every industry's photo and QR code are
-          loaded in advance here, hidden in a 1px box, with the same `sizes` as the image card, so
-          the browser fetches the same files the next row will show.
+          A hidden copy of every industry's row, at the same width: it sets the shared card heights
+          (see measure above) and, with the same image `sizes`, loads every photo and QR code in
+          advance, so no photo shows blank on a switch (owner, 2026-11-30).
         */}
-        <div aria-hidden="true" className="pointer-events-none absolute top-0 left-0 size-px overflow-hidden opacity-0">
+        <div
+          ref={measureBox}
+          aria-hidden="true"
+          inert
+          className="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden"
+        >
           {industries.map((item) => (
-            <div key={item.title} className="relative size-px">
-              <Image src={item.image.src} alt="" fill sizes="(min-width: 1280px) 24vw, (min-width: 768px) 46vw, 92vw" />
-              <Image src={item.qr.src} alt="" width={item.qr.width} height={item.qr.height} unoptimized />
-            </div>
+            <ul key={item.title} className={listClass.replace("is-list ", "")}>
+              <Row industry={item} />
+            </ul>
           ))}
         </div>
       </div>

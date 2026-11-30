@@ -31,6 +31,28 @@ export function CardStack({ children, className }: CardStackProps) {
       const offset = ul.getBoundingClientRect().top - parent.getBoundingClientRect().top;
       parent.style.setProperty("--stack-head", style.paddingTop);
       ul.style.setProperty("--stack-top", `${offset - parseFloat(style.borderTopWidth)}px`);
+
+      /*
+        Release the sticky header together with the cards (owner, 2026-11-30). The cards stick inside
+        the list and let go when its bottom reaches the last card's bottom, but the header sticks
+        inside the parent and only let go much later, so the cards slid up over it. The list now
+        ends `release` px early for the header's purposes (a negative bottom margin), and the parent's
+        bottom padding grows by the same amount, so nothing moves and the page length is unchanged.
+      */
+      ul.style.marginBottom = "";
+      parent.style.paddingBottom = "";
+      const header = parent.firstElementChild;
+      const last = ul.lastElementChild;
+      if (!header || header === ul || !last || getComputedStyle(header).position !== "sticky") return;
+      const lastTop = parseFloat(getComputedStyle(last).top);
+      const release =
+        lastTop +
+        last.getBoundingClientRect().height -
+        parseFloat(style.paddingTop) -
+        header.getBoundingClientRect().height;
+      if (!(release > 0)) return;
+      ul.style.marginBottom = `${-release}px`;
+      parent.style.paddingBottom = `calc(${style.paddingBottom} + ${release}px)`;
     };
 
     const cards = new Set<Element>(ul.children);
@@ -50,7 +72,12 @@ export function CardStack({ children, className }: CardStackProps) {
     if (parent.firstElementChild && parent.firstElementChild !== ul) {
       observer.observe(parent.firstElementChild);
     }
-    return () => observer.disconnect();
+    // The last card's pin can depend on the screen height (100svh), which no element resize reports.
+    window.addEventListener("resize", measureStack);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measureStack);
+    };
   }, []);
 
   return (
