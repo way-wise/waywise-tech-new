@@ -196,8 +196,6 @@ export const uiUxProductDesign: ServiceDetails = {
   metaDescription:
     "Design smarter websites and apps that simplify user journeys, improve engagement, boost conversions, and support your business growth.",
   hero: {
-    parentBreadcrumb: { label: "Services", href: "/services" },
-    breadcrumbSeparator: "»",
     breadcrumb: "UI/UX Design Services",
     headline: [
       { text: "Turning Ideas into Better" },
@@ -366,8 +364,6 @@ export const customSoftwareDevelopment: ServiceDetails = {
   metaDescription:
     "We design and develop custom software solutions that streamline workflows, connect systems, and scale with your business.",
   hero: {
-    parentBreadcrumb: { label: "Services", href: "/services" },
-    breadcrumbSeparator: "»",
     breadcrumb: "Custom Software Development",
     headline: [
       { text: "Custom Software" },
@@ -626,8 +622,6 @@ export const mobileAppDevelopment: ServiceDetails = {
   metaDescription:
     "We build fast, secure, and scalable iOS, Android, and cross-platform apps that simplify operations, engage users, and support business growth.",
   hero: {
-    parentBreadcrumb: { label: "Services", href: "/services" },
-    breadcrumbSeparator: "»",
     breadcrumb: "Mobile App Development",
     headline: [
       { text: "Custom Mobile Apps" },
