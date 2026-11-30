@@ -186,6 +186,11 @@ function VennDiagram({
         />
       ))}
 
+      {/* The title at the top of the centre column, above the connector curves (desktop only). */}
+      <p className="pointer-events-none absolute inset-x-0 top-[clamp(24px,2.2vw,42px)] z-20 hidden text-center text-[clamp(26px,1.875vw,36px)] leading-tight font-semibold text-navy lg:block">
+        {center.title}
+      </p>
+
       {/* Venn circles */}
       <div className="relative z-10 mx-auto w-75 sm:w-85 lg:w-77.5 xl:w-95">
         <svg

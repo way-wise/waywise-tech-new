@@ -274,7 +274,7 @@ export type IndustryStatIcon = "users" | "building" | "star" | "growth";
  * (Trust Section.png). The figures are the design's own and still need the owner's confirmation.
  */
 export const industryStats: { value: string; label: string; icon: IndustryStatIcon }[] = [
-  { value: "100+", label: "Businesses Served", icon: "users" },
+  { value: "117+", label: "Businesses Served", icon: "users" },
   { value: "6+", label: "Industries", icon: "building" },
   { value: "98%", label: "Client Satisfaction", icon: "star" },
   { value: "2x", label: "Avg. Online Growth", icon: "growth" },
