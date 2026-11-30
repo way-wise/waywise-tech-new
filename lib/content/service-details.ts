@@ -1076,17 +1076,19 @@ export const aiDataAutomation: ServiceDetails = {
 */
 export const brandingDigitalGrowth: ServiceDetails = {
   slug: "branding-digital-growth",
-  title: "Branding & Digital Growth",
+  title: "Digital Marketing & SEO",
   metaDescription:
-    "We help businesses build a clear, consistent brand and grow their online visibility through SEO, content, and digital marketing.",
+    "Boost online visibility, attract the right audience, and turn website traffic into customers through strategic SEO and data-driven digital marketing.",
   hero: {
-    breadcrumb: "Branding & Digital Growth",
+    breadcrumb: "Digital Marketing & SEO",
     headline: [
-      { text: "Build a Brand" },
-      { text: "People", highlight: "Remember" },
+      { text: "Turn Digital Visibility Into" },
+      { text: "", highlight: "Business Growth" },
     ],
     description:
-      "We help businesses build a clear, consistent brand and grow their online visibility through SEO, content, and digital marketing.",
+      "Boost online visibility, attract the right audience, and turn website traffic into customers through strategic SEO and data-driven digital marketing.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.brandingDigitalGrowthHero,
       width: 3840,
@@ -1094,17 +1096,22 @@ export const brandingDigitalGrowth: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for Growth" },
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Digital Marketing & SEO Strategies That Drive",
+      second: "Real Business Growth",
+    },
     description:
-      "We help businesses look professional and get found online. Our team shapes your brand and builds a growth plan that fits your audience and goals.",
+      "Way Wise Tech combines SEO, content, and data-driven campaigns to improve online visibility, attract qualified leads, and support sustainable business growth.",
     points: [
-      "Brand Identity & Logo Design",
-      "Brand Guidelines & Style Guides",
-      "Search Engine Optimization (SEO)",
-      "Content & Social Media Strategy",
-      "Digital Marketing Campaigns",
-      "Performance Tracking & Reporting",
+      "SEO Strategy & Keyword Research",
+      "On-Page SEO Optimization",
+      "Technical SEO & Website Optimization",
+      "Local SEO & Google Business Profile",
+      "Content Marketing & SEO Copywriting",
+      "Strategic Link Building & Online Authority",
+      "Digital Advertising & Campaign Management",
+      "Analytics, Reporting & Conversion Optimization",
     ],
     image: {
       src: assets.brandingDigitalGrowthWhyChoose,
@@ -1114,10 +1121,13 @@ export const brandingDigitalGrowth: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "A Brand That", second: "Gets Noticed" },
+    eyebrow: "OUR FEATURES",
+    heading: {
+      first: "The Expertise Behind Our",
+      second: "Digital Marketing & SEO Services",
+    },
     description:
-      "We combine thoughtful branding with practical marketing to help your business build trust and reach the right customers.",
+      "We combine smart SEO, targeted campaigns, engaging content, and data-driven insights to boost visibility, attract quality leads, and drive sustainable business growth.",
     image: {
       src: assets.brandingDigitalGrowthWhyChooseUs,
       width: 1500,
@@ -1126,29 +1136,103 @@ export const brandingDigitalGrowth: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Strategy-Led", "Branding"],
+        title: ["SEO & Organic Search Growth", ""],
         description:
-          "Every brand decision starts with your goals and audience.",
+          "Build stronger rankings with technical SEO and targeted keywords.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "Creative Team"],
-        description: "Skilled designers and marketers focused on growth.",
+        title: ["Performance Marketing & Paid Advertising", ""],
+        description:
+          "Drive qualified leads through targeted, optimized paid campaigns.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Consistent", "Brand Presence"],
-        description: "One clear look and voice across every channel.",
+        title: ["Content & Social Media Marketing", ""],
+        description:
+          "Build brand trust with engaging content across social channels.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["Clear", "Reporting"],
-        description: "Simple updates that show how your plan is working.",
+        title: ["Analytics & Conversion Rate Optimization", ""],
+        description:
+          "Use analytics to improve user journeys and increase conversions.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR DIGITAL MARKETING & SEO PROCESS",
+    heading: {
+      first: "From Digital Strategy to Measurable",
+      accent: "Business Growth",
+    },
+    description:
+      "A results-driven digital journey combining SEO, content, advertising, and analytics to increase visibility, attract qualified audiences, and grow your business.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Discovery & Consultation",
+        description:
+          "Understand business goals, challenges, and growth opportunities.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Market Research & SEO Audit",
+        description:
+          "Analyze competitors, keywords, website health, and audience behavior.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Marketing Strategy & Channel Planning",
+        description:
+          "Build channel strategies, campaign roadmaps, and growth targets.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Content Strategy & Creative Development",
+        description:
+          "Create engaging content, visuals, messaging, and brand assets.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "SEO Implementation & Website Optimization",
+        description:
+          "Optimize technical SEO, on-page elements, and user experience.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Campaign Execution & Digital Promotion",
+        description:
+          "Launch SEO, paid ads, social media, and email campaigns.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Performance Tracking & Conversion Analytics",
+        description:
+          "Measure traffic, rankings, engagement, leads, and conversions.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Reporting, Optimization & Continuous Growth",
+        description:
+          "Refine campaigns, improve ROI, and scale successful strategies.",
+        icon: "support",
       },
     ],
   },
@@ -1267,19 +1351,22 @@ export const cloudApiDevops: ServiceDetails = {
       {
         number: "01",
         title: "DevOps Discovery & Consultation",
-        description: "Assess goals, workflows, bottlenecks, and automation needs.",
+        description:
+          "Assess goals, workflows, bottlenecks, and automation needs.",
         icon: "onboarding",
       },
       {
         number: "02",
         title: "Analysis & Workflow Assessment",
-        description: "Define delivery needs, environments, and success metrics.",
+        description:
+          "Define delivery needs, environments, and success metrics.",
         icon: "brief",
       },
       {
         number: "03",
         title: "Cloud & Infrastructure Architecture",
-        description: "Design cloud, network, security, and infrastructure as code.",
+        description:
+          "Design cloud, network, security, and infrastructure as code.",
         icon: "roadmap",
       },
       {
@@ -1292,15 +1379,13 @@ export const cloudApiDevops: ServiceDetails = {
       {
         number: "05",
         title: "CI/CD Pipeline & Build Automation",
-        description:
-          "Automate source control, builds, and artifact creation.",
+        description: "Automate source control, builds, and artifact creation.",
         icon: "communication",
       },
       {
         number: "06",
         title: "Automated Testing & DevSecOps",
-        description:
-          "Run automated tests, security scans, and policy checks.",
+        description: "Run automated tests, security scans, and policy checks.",
         icon: "documentation",
       },
       {
