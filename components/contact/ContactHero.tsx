@@ -21,7 +21,7 @@ const { eyebrow, heading, description, primaryAction, secondaryAction, imageAlt:
  */
 export function ContactHero() {
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#f0ebe4]">
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#f0ebe4] max-lg:min-h-0">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage src={assets.contactHero} alt={heroImageAlt} sizes="100vw" priority className="object-cover" />
         {/*
@@ -101,10 +101,7 @@ export function ContactHero() {
         <div aria-hidden="true" className="hidden aspect-[760/562] w-full lg:block" />
       </div>
 
-      {/* Below lg: the whole artwork, centred in its box with no crop or zoom, top edge faded. */}
-      <div className="relative aspect-[7/5] [mask-image:linear-gradient(to_bottom,transparent,black_48px)] md:aspect-[19/10] lg:hidden">
-        <AssetImage src={assets.contactHero} alt={heroImageAlt} sizes="100vw" className="object-contain" />
-      </div>
+      {/* Below lg no artwork (owner, 2026-11-30): the stacked banner under the text looked bad on phones and tablets. */}
     </section>
   );
 }

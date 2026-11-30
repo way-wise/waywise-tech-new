@@ -31,7 +31,7 @@ export function ServiceDetailsHero({
   image,
 }: ServiceDetailsHeroProps) {
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ebe0d8]">
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ebe0d8] max-lg:min-h-0">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage
           src={image.src}
@@ -180,15 +180,7 @@ export function ServiceDetailsHero({
         />
       </div>
 
-      {/* The approved image box. The whole image shows inside it, centred, with no crop or zoom. */}
-      <div className="relative aspect-7/5 mask-[linear-gradient(to_bottom,transparent,black_48px)] md:aspect-19/10 lg:hidden">
-        <AssetImage
-          src={image.src}
-          alt=""
-          sizes="100vw"
-          className="object-contain"
-        />
-      </div>
+      {/* Below lg no artwork (owner, 2026-11-30): the stacked banner under the text looked bad on phones and tablets. */}
     </section>
   );
 }

@@ -51,7 +51,8 @@ export function EngagementModels() {
       className="bg-[#f4f0e9]"
     >
       <Reveal each>
-        <Container className="py-16 md:py-20 lg:py-24">
+        {/* Below lg a 16px top padding (owner, 2026-11-30): with the section above's bottom padding the gap is 64px on phones, 80px on tablets. */}
+        <Container className="pt-4 pb-16 md:pt-4 md:pb-20 lg:py-24">
           <div className="ww-rise text-center">
             <SectionEyebrow
               size="lg"

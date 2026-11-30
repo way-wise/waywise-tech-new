@@ -79,8 +79,8 @@ type Theme = (typeof themes)[IndustryShowcaseTheme];
   Sizes are the design's at 1920 and scale down with the width from xl (clamp ... vw).
 */
 
-/** Autoplay: the next industry after this long on screen (owner, 2026-11-29). */
-const AUTOPLAY_MS = 6000;
+/** Autoplay: the next industry after this long on screen (owner: 6s on 2026-11-29, 3s on 2026-11-30). */
+const AUTOPLAY_MS = 3000;
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (
@@ -253,6 +253,10 @@ function ImageCard({ industry }: { industry: IndustryShowcaseItem }) {
         alt={industry.image.alt}
         fill
         sizes="(min-width: 1280px) 24vw, (min-width: 768px) 46vw, 92vw"
+        // No flash on a switch (owner, 2026-11-30): each switch draws the rows as new elements, and an
+        // async-decoded or lazy image paints blank for a moment even when cached (preloaded below).
+        loading="eager"
+        decoding="sync"
         className="object-cover object-top"
       />
       <div className="relative px-[30px] pt-[30px] pb-[30px] text-white xl:px-[clamp(22px,1.5625vw,30px)] xl:pb-[clamp(22px,1.5625vw,30px)]">
@@ -268,6 +272,8 @@ function ImageCard({ industry }: { industry: IndustryShowcaseItem }) {
             width={industry.qr.width}
             height={industry.qr.height}
             unoptimized
+            loading="eager"
+            decoding="sync"
             className="h-auto w-full [image-rendering:pixelated]"
           />
           <p className="-mx-[8px] mt-[6px] text-[10px] leading-none font-semibold whitespace-nowrap uppercase xl:text-[clamp(8px,0.521vw,10px)]">
@@ -476,6 +482,19 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
             <PhaseCard key={phase.phase} phase={phase} theme={themes[industry.theme]} />
           ))}
         </ul>
+        {/*
+          No blank photo on a switch (owner, 2026-11-30): every industry's photo and QR code are
+          loaded in advance here, hidden in a 1px box, with the same `sizes` as the image card, so
+          the browser fetches the same files the next row will show.
+        */}
+        <div aria-hidden="true" className="pointer-events-none absolute top-0 left-0 size-px overflow-hidden opacity-0">
+          {industries.map((item) => (
+            <div key={item.title} className="relative size-px">
+              <Image src={item.image.src} alt="" fill sizes="(min-width: 1280px) 24vw, (min-width: 768px) 46vw, 92vw" />
+              <Image src={item.qr.src} alt="" width={item.qr.width} height={item.qr.height} unoptimized />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

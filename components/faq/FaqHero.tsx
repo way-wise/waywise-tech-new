@@ -47,7 +47,7 @@ export function FaqHero() {
         column, so the Hero is 842px at 1920 and the compact strip completes the 942 frame. The
         artwork covers the whole area behind the content.
       */}
-      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecd9c9]">
+      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecd9c9] max-lg:min-h-0">
         <div className="absolute inset-0 hidden lg:block">
           <AssetImage src={image.src} alt={image.alt} sizes="100vw" priority className="object-cover" />
         </div>
@@ -105,10 +105,7 @@ export function FaqHero() {
           <div aria-hidden="true" className="hidden aspect-[760/562] w-full lg:block" />
         </div>
 
-        {/* Below lg: the whole artwork, centred in its box with no crop or zoom, top edge faded. */}
-        <div className="relative aspect-[7/5] [mask-image:linear-gradient(to_bottom,transparent,black_48px)] md:aspect-[19/10] lg:hidden">
-          <AssetImage src={image.src} alt={image.alt} sizes="100vw" className="object-contain" />
-        </div>
+        {/* Below lg no artwork (owner, 2026-11-30): the stacked banner under the text looked bad on phones and tablets. */}
       </div>
 
       {/* Attached to the Hero, inside the same section, so both pin together: the Homepage's compact

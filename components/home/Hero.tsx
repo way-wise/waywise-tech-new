@@ -35,8 +35,9 @@ const images = homeHero.images.map((image, index) => ({ ...image, ...imageLayout
 export function Hero() {
   return (
     // At least one screen tall (owner, 2026-11-25), content centred in it. min-h, not h, so the
-    // content is never cut off on a screen shorter than it.
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#dbc3ad]">
+    // content is never cut off on a screen shorter than it. Below lg its natural height (owner,
+    // 2026-11-30): a full-screen Hero left empty bands above and below the content on phones.
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#dbc3ad] max-lg:min-h-0">
         {/* Below lg the section is much taller than the artwork, so cover scales it by height. */}
         <AssetImage
           src={assets.heroBackground}
@@ -56,12 +57,13 @@ export function Hero() {
           centred, a slimmer one-line eyebrow (smaller below 375px so it never wraps), full-width stacked buttons, no feature checklist,
           and the photo grid 16px under the buttons with 28px below it. sm and up are unchanged.
         */}
-        <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 content-center gap-10 px-5 pt-[116px] pb-12 max-sm:gap-4 max-sm:pt-[102px] max-sm:pb-7 md:px-8 md:pt-[124px] md:pb-16 lg:grid-cols-[minmax(0,800fr)_minmax(0,760fr)] lg:items-center lg:gap-0 lg:pt-[calc(76px+clamp(40px,4.167vw,80px))] lg:pb-[clamp(56px,5.208vw,100px)] xl:px-5 xl:pt-[calc(100px+clamp(40px,4.167vw,80px))]">
+        <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 content-center gap-10 px-5 pt-[116px] pb-12 max-sm:gap-4 max-sm:pt-[122px] max-sm:pb-11 md:px-8 md:pt-[124px] md:pb-16 lg:grid-cols-[minmax(0,800fr)_minmax(0,760fr)] lg:items-center lg:gap-0 lg:pt-[calc(76px+clamp(40px,4.167vw,80px))] lg:pb-[clamp(56px,5.208vw,100px)] xl:px-5 xl:pt-[calc(100px+clamp(40px,4.167vw,80px))]">
           <div className="min-w-0 max-sm:text-center lg:pr-6">
             <p
-              className={`${textEnter} inline-flex items-center gap-1.5 rounded-full border border-black bg-white/10 px-3 py-[5px] text-[11px] leading-[19px] font-medium tracking-[0.078em] text-black uppercase max-sm:py-[3px] max-sm:text-[clamp(9px,2.86vw,11px)] max-sm:leading-4 max-sm:tracking-[0.05em] sm:pr-[13px] sm:pl-3.5 sm:text-[14px]`}
+              className={`${textEnter} inline-flex items-center gap-1.5 rounded-full border border-black bg-white/10 px-3 py-[5px] max-sm:inline-block max-sm:rounded-[14px] text-[11px] leading-[19px] font-medium tracking-[0.078em] text-black uppercase max-sm:py-[3px] max-sm:text-[12px] max-sm:leading-[18px] max-sm:tracking-[0.05em] sm:pr-[13px] sm:pl-3.5 sm:text-[14px]`}
             >
-              <span className="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+              {/* Hidden on phones (owner, 2026-11-30), where the label wraps to two lines. */}
+              <span className="size-1.5 shrink-0 rounded-full bg-brand max-sm:hidden" aria-hidden="true" />
               {eyebrow}
             </p>
 

@@ -47,7 +47,7 @@ export function OurWork({
 
   return (
     <section aria-labelledby={`${idPrefix}-heading`} className="bg-[#eee9e1]">
-      <div className="mx-auto w-full max-w-[1600px] px-5 py-12 md:px-8 md:py-16 lg:pt-24.5 lg:pb-25 xl:px-5">
+      <div className="mx-auto w-full max-w-[1600px] px-5 pt-12 pb-6 md:px-8 md:pt-16 md:pb-6 lg:pt-24.5 lg:pb-6 xl:px-5">
         <div
           className={`grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:gap-0 ${stackHeader}`}
         >
@@ -93,14 +93,7 @@ export function OurWork({
           ::after spacer (cancelled by a negative margin, plus a --hold) that kept the stack pinned
           while the next section rose over it is removed.
         */}
-        {/*
-          Hold (2026-11-16 frame rule): the spacer grows by --hold while its negative margin does not,
-          so the finished stack stays pinned and Final CTA arrives that much later, as with
-          PinnedSection's `hold`. --hold is 30svh plus the amount Final CTA would otherwise already
-          show when card 5 pins (its pin --p5 + its height, about 27.6vw from lg, + the 100px bottom
-          padding, short of the screen height). From lg with motion allowed only; elsewhere 0.
-        */}
-        <CardStack className="mt-8 flex flex-col gap-7.5 [--cover:1000px] after:block after:h-[calc(var(--cover)+var(--hold,0px))] mb-[calc(-30px-var(--cover))] lg:mt-14.75 lg:[--cover:760px] [--p5:calc(var(--stack-top)+64px)] lg:motion-safe:[--hold:calc(30svh+max(0px,100svh-var(--p5)-27.604vw-100px))]">
+        <CardStack className="mt-8 flex flex-col gap-7.5 lg:mt-14.75">
           {projects.map((project, index) => (
             <li
               key={project.number}
