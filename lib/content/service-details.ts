@@ -532,15 +532,17 @@ export const webDevelopment: ServiceDetails = {
   slug: "web-development",
   title: "Web Development",
   metaDescription:
-    "We design and develop fast, secure, and responsive websites that attract customers, build trust, and grow with your business.",
+    "We design fast, responsive websites that build trust, improve user experiences, and turn visitors into valuable online business leads.",
   hero: {
     breadcrumb: "Web Development",
     headline: [
-      { text: "Websites Built to" },
-      { text: "Help", highlight: "You Grow" },
+      { text: "Web Design That Builds" },
+      { text: "", highlight: "Trust & Drives Growth" },
     ],
     description:
-      "We design and develop fast, secure, and responsive websites that attract customers, build trust, and grow with your business.",
+      "We design fast, responsive websites that build trust, improve user experiences, and turn visitors into valuable online business leads.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.webDevelopmentHero,
       width: 3840,
@@ -548,17 +550,22 @@ export const webDevelopment: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for Web" },
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Web Design & Development That Turns",
+      second: "Visitors Into Customers",
+    },
     description:
-      "We build websites that are fast, easy to use, and simple to manage. Our team handles everything from planning and design to launch, so your website works for you.",
+      "As a U.S.-based software company, Way Wise Tech creates responsive, secure websites with intuitive design, strong performance, and smart features that turn visitors into customers.",
     points: [
-      "Responsive Design for Every Device",
-      "Custom Websites & Web Applications",
-      "Easy-to-Manage Content",
-      "Speed & Performance Optimization",
-      "SEO-Friendly Website Structure",
-      "Ongoing Maintenance & Support",
+      "Website Strategy & Requirements Planning",
+      "Creative UI/UX Design",
+      "Responsive & Mobile-First Design",
+      "Custom Website Development",
+      "CMS & Third-Party Integrations",
+      "SEO-Friendly Technical Optimization",
+      "Website Performance, Security & Testing",
+      "Website Launch & Ongoing Maintenance",
     ],
     image: {
       src: assets.webDevelopmentWhyChoose,
@@ -568,10 +575,13 @@ export const webDevelopment: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Websites That Build", second: "Trust and Growth" },
+    eyebrow: "OUR WEB DESIGN & DEVELOPMENT FEATURES",
+    heading: {
+      first: "Websites That Build Trust,",
+      second: "Performance & Growth",
+    },
     description:
-      "We combine thoughtful design with clean, reliable development to build websites that load quickly and work on every device.",
+      "We design and develop fast, responsive, user-focused websites that strengthen your brand, engage customers, and turn visitors into business opportunities.",
     image: {
       src: assets.webDevelopmentWhyChooseUs,
       width: 1500,
@@ -580,31 +590,102 @@ export const webDevelopment: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Built Around", "Your Goals"],
+        title: ["Strategic Website Design", ""],
         description:
-          "We plan every website around your business and its goals.",
+          "Designing user-focused websites that reflect your brand and goals.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "Web Team"],
+        title: ["Custom Web Development", ""],
         description:
-          "Skilled designers and developers who build reliable websites.",
+          "Building scalable, secure websites tailored to your business needs.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Fast &", "Responsive Sites"],
+        title: ["Responsive & Performance Optimization", ""],
         description:
-          "Fast-loading websites that work smoothly on every screen.",
+          "Delivering fast, responsive websites across every screen size.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["Support After", "Launch"],
-        description: "Ongoing updates and fixes after your site goes live.",
+        title: ["Website Maintenance & Ongoing Support", ""],
+        description:
+          "Keeping your website secure, updated, and running smoothly.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR WEB DESIGN & DEVELOPMENT PROCESS",
+    heading: {
+      first: "From Website Vision to",
+      accent: "Digital Success",
+    },
+    description:
+      "Transforming your vision into engaging, high-performing websites through strategic planning, creative design, and expert development.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Discovery & Consultation",
+        description: "Aligning your goals, audience, and website requirements.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Strategy & Project Planning",
+        description:
+          "Defining site structure, content needs, and project milestones.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Sitemap & Wireframe Development",
+        description:
+          "Mapping user journeys and building clear, conversion-focused wireframes.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "UI/UX Design & Prototyping",
+        description:
+          "Creating responsive visual designs that reflect your brand and engage users.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "Frontend & Backend Development",
+        description:
+          "Developing responsive frontends and reliable backend functionality.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "CMS & Third-Party Integrations",
+        description:
+          "Connecting your CMS, forms, analytics, and essential third-party tools.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Quality Assurance & Optimization",
+        description:
+          "Testing usability, accessibility, responsiveness, speed, and functionality.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Website Deployment & Support",
+        description:
+          "Launching your website and providing ongoing updates, monitoring, and support.",
+        icon: "support",
       },
     ],
   },
