@@ -56,6 +56,7 @@ const QUOTE_PATH =
   "M17.5 9C17.5 19 12 26 4.5 29.5L2.8 27C7.5 24.5 10.6 21 11.4 17.2A8.5 8.5 0 1 1 17.5 9Z";
 
 const DRAG_THRESHOLD_PX = 50;
+const AUTO_SLIDE_MS = 4000;
 
 const VISIBLE_AT = [
   { query: "(min-width: 1024px)", count: 3 },
@@ -129,6 +130,7 @@ export function ClientTestimonials() {
   const [index, setIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   const dragStartX = useRef<number | null>(null);
   const activePointerId = useRef<number | null>(null);
@@ -147,6 +149,20 @@ export function ClientTestimonials() {
 
   const maxIndex = Math.max(0, items.length - visibleCount);
   const clampedIndex = Math.min(index, maxIndex);
+
+  useEffect(() => {
+    if (maxIndex === 0 || isDragging || isPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setTimeout(() => {
+      setIndex((current) => {
+        const base = Math.min(current, maxIndex);
+        return (base + 1) % (maxIndex + 1);
+      });
+    }, AUTO_SLIDE_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [clampedIndex, maxIndex, isDragging, isPaused]);
 
   const step = (delta: number) => {
     if (maxIndex === 0) return;
@@ -262,6 +278,10 @@ export function ClientTestimonials() {
             role="region"
             aria-roledescription="carousel"
             aria-label="Client testimonials"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocusCapture={() => setIsPaused(true)}
+            onBlurCapture={() => setIsPaused(false)}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={finishDrag}

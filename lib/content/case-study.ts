@@ -194,6 +194,13 @@ export const caseStudyTech = {
       logo: assets.techJavascript,
       size: [53, 53],
     },
+    { name: "React", role: "Frontend", logo: assets.techReact, size: [56, 56] },
+    {
+      name: "Next.js",
+      role: "Framework",
+      logo: assets.techNextjs,
+      size: [53, 53],
+    },
     { name: "PHP", role: "Backend", logo: assets.techPhp, size: [63, 34] },
     {
       name: "Laravel",
@@ -215,13 +222,6 @@ export const caseStudyTech = {
       logo: assets.techRankMath,
       size: [54, 33],
       frame: { x: 0, y: 0, w: 0.26349, h: 1 },
-    },
-    { name: "React", role: "Frontend", logo: assets.techReact, size: [56, 56] },
-    {
-      name: "Next.js",
-      role: "Framework",
-      logo: assets.techNextjs,
-      size: [53, 53],
     },
   ] satisfies CaseStudyTechItem[] as CaseStudyTechItem[],
 };

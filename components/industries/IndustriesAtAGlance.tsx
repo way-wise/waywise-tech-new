@@ -147,7 +147,7 @@ export function IndustriesAtAGlance() {
                   }
                   className={`${slideCount > 0 ? "ig-card-enter" : "ww-rise"} ${spanClass}`}
                 >
-                  <article className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-[12px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 sm:min-h-[410px] lg:min-h-[430px]">
+                  <article className="group relative flex min-h-95 flex-col justify-end overflow-hidden rounded-xl transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 sm:min-h-102 lg:min-h-107.5">
                     <Image
                       src={industry.image.src}
                       alt={industry.image.alt}
@@ -166,7 +166,7 @@ export function IndustriesAtAGlance() {
                     />
 
                     <div className="relative px-6 pt-10 pb-6 text-white lg:px-7 lg:pb-7">
-                      <div className="w-[92px] rounded-md bg-white px-2.5 pt-2.5 pb-1.5 text-center text-black shadow-sm">
+                      <div className="w-23 rounded-md bg-white px-2.5 pt-2.5 pb-1.5 text-center text-black shadow-sm">
                         <Image
                           src={industry.qr.src}
                           alt={industry.qr.alt}
