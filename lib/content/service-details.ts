@@ -93,11 +93,17 @@ export type ServiceDetails = {
   /** Page description for search results. */
   metaDescription: string;
   hero: {
+    /** Optional parent segment between "Home" and `breadcrumb`. */
+    parentBreadcrumb?: { label: string; href: string };
+    /** Separator between breadcrumb items (defaults to "•"). */
+    breadcrumbSeparator?: string;
     /** The current page in the breadcrumb, after "Home". */
     breadcrumb: string;
     /** Headline lines, each rendered on its own line. */
     headline: HeadlineLine[];
     description: string;
+    primaryAction?: { label: string; href: string };
+    secondaryAction?: { label: string; href: string };
     image: HeroArtwork;
   };
   whyChoose: WhyChooseContent;
@@ -173,20 +179,19 @@ export const uiUxProductDesign: ServiceDetails = {
   slug: "ui-ux-product-design",
   title: "UI/UX Design Services",
   metaDescription:
-    "Great design makes your website or app effortless to use. We build real user insights, clear screen layouts, and ready-to-code design systems to boost conversions, keep customers happy, and grow your business faster.",
+    "Design smarter websites and apps that simplify user journeys, improve engagement, boost conversions, and support your business growth.",
   hero: {
+    parentBreadcrumb: { label: "Services", href: "/services" },
+    breadcrumbSeparator: "»",
     breadcrumb: "UI/UX Design Services",
     headline: [
-      { text: "Build Smart," },
-      { text: "User-Friendly" },
-      { text: "Digital Products" },
-      {
-        text: "With",
-        highlight: "Top UI/UX Experts",
-      },
+      { text: "Turning Ideas into Better" },
+      { text: "", highlight: "Digital Experiences" },
     ],
     description:
-      "Great design makes your website or app effortless to use. We build real user insights, clear screen layouts, and ready-to-code design systems to boost conversions, keep customers happy, and grow your business faster.",
+      "Design smarter websites and apps that simplify user journeys, improve engagement, boost conversions, and support your business growth.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     // The complete Figma export, shown whole. At 3840x1616 it has the hero frame's exact ratio.
     image: {
       src: assets.serviceDetailsHero,

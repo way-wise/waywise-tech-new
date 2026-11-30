@@ -21,9 +21,13 @@ type ServiceDetailsHeroProps = ServiceDetails["hero"];
  * 1920). Below lg the text comes first and the whole image sits underneath (object-contain).
  */
 export function ServiceDetailsHero({
+  parentBreadcrumb,
+  breadcrumbSeparator = "•",
   breadcrumb,
   headline,
   description,
+  primaryAction = { label: "Book Free Consultation", href: "/contact" },
+  secondaryAction,
   image,
 }: ServiceDetailsHeroProps) {
   return (
@@ -51,18 +55,35 @@ export function ServiceDetailsHero({
                   Home
                 </Link>
               </li>
-              <li aria-hidden="true">•</li>
+              {parentBreadcrumb && (
+                <>
+                  <li aria-hidden="true">{breadcrumbSeparator}</li>
+                  <li>
+                    <Link
+                      href={parentBreadcrumb.href}
+                      className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      {parentBreadcrumb.label}
+                    </Link>
+                  </li>
+                </>
+              )}
+              <li aria-hidden="true">{breadcrumbSeparator}</li>
               <li aria-current="page">{breadcrumb}</li>
             </ol>
           </nav>
 
           <h1 className="mt-5.75 text-[min(calc((100vw-40px)/8.9),64px)] leading-[1.04] font-[630] tracking-[-0.008em] text-ink lg:mt-[clamp(14px,1.2vw,23px)] lg:text-[clamp(38px,3.75vw,72px)] lg:whitespace-nowrap">
             {headline.map((line, index) => (
-              <MaskLine key={line.text} onLoad order={index + 1}>
+              <MaskLine
+                key={`${line.text}-${line.highlight ?? ""}`}
+                onLoad
+                order={index + 1}
+              >
                 {line.text}
                 {line.highlight && (
                   <>
-                    {" "}
+                    {line.text ? " " : null}
                     <span className="text-brand">{line.highlight}</span>
                   </>
                 )}
@@ -81,12 +102,11 @@ export function ServiceDetailsHero({
           <div
             className={`${textEnter} mt-6 flex flex-wrap items-center gap-x-5.5 gap-y-3 [animation-delay:340ms] lg:mt-[clamp(16px,1.25vw,24px)] lg:gap-x-[clamp(14px,1.146vw,22px)]`}
           >
-            {/* No destination in the design yet. */}
             <ButtonLink
-              href="/contact"
+              href={primaryAction.href}
               className="h-14.75 gap-2.5 px-7 text-[20px] lg:h-[clamp(44px,3.073vw,59px)] lg:gap-[clamp(7px,0.521vw,10px)] lg:px-[clamp(18px,1.458vw,28px)] lg:text-[clamp(16px,1.042vw,20px)]"
             >
-              <StaggerText text="Book Free Consultation" />
+              <StaggerText text={primaryAction.label} />
               <svg
                 width="18"
                 height="18"
@@ -104,28 +124,52 @@ export function ServiceDetailsHero({
               </svg>
             </ButtonLink>
 
-            {/* No video or destination exists yet, so this stays a placeholder link like the rest of the site. */}
-            <Link
-              href="#"
-              className="inline-flex h-15 items-center gap-2.5 rounded-lg text-[20px] font-semibold whitespace-nowrap text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink lg:h-[clamp(44px,3.125vw,60px)] lg:gap-[clamp(7px,0.521vw,10px)] lg:text-[clamp(16px,1.042vw,20px)]"
-            >
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-                className="size-5 shrink-0 text-brand lg:size-[clamp(16px,1.042vw,20px)]"
+            {secondaryAction ? (
+              <Link
+                href={secondaryAction.href}
+                className="inline-flex h-15 items-center gap-2.5 rounded-lg text-[20px] font-semibold whitespace-nowrap text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink lg:h-[clamp(44px,3.125vw,60px)] lg:gap-[clamp(7px,0.521vw,10px)] lg:text-[clamp(16px,1.042vw,20px)]"
               >
-                <circle
-                  cx="10"
-                  cy="10"
-                  r="9"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-                <path d="M8.2 6.6v6.8l5.2-3.4-5.2-3.4Z" fill="currentColor" />
-              </svg>
-              <StaggerText text="View Our Work" />
-            </Link>
+                <StaggerText text={secondaryAction.label} />
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 9h14M10.5 3.5 16 9l-5.5 5.5"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            ) : (
+              /* No video or destination exists yet, so this stays a placeholder link like the rest of the site. */
+              <Link
+                href="#"
+                className="inline-flex h-15 items-center gap-2.5 rounded-lg text-[20px] font-semibold whitespace-nowrap text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink lg:h-[clamp(44px,3.125vw,60px)] lg:gap-[clamp(7px,0.521vw,10px)] lg:text-[clamp(16px,1.042vw,20px)]"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-brand lg:size-[clamp(16px,1.042vw,20px)]"
+                >
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="9"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  />
+                  <path d="M8.2 6.6v6.8l5.2-3.4-5.2-3.4Z" fill="currentColor" />
+                </svg>
+                <StaggerText text="View Our Work" />
+              </Link>
+            )}
           </div>
         </div>
 
