@@ -532,15 +532,17 @@ export const webDevelopment: ServiceDetails = {
   slug: "web-development",
   title: "Web Development",
   metaDescription:
-    "We design and develop fast, secure, and responsive websites that attract customers, build trust, and grow with your business.",
+    "We design fast, responsive websites that build trust, improve user experiences, and turn visitors into valuable online business leads.",
   hero: {
-    breadcrumb: "Web Development",
+    breadcrumb: "Web Design & Development",
     headline: [
-      { text: "Websites Built to" },
-      { text: "Help", highlight: "You Grow" },
+      { text: "Web Design That Builds" },
+      { text: "", highlight: "Trust & Drives Growth" },
     ],
     description:
-      "We design and develop fast, secure, and responsive websites that attract customers, build trust, and grow with your business.",
+      "We design fast, responsive websites that build trust, improve user experiences, and turn visitors into valuable online business leads.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.webDevelopmentHero,
       width: 3840,
@@ -548,17 +550,22 @@ export const webDevelopment: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for Web" },
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Web Design & Development That Turns",
+      second: "Visitors Into Customers",
+    },
     description:
-      "We build websites that are fast, easy to use, and simple to manage. Our team handles everything from planning and design to launch, so your website works for you.",
+      "As a U.S.-based software company, Way Wise Tech creates responsive, secure websites with intuitive design, strong performance, and smart features that turn visitors into customers.",
     points: [
-      "Responsive Design for Every Device",
-      "Custom Websites & Web Applications",
-      "Easy-to-Manage Content",
-      "Speed & Performance Optimization",
-      "SEO-Friendly Website Structure",
-      "Ongoing Maintenance & Support",
+      "Website Strategy & Requirements Planning",
+      "Creative UI/UX Design",
+      "Responsive & Mobile-First Design",
+      "Custom Website Development",
+      "CMS & Third-Party Integrations",
+      "SEO-Friendly Technical Optimization",
+      "Website Performance, Security & Testing",
+      "Website Launch & Ongoing Maintenance",
     ],
     image: {
       src: assets.webDevelopmentWhyChoose,
@@ -568,10 +575,13 @@ export const webDevelopment: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Websites That Build", second: "Trust and Growth" },
+    eyebrow: "OUR WEB DESIGN & DEVELOPMENT FEATURES",
+    heading: {
+      first: "Websites That Build Trust,",
+      second: "Performance & Growth",
+    },
     description:
-      "We combine thoughtful design with clean, reliable development to build websites that load quickly and work on every device.",
+      "We design and develop fast, responsive, user-focused websites that strengthen your brand, engage customers, and turn visitors into business opportunities.",
     image: {
       src: assets.webDevelopmentWhyChooseUs,
       width: 1500,
@@ -580,31 +590,102 @@ export const webDevelopment: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Built Around", "Your Goals"],
+        title: ["Strategic Website Design", ""],
         description:
-          "We plan every website around your business and its goals.",
+          "Designing user-focused websites that reflect your brand and goals.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "Web Team"],
+        title: ["Custom Web Development", ""],
         description:
-          "Skilled designers and developers who build reliable websites.",
+          "Building scalable, secure websites tailored to your business needs.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Fast &", "Responsive Sites"],
+        title: ["Responsive & Performance Optimization", ""],
         description:
-          "Fast-loading websites that work smoothly on every screen.",
+          "Delivering fast, responsive websites across every screen size.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["Support After", "Launch"],
-        description: "Ongoing updates and fixes after your site goes live.",
+        title: ["Website Maintenance & Ongoing Support", ""],
+        description:
+          "Keeping your website secure, updated, and running smoothly.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR WEB DESIGN & DEVELOPMENT PROCESS",
+    heading: {
+      first: "From Website Vision to",
+      accent: "Digital Success",
+    },
+    description:
+      "Transforming your vision into engaging, high-performing websites through strategic planning, creative design, and expert development.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Discovery & Consultation",
+        description: "Aligning your goals, audience, and website requirements.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Strategy & Project Planning",
+        description:
+          "Defining site structure, content needs, and project milestones.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Sitemap & Wireframe Development",
+        description:
+          "Mapping user journeys and building clear, conversion-focused wireframes.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "UI/UX Design & Prototyping",
+        description:
+          "Creating responsive visual designs that reflect your brand and engage users.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "Frontend & Backend Development",
+        description:
+          "Developing responsive frontends and reliable backend functionality.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "CMS & Third-Party Integrations",
+        description:
+          "Connecting your CMS, forms, analytics, and essential third-party tools.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Quality Assurance & Optimization",
+        description:
+          "Testing usability, accessibility, responsiveness, speed, and functionality.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Website Deployment & Support",
+        description:
+          "Launching your website and providing ongoing updates, monitoring, and support.",
+        icon: "support",
       },
     ],
   },
@@ -827,15 +908,17 @@ export const aiDataAutomation: ServiceDetails = {
   slug: "ai-data-automation",
   title: "AI, Data & Automation",
   metaDescription:
-    "We build practical AI, data, and automation solutions that save your team time, reduce manual work, and support better decisions.",
+    "Build intelligent AI solutions that automate workflows, unlock data insights, and drive smarter business growth.",
   hero: {
-    breadcrumb: "AI, Data & Automation",
+    breadcrumb: "AI & ML Development",
     headline: [
-      { text: "Save Time With" },
-      { text: "AI &", highlight: "Automation" },
+      { text: "Transforming Ideas" },
+      { text: "Into", highlight: "Intelligent AI" },
     ],
     description:
-      "We build practical AI, data, and automation solutions that save your team time, reduce manual work, and support better decisions.",
+      "Build intelligent AI solutions that automate workflows, unlock data insights, and drive smarter business growth.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.aiDataAutomationHero,
       width: 3840,
@@ -843,17 +926,22 @@ export const aiDataAutomation: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for AI" },
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Intelligent AI & ML Solutions Built for",
+      second: "Smarter Business Growth",
+    },
     description:
-      "We help businesses use AI and automation in practical ways. Our team learns how you work, then builds solutions that fit your tools, data, and goals.",
+      "Way Wise Tech builds scalable AI and machine learning solutions that automate workflows, unlock data-driven insights, and help businesses innovate, operate smarter, and grow.",
     points: [
-      "Workflow & Process Automation",
-      "AI Chatbots & Virtual Assistants",
-      "Data Dashboards & Reporting",
-      "AI Integration With Your Tools",
-      "Secure Handling of Your Data",
-      "Ongoing Monitoring & Improvements",
+      "AI Strategy & Solution Development",
+      "Custom Machine Learning Development",
+      "Generative AI & LLM Integration",
+      "Natural Language Processing (NLP)",
+      "Computer Vision & Image Recognition",
+      "Intelligent Automation & AI Integration",
+      "AI Model Testing, Validation & Security",
+      "AI Deployment, MLOps & Continuous Optimization",
     ],
     image: {
       src: assets.aiDataAutomationWhyChoose,
@@ -863,10 +951,13 @@ export const aiDataAutomation: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Automation That", second: "Saves You Time" },
+    eyebrow: "OUR FEATURES",
+    heading: {
+      first: "Our Impressive AI & ML",
+      second: "Development Services",
+    },
     description:
-      "We combine practical AI with reliable development to build tools that cut manual work and help your team focus.",
+      "We build intelligent AI and ML solutions to automate workflows, uncover insights, improve decisions, and drive business growth.",
     image: {
       src: assets.aiDataAutomationWhyChooseUs,
       width: 1500,
@@ -875,29 +966,102 @@ export const aiDataAutomation: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Practical", "AI Solutions"],
-        description: "AI built around real tasks in your business.",
+        title: ["Generative AI", ""],
+        description: "LLMs, RAG, AI agents, intelligent applications",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "AI & Data Team"],
+        title: ["Machine Learning", ""],
         description:
-          "Skilled developers who work with AI, data, and automation.",
+          "Predictive modeling, classification, forecasting, recommendations",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Secure &", "Reliable Systems"],
-        description: "Built to protect your data and run dependably.",
+        title: ["Computer Vision & NLP", ""],
+        description:
+          "Image recognition, document processing, speech and language understanding",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["From Planning", "to Rollout"],
-        description: "Support from the first idea to launch and beyond.",
+        title: ["MLOps", ""],
+        description:
+          "Model training, evaluation, deployment, monitoring, lifecycle management",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR AI & ML DEVELOPMENT PROCESS",
+    heading: {
+      first: "From Business Vision to",
+      accent: "Intelligent AI Solutions",
+    },
+    description:
+      "A collaborative, end-to-end AI journey from business discovery and data readiness to model engineering, responsible deployment, and continuous improvement.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "AI Discovery & Business Consultation",
+        description:
+          "Align business goals, users, use cases, success metrics, and feasibility.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Data Assessment & Engineering",
+        description:
+          "Assess, clean, secure, and prepare data for reliable AI development.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "AI Solution Architecture & Planning",
+        description:
+          "Design scalable AI architecture, technology choices, integrations, and roadmap.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Project Proposal & Delivery Strategy",
+        description:
+          "Define scope, milestones, deliverables, budget, risks, and delivery plan.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "AI Model Development & Training",
+        description:
+          "Build, train, fine-tune, and engineer ML, deep learning, or GenAI models.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "AI Validation, Testing & Responsible AI",
+        description:
+          "Test accuracy, robustness, bias, security, explainability, and real-world fit.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "AI Deployment & System Integration",
+        description:
+          "Integrate models, APIs, and applications; release into production securely.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Monitoring & Continuous Optimization",
+        description:
+          "Monitor quality, drift, cost, and uptime; retrain and improve continuously.",
+        icon: "support",
       },
     ],
   },
@@ -912,17 +1076,19 @@ export const aiDataAutomation: ServiceDetails = {
 */
 export const brandingDigitalGrowth: ServiceDetails = {
   slug: "branding-digital-growth",
-  title: "Branding & Digital Growth",
+  title: "Digital Marketing & SEO",
   metaDescription:
-    "We help businesses build a clear, consistent brand and grow their online visibility through SEO, content, and digital marketing.",
+    "Boost online visibility, attract the right audience, and turn website traffic into customers through strategic SEO and data-driven digital marketing.",
   hero: {
-    breadcrumb: "Branding & Digital Growth",
+    breadcrumb: "Digital Marketing & SEO",
     headline: [
-      { text: "Build a Brand" },
-      { text: "People", highlight: "Remember" },
+      { text: "Turn Digital Visibility Into" },
+      { text: "", highlight: "Business Growth" },
     ],
     description:
-      "We help businesses build a clear, consistent brand and grow their online visibility through SEO, content, and digital marketing.",
+      "Boost online visibility, attract the right audience, and turn website traffic into customers through strategic SEO and data-driven digital marketing.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.brandingDigitalGrowthHero,
       width: 3840,
@@ -930,17 +1096,22 @@ export const brandingDigitalGrowth: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for Growth" },
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Digital Marketing & SEO Strategies That Drive",
+      second: "Real Business Growth",
+    },
     description:
-      "We help businesses look professional and get found online. Our team shapes your brand and builds a growth plan that fits your audience and goals.",
+      "Way Wise Tech combines SEO, content, and data-driven campaigns to improve online visibility, attract qualified leads, and support sustainable business growth.",
     points: [
-      "Brand Identity & Logo Design",
-      "Brand Guidelines & Style Guides",
-      "Search Engine Optimization (SEO)",
-      "Content & Social Media Strategy",
-      "Digital Marketing Campaigns",
-      "Performance Tracking & Reporting",
+      "SEO Strategy & Keyword Research",
+      "On-Page SEO Optimization",
+      "Technical SEO & Website Optimization",
+      "Local SEO & Google Business Profile",
+      "Content Marketing & SEO Copywriting",
+      "Strategic Link Building & Online Authority",
+      "Digital Advertising & Campaign Management",
+      "Analytics, Reporting & Conversion Optimization",
     ],
     image: {
       src: assets.brandingDigitalGrowthWhyChoose,
@@ -950,10 +1121,13 @@ export const brandingDigitalGrowth: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "A Brand That", second: "Gets Noticed" },
+    eyebrow: "OUR FEATURES",
+    heading: {
+      first: "The Expertise Behind Our",
+      second: "Digital Marketing & SEO Services",
+    },
     description:
-      "We combine thoughtful branding with practical marketing to help your business build trust and reach the right customers.",
+      "We combine smart SEO, targeted campaigns, engaging content, and data-driven insights to boost visibility, attract quality leads, and drive sustainable business growth.",
     image: {
       src: assets.brandingDigitalGrowthWhyChooseUs,
       width: 1500,
@@ -962,29 +1136,103 @@ export const brandingDigitalGrowth: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Strategy-Led", "Branding"],
+        title: ["SEO & Organic Search Growth", ""],
         description:
-          "Every brand decision starts with your goals and audience.",
+          "Build stronger rankings with technical SEO and targeted keywords.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "Creative Team"],
-        description: "Skilled designers and marketers focused on growth.",
+        title: ["Performance Marketing & Paid Advertising", ""],
+        description:
+          "Drive qualified leads through targeted, optimized paid campaigns.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Consistent", "Brand Presence"],
-        description: "One clear look and voice across every channel.",
+        title: ["Content & Social Media Marketing", ""],
+        description:
+          "Build brand trust with engaging content across social channels.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["Clear", "Reporting"],
-        description: "Simple updates that show how your plan is working.",
+        title: ["Analytics & Conversion Rate Optimization", ""],
+        description:
+          "Use analytics to improve user journeys and increase conversions.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR DIGITAL MARKETING & SEO PROCESS",
+    heading: {
+      first: "From Digital Strategy to Measurable",
+      accent: "Business Growth",
+    },
+    description:
+      "A results-driven digital journey combining SEO, content, advertising, and analytics to increase visibility, attract qualified audiences, and grow your business.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Discovery & Consultation",
+        description:
+          "Understand business goals, challenges, and growth opportunities.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Market Research & SEO Audit",
+        description:
+          "Analyze competitors, keywords, website health, and audience behavior.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Marketing Strategy & Channel Planning",
+        description:
+          "Build channel strategies, campaign roadmaps, and growth targets.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Content Strategy & Creative Development",
+        description:
+          "Create engaging content, visuals, messaging, and brand assets.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "SEO Implementation & Website Optimization",
+        description:
+          "Optimize technical SEO, on-page elements, and user experience.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Campaign Execution & Digital Promotion",
+        description:
+          "Launch SEO, paid ads, social media, and email campaigns.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Performance Tracking & Conversion Analytics",
+        description:
+          "Measure traffic, rankings, engagement, leads, and conversions.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Reporting, Optimization & Continuous Growth",
+        description:
+          "Refine campaigns, improve ROI, and scale successful strategies.",
+        icon: "support",
       },
     ],
   },
@@ -998,17 +1246,19 @@ export const brandingDigitalGrowth: ServiceDetails = {
 */
 export const cloudApiDevops: ServiceDetails = {
   slug: "cloud-api-devops",
-  title: "Cloud, API & DevOps",
+  title: "DevOps & Automation Services",
   metaDescription:
-    "We set up secure cloud infrastructure, build reliable APIs, and automate deployments so your systems stay fast, stable, and easy to scale.",
+    "Automate deployments, simplify workflows, and optimize cloud infrastructure for faster, more reliable software delivery and business growth.",
   hero: {
-    breadcrumb: "Cloud, API & DevOps",
+    breadcrumb: "DevOps & Automation",
     headline: [
-      { text: "Cloud Systems" },
-      { text: "Built to", highlight: "Scale" },
+      { text: "Accelerating Innovation" },
+      { text: "", highlight: "Through Automation" },
     ],
     description:
-      "We set up secure cloud infrastructure, build reliable APIs, and automate deployments so your systems stay fast, stable, and easy to scale.",
+      "Automate deployments, simplify workflows, and optimize cloud infrastructure for faster, more reliable software delivery and business growth.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.cloudApiDevopsHero,
       width: 3840,
@@ -1016,17 +1266,22 @@ export const cloudApiDevops: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for Cloud" },
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Automate Smarter. Deliver Faster.",
+      second: "Scale With Confidence.",
+    },
     description:
-      "We help businesses run their software on a solid foundation. Our team plans your cloud setup, connects your tools through APIs, and automates the work of releasing updates.",
+      "We automate software delivery, optimizes cloud infrastructure, and strengthens DevOps workflows for faster, more reliable releases.",
     points: [
-      "Cloud Setup & Migration",
-      "API Design & Development",
-      "Third-Party API Integrations",
-      "Automated CI/CD Deployments",
-      "Monitoring, Backups & Security",
-      "Scalable Hosting Architecture",
+      "DevOps Strategy & Implementation",
+      "CI/CD Pipeline Automation",
+      "Cloud Infrastructure Management",
+      "Infrastructure as Code (IaC)",
+      "Containerization & Orchestration",
+      "Monitoring, Logging & Performance Optimization",
+      "DevSecOps & Automated Testing",
+      "Ongoing DevOps Support & Optimization",
     ],
     image: {
       src: assets.cloudApiDevopsWhyChoose,
@@ -1036,10 +1291,13 @@ export const cloudApiDevops: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Systems Built for", second: "Speed & Stability" },
+    eyebrow: "OUR FEATURES",
+    heading: {
+      first: "The Expertise Behind Our",
+      second: "DevOps & Automation Services",
+    },
     description:
-      "We combine sound cloud architecture with careful automation to keep your applications secure, connected, and ready to grow.",
+      "We automate DevOps, cloud infrastructure, security, and monitoring to accelerate releases, minimize manual work, and deliver reliable, scalable operations.",
     image: {
       src: assets.cloudApiDevopsWhyChooseUs,
       width: 1500,
@@ -1048,29 +1306,100 @@ export const cloudApiDevops: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Planned", "Architecture"],
-        description: "Infrastructure designed around your traffic and goals.",
+        title: ["CI/CD Pipeline & Release Automation", ""],
+        description:
+          "Automate builds, tests, and releases for faster, safer delivery.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "DevOps Team"],
+        title: ["Cloud Infrastructure", ""],
         description:
-          "Skilled engineers who work with cloud, APIs, and automation.",
+          "Provision consistent cloud environments with reusable code.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Secure &", "Reliable Systems"],
-        description: "Built to protect your data and run dependably.",
+        title: ["DevSecOps & Security Automation", ""],
+        description:
+          "Build security checks into pipelines to reduce risk early.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["Smooth", "Releases"],
-        description: "Automated deployments that make updates simple.",
+        title: ["Monitoring, Reliability & Operations", ""],
+        description:
+          "Track system health and resolve issues before users are affected.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR DEVOPS & AUTOMATION PROCESS",
+    heading: {
+      first: "From Development Vision to",
+      accent: "Seamless Deployment",
+    },
+    description:
+      "Transforming development workflows into secure, automated, and scalable delivery pipelines with continuous optimization.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "DevOps Discovery & Consultation",
+        description:
+          "Assess goals, workflows, bottlenecks, and automation needs.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Analysis & Workflow Assessment",
+        description:
+          "Define delivery needs, environments, and success metrics.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Cloud & Infrastructure Architecture",
+        description:
+          "Design cloud, network, security, and infrastructure as code.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "DevOps Strategy & Toolchain Planning",
+        description:
+          "Select tools, standards, ownership, and delivery milestones.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "CI/CD Pipeline & Build Automation",
+        description: "Automate source control, builds, and artifact creation.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Automated Testing & DevSecOps",
+        description: "Run automated tests, security scans, and policy checks.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Management & Deployment Automation",
+        description: "Promote verified builds through staged deployments.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Monitoring & Continuous Improvement",
+        description:
+          "Monitor services, resolve incidents, and continuously improve.",
+        icon: "support",
       },
     ],
   },
@@ -1156,6 +1485,171 @@ export const supportMaintenance: ServiceDetails = {
         description: "Simple updates on every request and change.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+};
+
+/*
+  Custom Blockchain Development.
+*/
+export const customBlockchainDevelopment: ServiceDetails = {
+  slug: "custom-blockchain-development",
+  title: "Custom Blockchain Development",
+  metaDescription:
+    "Develop secure blockchain solutions and smart contracts that improve transparency, streamline transactions, and create new digital opportunities for your business.",
+  hero: {
+    breadcrumb: "Custom Blockchain Development",
+    headline: [
+      { text: "Building Trust Through" },
+      { text: "", highlight: "Blockchain Innovation" },
+    ],
+    description:
+      "Develop secure blockchain solutions and smart contracts that improve transparency, streamline transactions, and create new digital opportunities for your business.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
+    image: {
+      src: assets.serviceDetailsHero,
+      width: 3840,
+      height: 1616,
+    },
+  },
+  whyChoose: {
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Custom Blockchain Solutions Built for a",
+      second: "Decentralized Future",
+    },
+    description:
+      "Way Wise Tech builds blockchain solutions and smart contracts that support secure transactions, transparent operations, and connected digital experiences with trust.",
+    points: [
+      "Blockchain Strategy & Architecture",
+      "Custom Blockchain Development",
+      "Smart Contract Development",
+      "Decentralized Application (dApp) Development",
+      "Tokenization & Digital Asset Solutions",
+      "Blockchain Integration & Interoperability",
+      "Smart Contract Testing & Security Audits",
+      "Blockchain Deployment & Ongoing Support",
+    ],
+    image: {
+      src: assets.serviceDetailsWhyChoose,
+      width: 1414,
+      height: 1760,
+      alt: "Laptop and phone showing a design workspace, with typography, colour palette, image and flow cards floating above",
+    },
+  },
+  whyChooseUs: {
+    eyebrow: "OUR FEATURES",
+    heading: {
+      first: "The Expertise Behind Our Custom",
+      second: "Blockchain Development",
+    },
+    description:
+      "We develop secure, scalable blockchain solutions, smart contracts, and dApps to streamline operations, enhance transparency, and drive business innovation.",
+    image: {
+      src: assets.serviceDetailsDifference,
+      width: 1500,
+      height: 625,
+      alt: "Laptop, phone and tablet showing a design project, with typography, colour and flow cards above",
+    },
+    reasons: [
+      {
+        title: ["Smart Contract Development", ""],
+        description: "Solidity, contract architecture, testing, deployment",
+        icon: "lightbulb",
+        tone: "#ecd4ba",
+      },
+      {
+        title: ["Decentralized App Development", ""],
+        description: "Web3, wallet connectivity, blockchain APIs",
+        icon: "team",
+        tone: "#c0d0fe",
+      },
+      {
+        title: ["Enterprise Blockchain", ""],
+        description:
+          "Private networks, token standards, blockchain integration",
+        icon: "laptop",
+        tone: "#fedcdd",
+      },
+      {
+        title: ["Security & Integration", ""],
+        description:
+          "Access control, vulnerability testing, code reviews, API connectivity",
+        icon: "chat-check",
+        tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR BLOCKCHAIN DEVELOPMENT PROCESS",
+    heading: {
+      first: "From Blockchain Vision to Secure",
+      accent: "Decentralized Solutions",
+    },
+    description:
+      "Transforming business ideas into secure, scalable blockchain solutions from discovery to deployment and ongoing support.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Blockchain Discovery & Consultation",
+        description:
+          "Understand business goals, validate use cases, and assess feasibility.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Requirements Analysis & Platform Selection",
+        description:
+          "Define project requirements, network needs, scalability, and compliance.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Blockchain Architecture & Network Design",
+        description:
+          "Design network infrastructure, consensus mechanisms, and data structures.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Technical Planning & Project Roadmap",
+        description:
+          "Finalize technical specifications, milestones, and delivery strategy.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "Smart Contract & Blockchain Development",
+        description:
+          "Build smart contracts, dApps, APIs, and blockchain integrations.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Security Auditing & Quality Assurance",
+        description:
+          "Test smart contracts, vulnerabilities, performance, and transaction reliability.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Testnet Validation & Mainnet Deployment",
+        description:
+          "Test network operations and launch production-ready blockchain solutions.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Monitoring, Upgrades & Support",
+        description:
+          "Monitor network health, optimize performance, and manage ongoing upgrades.",
+        icon: "support",
       },
     ],
   },
