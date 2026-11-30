@@ -364,15 +364,20 @@ export const customSoftwareDevelopment: ServiceDetails = {
   slug: "custom-software-development",
   title: "Custom Software Development",
   metaDescription:
-    "We plan, design, and build custom software that simplifies your operations, connects your tools, and grows with your business.",
+    "We design and develop custom software solutions that streamline workflows, connect systems, and scale with your business.",
   hero: {
+    parentBreadcrumb: { label: "Services", href: "/services" },
+    breadcrumbSeparator: "»",
     breadcrumb: "Custom Software Development",
     headline: [
-      { text: "Software Built for" },
-      { text: "The Way", highlight: "You Work" },
+      { text: "Custom Software" },
+      { text: "Development Built" },
+      { text: "", highlight: "Around Your Business" },
     ],
     description:
-      "We plan, design, and build custom software that simplifies your operations, connects your tools, and grows with your business.",
+      "We design and develop custom software solutions that streamline workflows, connect systems, and scale with your business.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.customSoftwareHero,
       width: 3840,
@@ -380,17 +385,21 @@ export const customSoftwareDevelopment: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for Software" },
+    eyebrow: "Why Choose Way Wise",
+    heading: {
+      first: "Why Choose Way Wise Tech for Custom",
+      second: "Software Development?",
+    },
     description:
-      "We turn complex processes into reliable, easy-to-use software. Our team works closely with you from planning to launch, building solutions that solve real problems for your team and your customers.",
+      "Partner with Way Wise Tech for secure, scalable, custom software, seamless integrations, and expert engineering backed by transparent communication and reliable ongoing support.",
     points: [
-      "Requirements Discovery & Planning",
-      "Custom Web & Business Applications",
-      "Integrations With Your Existing Tools",
-      "Secure, Scalable Architecture",
-      "Testing & Quality Assurance",
-      "Ongoing Support & Improvements",
+      "Tailored Software Architecture",
+      "Scalable & Future-Ready Solutions",
+      "Seamless API & Third-Party Integrations",
+      "Enterprise-Grade Security & Data Protection",
+      "Agile Development & Transparent Communication",
+      "Quality Assurance & Performance Testing",
+      "Ongoing Maintenance & Technical Support",
     ],
     image: {
       src: assets.customSoftwareWhyChoose,
@@ -400,10 +409,13 @@ export const customSoftwareDevelopment: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Software Built to", second: "Grow With You" },
+    eyebrow: "Comprehensive Services",
+    heading: {
+      first: "Comprehensive Custom Software",
+      second: "Development Solutions",
+    },
     description:
-      "We combine technical expertise with a clear understanding of your goals to build software that is dependable, easy to use, and ready to scale.",
+      "Way Wise Tech delivers tailored, scalable software solutions that transform ideas, modernize systems, and streamline business operations.",
     image: {
       src: assets.customSoftwareWhyChooseUs,
       width: 1500,
@@ -412,32 +424,103 @@ export const customSoftwareDevelopment: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Built Around", "Your Workflow"],
+        title: ["Startup & Software Product Development", ""],
         description:
-          "Software shaped around your processes and the way your team already works.",
+          "Turn innovative ideas into market-ready products with scalable MVP development.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "Development Team"],
+        title: ["Web & Mobile App Development", ""],
         description:
-          "Skilled developers who write clean, reliable, and maintainable code.",
+          "Build responsive web applications and high-performance iOS and Android apps.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Secure &", "Scalable Systems"],
+        title: ["Enterprise Software Development", ""],
         description:
-          "Built to protect your data and handle more users as you grow.",
+          "Manage complex operations with secure software and seamless system integration.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["From Planning", "to Launch"],
+        title: ["Legacy Software Modernization", ""],
         description:
-          "Full support from requirements and development to deployment.",
+          "Modernize outdated applications with better performance and updated technology.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR SOFTWARE DEVELOPMENT PROCESS",
+    heading: {
+      first: "From First Idea to Successful",
+      accent: "Software Launch",
+    },
+    description:
+      "A transparent, collaborative journey from discovery and planning to development, launch, and ongoing software support.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Discovery & Consultation",
+        description:
+          "Aligning your goals, challenges, and vision to define the right solution.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Requirements & Project Planning",
+        description:
+          "Documenting features, workflows, scope, timelines, and technical needs.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Solution Architecture & Design",
+        description:
+          "Designing scalable architecture, selecting tools, and planning integrations.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Project Proposal & Agreement",
+        description:
+          "Agreeing on deliverables, milestones, budget, responsibilities, and terms.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "Development & Integration",
+        description:
+          "Building core functionality and connecting APIs, platforms, and services.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Quality Assurance & Testing",
+        description:
+          "Validating functionality, performance, usability, compatibility, and security.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Deployment & Launch",
+        description:
+          "Configuring production environments and releasing your solution smoothly.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Maintenance & Technical Support",
+        description:
+          "Maintaining, monitoring, updating, and improving your software over time.",
+        icon: "support",
       },
     ],
   },
