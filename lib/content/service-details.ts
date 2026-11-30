@@ -1162,17 +1162,19 @@ export const brandingDigitalGrowth: ServiceDetails = {
 */
 export const cloudApiDevops: ServiceDetails = {
   slug: "cloud-api-devops",
-  title: "Cloud, API & DevOps",
+  title: "DevOps & Automation Services",
   metaDescription:
-    "We set up secure cloud infrastructure, build reliable APIs, and automate deployments so your systems stay fast, stable, and easy to scale.",
+    "Automate deployments, simplify workflows, and optimize cloud infrastructure for faster, more reliable software delivery and business growth.",
   hero: {
-    breadcrumb: "Cloud, API & DevOps",
+    breadcrumb: "DevOps & Automation",
     headline: [
-      { text: "Cloud Systems" },
-      { text: "Built to", highlight: "Scale" },
+      { text: "Accelerating Innovation" },
+      { text: "", highlight: "Through Automation" },
     ],
     description:
-      "We set up secure cloud infrastructure, build reliable APIs, and automate deployments so your systems stay fast, stable, and easy to scale.",
+      "Automate deployments, simplify workflows, and optimize cloud infrastructure for faster, more reliable software delivery and business growth.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.cloudApiDevopsHero,
       width: 3840,
@@ -1180,17 +1182,22 @@ export const cloudApiDevops: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for Cloud" },
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Automate Smarter. Deliver Faster.",
+      second: "Scale With Confidence.",
+    },
     description:
-      "We help businesses run their software on a solid foundation. Our team plans your cloud setup, connects your tools through APIs, and automates the work of releasing updates.",
+      "We automate software delivery, optimizes cloud infrastructure, and strengthens DevOps workflows for faster, more reliable releases.",
     points: [
-      "Cloud Setup & Migration",
-      "API Design & Development",
-      "Third-Party API Integrations",
-      "Automated CI/CD Deployments",
-      "Monitoring, Backups & Security",
-      "Scalable Hosting Architecture",
+      "DevOps Strategy & Implementation",
+      "CI/CD Pipeline Automation",
+      "Cloud Infrastructure Management",
+      "Infrastructure as Code (IaC)",
+      "Containerization & Orchestration",
+      "Monitoring, Logging & Performance Optimization",
+      "DevSecOps & Automated Testing",
+      "Ongoing DevOps Support & Optimization",
     ],
     image: {
       src: assets.cloudApiDevopsWhyChoose,
@@ -1200,10 +1207,13 @@ export const cloudApiDevops: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Systems Built for", second: "Speed & Stability" },
+    eyebrow: "OUR FEATURES",
+    heading: {
+      first: "The Expertise Behind Our",
+      second: "DevOps & Automation Services",
+    },
     description:
-      "We combine sound cloud architecture with careful automation to keep your applications secure, connected, and ready to grow.",
+      "We automate DevOps, cloud infrastructure, security, and monitoring to accelerate releases, minimize manual work, and deliver reliable, scalable operations.",
     image: {
       src: assets.cloudApiDevopsWhyChooseUs,
       width: 1500,
@@ -1212,29 +1222,99 @@ export const cloudApiDevops: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Planned", "Architecture"],
-        description: "Infrastructure designed around your traffic and goals.",
+        title: ["CI/CD Pipeline & Release Automation", ""],
+        description:
+          "Automate builds, tests, and releases for faster, safer delivery.",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "DevOps Team"],
+        title: ["Cloud Infrastructure", ""],
         description:
-          "Skilled engineers who work with cloud, APIs, and automation.",
+          "Provision consistent cloud environments with reusable code.",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Secure &", "Reliable Systems"],
-        description: "Built to protect your data and run dependably.",
+        title: ["DevSecOps & Security Automation", ""],
+        description:
+          "Build security checks into pipelines to reduce risk early.",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["Smooth", "Releases"],
-        description: "Automated deployments that make updates simple.",
+        title: ["Monitoring, Reliability & Operations", ""],
+        description:
+          "Track system health and resolve issues before users are affected.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR DEVOPS & AUTOMATION PROCESS",
+    heading: {
+      first: "From Development Vision to",
+      accent: "Seamless Deployment",
+    },
+    description:
+      "Transforming development workflows into secure, automated, and scalable delivery pipelines with continuous optimization.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "DevOps Discovery & Consultation",
+        description: "Assess goals, workflows, bottlenecks, and automation needs.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Analysis & Workflow Assessment",
+        description: "Define delivery needs, environments, and success metrics.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Cloud & Infrastructure Architecture",
+        description: "Design cloud, network, security, and infrastructure as code.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "DevOps Strategy & Toolchain Planning",
+        description:
+          "Select tools, standards, ownership, and delivery milestones.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "CI/CD Pipeline & Build Automation",
+        description:
+          "Automate source control, builds, and artifact creation.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Automated Testing & DevSecOps",
+        description:
+          "Run automated tests, security scans, and policy checks.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Management & Deployment Automation",
+        description: "Promote verified builds through staged deployments.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Monitoring & Continuous Improvement",
+        description:
+          "Monitor services, resolve incidents, and continuously improve.",
+        icon: "support",
       },
     ],
   },
