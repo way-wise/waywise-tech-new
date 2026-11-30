@@ -53,7 +53,7 @@ export function CaseStudyHero() {
 
   return (
     <section aria-labelledby="case-study-hero-heading" className="relative">
-      <div className="relative flex min-h-[calc(100svh-88px)] flex-col overflow-hidden bg-[#f9e9d0] md:min-h-[calc(100svh-100px)] lg:min-h-[calc(100svh-130px)]">
+      <div className="relative flex min-h-[calc(100svh-88px)] flex-col overflow-hidden bg-[#f9e9d0] max-lg:min-h-0 lg:min-h-[calc(100svh-130px)]">
         <div className="absolute inset-0 hidden lg:block">
           <AssetImage src={image.src} alt={image.alt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
           <div aria-hidden="true" className={`absolute inset-0 ${leftWash}`} />
@@ -120,10 +120,7 @@ export function CaseStudyHero() {
           <div aria-hidden="true" className="hidden aspect-[760/562] w-full lg:block" />
         </div>
 
-        {/* Below lg: the whole artwork, centred in its box with no crop or zoom, top edge faded. */}
-        <div className="relative aspect-[7/5] [mask-image:linear-gradient(to_bottom,transparent,black_48px)] md:aspect-[19/10] lg:hidden">
-          <AssetImage src={image.src} alt={image.alt} sizes="(max-width: 1023px) 100vw, 1px" priority className="object-contain" />
-        </div>
+        {/* Below lg no artwork (owner, 2026-11-30): the stacked banner under the text looked bad on phones and tablets. */}
       </div>
 
       {/* Attached to the Hero, inside the same section, so both pin together: the Homepage's compact

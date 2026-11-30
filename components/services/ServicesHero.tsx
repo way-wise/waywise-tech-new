@@ -12,7 +12,7 @@ const textEnter = "animate-hero-text motion-reduce:animate-hero-fade";
 
 export function ServicesHero() {
   return (
-    <section id="services-hero" className="relative flex min-h-svh flex-col overflow-hidden bg-[#eedac2]">
+    <section id="services-hero" className="relative flex min-h-svh flex-col overflow-hidden bg-[#eedac2] max-lg:min-h-0">
       {/*
         Homepage Hero standard (owner, 2026-11-18): the frame of components/home/Hero.tsx, as on the
         other inner pages. From lg the content sits in the Homepage's two-column grid with its top
@@ -103,14 +103,7 @@ export function ServicesHero() {
         <div aria-hidden="true" className="hidden aspect-[760/562] w-full lg:block" />
       </div>
 
-      <div className="relative aspect-[6/5] [mask-image:linear-gradient(to_bottom,transparent,black_48px)] md:aspect-[2/1] lg:hidden">
-        <AssetImage
-          src={assets.serviceListHero}
-          alt=""
-          sizes="(min-width: 768px) 100vw, 200vw"
-          className="object-cover object-right"
-        />
-      </div>
+      {/* Below lg no artwork (owner, 2026-11-30): the stacked banner under the text looked bad on phones and tablets. */}
     </section>
   );
 }

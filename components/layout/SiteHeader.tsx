@@ -179,7 +179,8 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
       aria-expanded={open}
       aria-controls="mobile-menu"
       onClick={() => setOpen((value) => !value)}
-      className="flex size-11 items-center justify-center rounded-lg text-ink focus-visible:outline-2 focus-visible:outline-ink xl:hidden"
+      // relative z-[7]: above the bar's background layer (z-6), like the logo and the nav.
+      className="relative z-[7] flex size-11 items-center justify-center rounded-lg text-ink focus-visible:outline-2 focus-visible:outline-ink xl:hidden"
     >
       <MenuIcon open={open} />
     </button>

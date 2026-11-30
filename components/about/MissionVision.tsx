@@ -32,7 +32,7 @@ export function MissionVision() {
           first line no longer fits and the cards' text runs far taller than the left column, so
           below xl the left column comes first and the cards follow, full width.
         */}
-        <Container className="grid gap-10 py-14 md:py-16 lg:py-[calc(var(--u)*100)] xl:grid-cols-2 xl:gap-x-[calc(var(--u)*60)]">
+        <Container className="grid gap-10 pt-14 pb-8 md:pt-16 md:pb-10 lg:py-[calc(var(--u)*100)] xl:grid-cols-2 xl:gap-x-[calc(var(--u)*60)]">
           <div className="flex min-w-0 flex-col">
             <SectionEyebrow className="ww-rise lg:-mt-px" tracking="0.068em">
               {eyebrow}

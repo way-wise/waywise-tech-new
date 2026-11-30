@@ -186,8 +186,7 @@ export const contactMessage = {
 
 /**
  * "Our Offices" on the Contact Us page, as written in the owner's reference (2026-11-29): two
- * offices (photo, name, address), then the phone numbers and email addresses. The email domain is
- * transcribed as drawn ("waywsie.pro"); to confirm with the owner.
+ * offices (photo, name, address), then the phone numbers and email addresses.
  */
 export const contactOffices = {
   eyebrow: "Our Offices",
@@ -225,7 +224,7 @@ export const contactOffices = {
       { number: "+1 310-528-6170", name: "Firoz Bari (USA)" },
       { number: "+1 310-756-5533", name: "Seung Lee (USA)" },
     ],
-    emails: ["firoz@waywsie.pro", "seung@waywsie.pro"],
+    emails: ["firoz@waywise.pro", "seung@waywise.pro"],
   },
 };
 

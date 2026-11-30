@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useRouter } from "next/navigation";
 import type { PageFlip } from "page-flip";
 import { companyProfile } from "@/lib/content/profile";
 
@@ -325,6 +326,15 @@ export function ProfileFlipbook() {
     setCentreOn(index);
   }, []);
 
+  const router = useRouter();
+  // "Back to Website" (owner, 2026-11-30): leave full screen first (visited pages stay mounted, so a
+  // full-screen booklet would otherwise stay on screen), then go to the Homepage.
+  const backToSite = useCallback(async () => {
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+    setFull(false);
+    router.push("/");
+  }, [router]);
+
   // Native full screen when the browser offers it for any element; otherwise a page overlay.
   const toggleFull = useCallback(() => {
     const root = rootRef.current;
@@ -375,10 +385,25 @@ export function ProfileFlipbook() {
       ref={rootRef}
       className={
         full
-          ? "fixed inset-0 z-[100] flex flex-col overflow-hidden bg-sand px-4 pt-4 pb-4 md:px-8 md:pt-6"
+          ? // Below xl the top keeps room for the "Back to Website" button, so a full-width spread never runs under it.
+          "fixed inset-0 z-[100] flex flex-col overflow-hidden bg-sand px-4 pt-[72px] pb-4 md:px-8 md:pt-[84px] xl:pt-6"
           : undefined
       }
     >
+      {/*
+        Full screen only (owner, 2026-11-30): a clear way back to the website, top left. It leaves
+        full screen and goes to the Homepage.
+      */}
+      {full && (
+        <button
+          type="button"
+          onClick={() => void backToSite()}
+          className="absolute top-4 left-4 z-10 inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 bg-white px-4 text-[15px] font-semibold text-ink shadow-[0_2px_8px_rgb(35_31_32/0.08)] transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:top-6 md:left-8"
+        >
+          <Arrow direction="left" />
+          {labels.backToSite}
+        </button>
+      )}
       <div
         ref={regionRef}
         role="region"

@@ -109,7 +109,7 @@ export function AboutLeadership() {
       aria-labelledby="about-leadership-heading"
       className="bg-[#f4f0e9] [--u:0.9px] lg:[--u:clamp(0.6667px,0.05208vw,1px)]"
     >
-      <Container className="py-14 md:py-20 lg:pt-[calc(var(--u)*100)] lg:pb-[calc(var(--u)*100)]">
+      <Container className="pt-8 pb-14 md:pt-10 md:pb-20 lg:pt-[calc(var(--u)*100)] lg:pb-[calc(var(--u)*100)]">
         <Reveal each>
           <div className="text-center">
             <SectionHeading id="about-leadership-heading">

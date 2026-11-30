@@ -23,7 +23,7 @@ const { eyebrow, heading, description } = industrySolutionsSection;
 export function IndustriesSolutions() {
   return (
     <section aria-labelledby="industries-solutions-heading" className="bg-[#eee9e1]">
-      <Container className="py-12 md:py-16 lg:pt-[clamp(56px,5.208vw,100px)] lg:pb-[clamp(56px,5.208vw,100px)]">
+      <Container className="pt-0 pb-12 md:pb-16 lg:pt-[clamp(56px,5.208vw,100px)] lg:pb-[clamp(56px,5.208vw,100px)]">
         {/*
           The shared sticky header (stackHeader in CardStack): from lg it stays at its arrival position
           while the cards stack below it, and leaves with the section.

@@ -22,7 +22,7 @@ export function HowWeWorkHero() {
   } = howWeWorkHero;
 
   return (
-    <section className="relative flex min-h-[calc(100svh-88px)] flex-col overflow-hidden bg-[#ebe0d8] md:min-h-[calc(100svh-100px)] lg:min-h-[calc(100svh-130px)]">
+    <section className="relative flex min-h-[calc(100svh-88px)] flex-col overflow-hidden bg-[#ebe0d8] max-lg:min-h-0 lg:min-h-[calc(100svh-130px)]">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage
           src={image.src}
@@ -94,14 +94,7 @@ export function HowWeWorkHero() {
         />
       </div>
 
-      <div className="relative aspect-7/5 mask-[linear-gradient(to_bottom,transparent,black_48px)] md:aspect-19/10 lg:hidden">
-        <AssetImage
-          src={image.src}
-          alt=""
-          sizes="100vw"
-          className="object-contain"
-        />
-      </div>
+      {/* Below lg no artwork (owner, 2026-11-30): the stacked banner under the text looked bad on phones and tablets. */}
     </section>
   );
 }

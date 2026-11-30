@@ -31,6 +31,8 @@ export const companyProfile = {
     download: "Download PDF",
     fullscreen: "Full screen",
     exitFullscreen: "Exit full screen",
+    /** Shown at the top left in full screen only; leaves full screen (owner, 2026-11-30). */
+    backToSite: "Back to Website",
     loading: "Loading the profile…",
     error: "The profile could not be displayed here.",
     errorAction: "Open the PDF instead",
