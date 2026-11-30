@@ -1,6 +1,12 @@
 import { assets } from "@/lib/assets";
 import type { ourProcess } from "@/lib/content/process";
-import { homeOurWork, type OurWorkContent, type OurWorkProject } from "@/lib/content/home";
+import {
+  homeOurWork,
+  homeWorkProcess,
+  type OurWorkContent,
+  type OurWorkProject,
+  type WorkProcessContent,
+} from "@/lib/content/home";
 
 /*
   Content for the Service Details pages, one entry per service. Every page renders through
@@ -109,6 +115,7 @@ export type ServiceDetails = {
   whyChoose: WhyChooseContent;
   whyChooseUs: WhyChooseUsContent;
   process?: typeof ourProcess;
+  workProcess?: WorkProcessContent;
   /**
    * This service's portfolio cards in the Our Work section. Not supplied yet for any service, so
    * every page falls back to the sample projects in `serviceOurWork`; add each service's own here.
@@ -202,17 +209,19 @@ export const uiUxProductDesign: ServiceDetails = {
   whyChoose: {
     eyebrow: "Why Choose Way Wise Tech",
     heading: {
-      first: "Benefits of Choosing",
-      second: "Way Wise Tech UI/UX Design Services",
+      first: "Benefits of Choosing Way Wise Tech",
+      second: "UI/UX Design Services",
     },
     description:
       "Our UI/UX experts team creates attractive, easy-to-use digital experiences that keep customers engaged. We design user-friendly websites and apps that improve customer satisfaction, build brand trust, and encourage more conversions.",
     points: [
       "User Research & UX Strategy",
-      "Wireframes & Prototypes",
+      "Wireframing & Prototyping",
       "Modern & Responsive UI Design",
-      "Development Team Collaboration",
-      "User Testing & Improvements",
+      "Design Systems & Consistency",
+      "User-Friendly & Accessible Design",
+      "Developer Collaboration & Handoff",
+      "Usability Testing & Optimization",
       "Ongoing Design Support",
     ],
     image: {
@@ -229,7 +238,7 @@ export const uiUxProductDesign: ServiceDetails = {
       second: "for Business Success",
     },
     description:
-      "Great software fails if people find it hard to use. Way Wise Tech guides your product through every stage-from research and interactive prototypes to clean, developer-ready design systems that drive real market growth.",
+      "Great software starts with great experiences. From research and strategy to wireframes, prototypes, and final designs, we create intuitive digital experiences built for users and business growth.",
     image: {
       src: assets.serviceDetailsDifference,
       width: 1500,
@@ -264,6 +273,74 @@ export const uiUxProductDesign: ServiceDetails = {
           "Practical usability fixes that reduce drop-offs, improve speed, and increase sales.",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  workProcess: {
+    eyebrow: "Our Work Process",
+    heading: {
+      first: "From Ideas to",
+      accent: "Exceptional User Experiences",
+    },
+    description:
+      "A structured UI/UX design process that transforms ideas into intuitive, engaging, user-friendly, and development-ready digital experiences.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Discovery & Research",
+        description:
+          "Understand project goals, user needs, and market opportunities.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "User Analysis & Strategy",
+        description:
+          "Turn user insights into clear, goal-driven design strategies.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Information Architecture",
+        description:
+          "Structure content and navigation for seamless user journeys.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Wireframing & Layout",
+        description:
+          "Build clear wireframes to plan layouts and core functionality.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "UI Design & Prototyping",
+        description:
+          "Create engaging interfaces and interactive design prototypes.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Usability Testing & Feedback",
+        description:
+          "Test user experiences and refine designs through feedback.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Responsive Design & Refinement",
+        description:
+          "Optimize layouts for seamless experiences across all devices.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Developer Handoff & Support",
+        description:
+          "Deliver polished design files and developer-ready specifications.",
+        icon: "support",
       },
     ],
   },

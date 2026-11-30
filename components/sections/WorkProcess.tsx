@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { assets } from "@/lib/assets";
 import {
   homeWorkProcess,
+  type WorkProcessContent,
   type WorkProcessIcon,
   type WorkProcessStep,
 } from "@/lib/content/home";
@@ -108,8 +109,14 @@ function StepCard({ step, order }: { step: WorkProcessStep; order: number }) {
   );
 }
 
-function VennDiagram({ clipId }: { clipId: string }) {
-  const { leftLabel, middleLabel, rightLabel } = homeWorkProcess.center;
+function VennDiagram({
+  clipId,
+  center,
+}: {
+  clipId: string;
+  center: WorkProcessContent["center"];
+}) {
+  const { leftLabel, middleLabel, rightLabel } = center;
 
   return (
     <div className="relative flex h-full w-full items-center justify-center">
@@ -248,8 +255,14 @@ function VennDiagram({ clipId }: { clipId: string }) {
  * mounted (hidden), and a duplicate clip-path id would make the Venn diagram resolve to the hidden
  * copy. The Homepage uses the default.
  */
-export function WorkProcess({ idPrefix = "work-process" }: { idPrefix?: string }) {
-  const { eyebrow, heading, description, steps } = homeWorkProcess;
+export function WorkProcess({
+  idPrefix = "work-process",
+  content = homeWorkProcess,
+}: {
+  idPrefix?: string;
+  content?: WorkProcessContent;
+}) {
+  const { eyebrow, heading, description, center, steps } = content;
   const leftSteps = steps.slice(0, 4);
   const rightSteps = steps.slice(4, 8);
 
@@ -287,7 +300,7 @@ export function WorkProcess({ idPrefix = "work-process" }: { idPrefix?: string }
             </div>
 
             <div style={revealOrder(1)} className="ww-rise order-1 mb-4 lg:order-2 lg:mb-0">
-              <VennDiagram clipId={`${idPrefix}-venn-left`} />
+              <VennDiagram clipId={`${idPrefix}-venn-left`} center={center} />
             </div>
 
             <div className="order-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">

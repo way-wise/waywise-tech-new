@@ -583,10 +583,22 @@ export type WorkProcessStep = {
   icon: WorkProcessIcon;
 };
 
+export type WorkProcessContent = {
+  eyebrow: string;
+  heading: { first: string; accent: string };
+  description: string;
+  center: {
+    leftLabel: string;
+    middleLabel: string;
+    rightLabel: string;
+  };
+  steps: WorkProcessStep[];
+};
+
 /**
  * The Our Work Process section (components/sections/WorkProcess.tsx): on the Homepage after Our Work, and on /our-work since 2026-11-29.
  */
-export const homeWorkProcess = {
+export const homeWorkProcess: WorkProcessContent = {
   eyebrow: "Our Work Process",
   heading: {
     first: "From First Idea to",

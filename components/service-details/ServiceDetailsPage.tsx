@@ -72,7 +72,10 @@ export function ServiceDetailsPage({
         {/* The process section, before the FAQ since 2026-11-29 (owner); it rests 30svh before the FAQ rises. */}
         <PinnedSection hold="var(--op-hold, 30svh)">
           {process === "work-process" ? (
-            <WorkProcess idPrefix={`${service.slug}-work-process`} />
+            <WorkProcess
+              idPrefix={`${service.slug}-work-process`}
+              content={service.workProcess}
+            />
           ) : (
             <OurProcess content={service.process} />
           )}
