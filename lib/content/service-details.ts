@@ -1404,3 +1404,168 @@ export const supportMaintenance: ServiceDetails = {
     ],
   },
 };
+
+/*
+  Custom Blockchain Development.
+*/
+export const customBlockchainDevelopment: ServiceDetails = {
+  slug: "custom-blockchain-development",
+  title: "Custom Blockchain Development",
+  metaDescription:
+    "Develop secure blockchain solutions and smart contracts that improve transparency, streamline transactions, and create new digital opportunities for your business.",
+  hero: {
+    breadcrumb: "Custom Blockchain Development",
+    headline: [
+      { text: "Building Trust Through" },
+      { text: "", highlight: "Blockchain Innovation" },
+    ],
+    description:
+      "Develop secure blockchain solutions and smart contracts that improve transparency, streamline transactions, and create new digital opportunities for your business.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
+    image: {
+      src: assets.serviceDetailsHero,
+      width: 3840,
+      height: 1616,
+    },
+  },
+  whyChoose: {
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Custom Blockchain Solutions Built for a",
+      second: "Decentralized Future",
+    },
+    description:
+      "Way Wise Tech builds blockchain solutions and smart contracts that support secure transactions, transparent operations, and connected digital experiences with trust.",
+    points: [
+      "Blockchain Strategy & Architecture",
+      "Custom Blockchain Development",
+      "Smart Contract Development",
+      "Decentralized Application (dApp) Development",
+      "Tokenization & Digital Asset Solutions",
+      "Blockchain Integration & Interoperability",
+      "Smart Contract Testing & Security Audits",
+      "Blockchain Deployment & Ongoing Support",
+    ],
+    image: {
+      src: assets.serviceDetailsWhyChoose,
+      width: 1414,
+      height: 1760,
+      alt: "Laptop and phone showing a design workspace, with typography, colour palette, image and flow cards floating above",
+    },
+  },
+  whyChooseUs: {
+    eyebrow: "OUR FEATURES",
+    heading: {
+      first: "The Expertise Behind Our Custom",
+      second: "Blockchain Development",
+    },
+    description:
+      "We develop secure, scalable blockchain solutions, smart contracts, and dApps to streamline operations, enhance transparency, and drive business innovation.",
+    image: {
+      src: assets.serviceDetailsDifference,
+      width: 1500,
+      height: 625,
+      alt: "Laptop, phone and tablet showing a design project, with typography, colour and flow cards above",
+    },
+    reasons: [
+      {
+        title: ["Smart Contract Development", ""],
+        description: "Solidity, contract architecture, testing, deployment",
+        icon: "lightbulb",
+        tone: "#ecd4ba",
+      },
+      {
+        title: ["Decentralized App Development", ""],
+        description: "Web3, wallet connectivity, blockchain APIs",
+        icon: "team",
+        tone: "#c0d0fe",
+      },
+      {
+        title: ["Enterprise Blockchain", ""],
+        description:
+          "Private networks, token standards, blockchain integration",
+        icon: "laptop",
+        tone: "#fedcdd",
+      },
+      {
+        title: ["Security & Integration", ""],
+        description:
+          "Access control, vulnerability testing, code reviews, API connectivity",
+        icon: "chat-check",
+        tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR BLOCKCHAIN DEVELOPMENT PROCESS",
+    heading: {
+      first: "From Blockchain Vision to Secure",
+      accent: "Decentralized Solutions",
+    },
+    description:
+      "Transforming business ideas into secure, scalable blockchain solutions from discovery to deployment and ongoing support.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "Blockchain Discovery & Consultation",
+        description:
+          "Understand business goals, validate use cases, and assess feasibility.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Requirements Analysis & Platform Selection",
+        description:
+          "Define project requirements, network needs, scalability, and compliance.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "Blockchain Architecture & Network Design",
+        description:
+          "Design network infrastructure, consensus mechanisms, and data structures.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Technical Planning & Project Roadmap",
+        description:
+          "Finalize technical specifications, milestones, and delivery strategy.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "Smart Contract & Blockchain Development",
+        description:
+          "Build smart contracts, dApps, APIs, and blockchain integrations.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "Security Auditing & Quality Assurance",
+        description:
+          "Test smart contracts, vulnerabilities, performance, and transaction reliability.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "Testnet Validation & Mainnet Deployment",
+        description:
+          "Test network operations and launch production-ready blockchain solutions.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Monitoring, Upgrades & Support",
+        description:
+          "Monitor network health, optimize performance, and manage ongoing upgrades.",
+        icon: "support",
+      },
+    ],
+  },
+};

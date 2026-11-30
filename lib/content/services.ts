@@ -76,7 +76,7 @@ export const services: Service[] = [
     title: "Custom Blockchain Development",
     featured: true,
     card: {
-      href: "#",
+      href: "/services/custom-blockchain-development",
       description:
         "We build secure custom blockchain solutions and apps for transparent, trusted transactions.",
       image: assets.serviceBlockchain,
