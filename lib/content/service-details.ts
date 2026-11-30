@@ -534,7 +534,7 @@ export const webDevelopment: ServiceDetails = {
   metaDescription:
     "We design fast, responsive websites that build trust, improve user experiences, and turn visitors into valuable online business leads.",
   hero: {
-    breadcrumb: "Web Development",
+    breadcrumb: "Web Design & Development",
     headline: [
       { text: "Web Design That Builds" },
       { text: "", highlight: "Trust & Drives Growth" },
@@ -908,15 +908,17 @@ export const aiDataAutomation: ServiceDetails = {
   slug: "ai-data-automation",
   title: "AI, Data & Automation",
   metaDescription:
-    "We build practical AI, data, and automation solutions that save your team time, reduce manual work, and support better decisions.",
+    "Build intelligent AI solutions that automate workflows, unlock data insights, and drive smarter business growth.",
   hero: {
-    breadcrumb: "AI, Data & Automation",
+    breadcrumb: "AI & ML Development",
     headline: [
-      { text: "Save Time With" },
-      { text: "AI &", highlight: "Automation" },
+      { text: "Transforming Ideas" },
+      { text: "Into", highlight: "Intelligent AI" },
     ],
     description:
-      "We build practical AI, data, and automation solutions that save your team time, reduce manual work, and support better decisions.",
+      "Build intelligent AI solutions that automate workflows, unlock data insights, and drive smarter business growth.",
+    primaryAction: { label: "Book a Free Consultation", href: "/contact" },
+    secondaryAction: { label: "Explore Our Work", href: "/our-work" },
     image: {
       src: assets.aiDataAutomationHero,
       width: 3840,
@@ -924,17 +926,22 @@ export const aiDataAutomation: ServiceDetails = {
     },
   },
   whyChoose: {
-    eyebrow: "Why Choose WayWise",
-    heading: { first: "Why Businesses Choose", second: "WayWise for AI" },
+    eyebrow: "WHY CHOOSE WAY WISE TECH",
+    heading: {
+      first: "Intelligent AI & ML Solutions Built for",
+      second: "Smarter Business Growth",
+    },
     description:
-      "We help businesses use AI and automation in practical ways. Our team learns how you work, then builds solutions that fit your tools, data, and goals.",
+      "Way Wise Tech builds scalable AI and machine learning solutions that automate workflows, unlock data-driven insights, and help businesses innovate, operate smarter, and grow.",
     points: [
-      "Workflow & Process Automation",
-      "AI Chatbots & Virtual Assistants",
-      "Data Dashboards & Reporting",
-      "AI Integration With Your Tools",
-      "Secure Handling of Your Data",
-      "Ongoing Monitoring & Improvements",
+      "AI Strategy & Solution Development",
+      "Custom Machine Learning Development",
+      "Generative AI & LLM Integration",
+      "Natural Language Processing (NLP)",
+      "Computer Vision & Image Recognition",
+      "Intelligent Automation & AI Integration",
+      "AI Model Testing, Validation & Security",
+      "AI Deployment, MLOps & Continuous Optimization",
     ],
     image: {
       src: assets.aiDataAutomationWhyChoose,
@@ -944,10 +951,13 @@ export const aiDataAutomation: ServiceDetails = {
     },
   },
   whyChooseUs: {
-    eyebrow: "Why Choose Us",
-    heading: { first: "Automation That", second: "Saves You Time" },
+    eyebrow: "OUR FEATURES",
+    heading: {
+      first: "Our Impressive AI & ML",
+      second: "Development Services",
+    },
     description:
-      "We combine practical AI with reliable development to build tools that cut manual work and help your team focus.",
+      "We build intelligent AI and ML solutions to automate workflows, uncover insights, improve decisions, and drive business growth.",
     image: {
       src: assets.aiDataAutomationWhyChooseUs,
       width: 1500,
@@ -956,29 +966,102 @@ export const aiDataAutomation: ServiceDetails = {
     },
     reasons: [
       {
-        title: ["Practical", "AI Solutions"],
-        description: "AI built around real tasks in your business.",
+        title: ["Generative AI", ""],
+        description: "LLMs, RAG, AI agents, intelligent applications",
         icon: "lightbulb",
         tone: "#ecd4ba",
       },
       {
-        title: ["Experienced", "AI & Data Team"],
+        title: ["Machine Learning", ""],
         description:
-          "Skilled developers who work with AI, data, and automation.",
+          "Predictive modeling, classification, forecasting, recommendations",
         icon: "team",
         tone: "#c0d0fe",
       },
       {
-        title: ["Secure &", "Reliable Systems"],
-        description: "Built to protect your data and run dependably.",
+        title: ["Computer Vision & NLP", ""],
+        description:
+          "Image recognition, document processing, speech and language understanding",
         icon: "laptop",
         tone: "#fedcdd",
       },
       {
-        title: ["From Planning", "to Rollout"],
-        description: "Support from the first idea to launch and beyond.",
+        title: ["MLOps", ""],
+        description:
+          "Model training, evaluation, deployment, monitoring, lifecycle management",
         icon: "chat-check",
         tone: "#cef3e4",
+      },
+    ],
+  },
+  ourWork: {
+    ...homeOurWork,
+  },
+  workProcess: {
+    eyebrow: "OUR AI & ML DEVELOPMENT PROCESS",
+    heading: {
+      first: "From Business Vision to",
+      accent: "Intelligent AI Solutions",
+    },
+    description:
+      "A collaborative, end-to-end AI journey from business discovery and data readiness to model engineering, responsible deployment, and continuous improvement.",
+    center: homeWorkProcess.center,
+    steps: [
+      {
+        number: "01",
+        title: "AI Discovery & Business Consultation",
+        description:
+          "Align business goals, users, use cases, success metrics, and feasibility.",
+        icon: "onboarding",
+      },
+      {
+        number: "02",
+        title: "Data Assessment & Engineering",
+        description:
+          "Assess, clean, secure, and prepare data for reliable AI development.",
+        icon: "brief",
+      },
+      {
+        number: "03",
+        title: "AI Solution Architecture & Planning",
+        description:
+          "Design scalable AI architecture, technology choices, integrations, and roadmap.",
+        icon: "roadmap",
+      },
+      {
+        number: "04",
+        title: "Project Proposal & Delivery Strategy",
+        description:
+          "Define scope, milestones, deliverables, budget, risks, and delivery plan.",
+        icon: "contract",
+      },
+      {
+        number: "05",
+        title: "AI Model Development & Training",
+        description:
+          "Build, train, fine-tune, and engineer ML, deep learning, or GenAI models.",
+        icon: "communication",
+      },
+      {
+        number: "06",
+        title: "AI Validation, Testing & Responsible AI",
+        description:
+          "Test accuracy, robustness, bias, security, explainability, and real-world fit.",
+        icon: "documentation",
+      },
+      {
+        number: "07",
+        title: "AI Deployment & System Integration",
+        description:
+          "Integrate models, APIs, and applications; release into production securely.",
+        icon: "reviews",
+      },
+      {
+        number: "08",
+        title: "Monitoring & Continuous Optimization",
+        description:
+          "Monitor quality, drift, cost, and uptime; retrain and improve continuously.",
+        icon: "support",
       },
     ],
   },
