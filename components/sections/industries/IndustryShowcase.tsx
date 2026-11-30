@@ -211,7 +211,7 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
         </div>
         </div>
         <div className="mt-3 md:flex md:min-h-(--desc-h) md:items-center md:justify-center">
-          <p data-desc className={`text-center text-[16px] leading-[1.45] ${theme.description} xl:text-[clamp(14px,0.833vw,16px)]`}>{phase.description}</p>
+          <p data-desc className={`text-center text-[16px] leading-[1.45] font-normal ${theme.description} xl:text-[clamp(14px,0.833vw,16px)]`}>{phase.description}</p>
         </div>
       </div>
 
@@ -335,11 +335,11 @@ function StepArrow({ theme, large }: { theme: Theme; large?: boolean }) {
   return (
     <li
       aria-hidden="true"
-      className={`hidden justify-center xl:mt-[calc(var(--img-h,0px)/2-12px)] xl:flex xl:self-start ${theme.arrow}`}
+      className={`hidden justify-center xl:mt-[calc(var(--img-h,0px)/2-18px)] xl:flex xl:self-start ${theme.arrow}`}
     >
       <svg
         viewBox="0 0 24 24"
-        className={large ? "w-[clamp(28px,1.875vw,36px)]" : "w-[clamp(18px,1.198vw,23px)]"}
+        className={large ? "w-[clamp(28px,1.875vw,36px)]" : "w-[clamp(26px,1.719vw,33px)]"}
         fill="currentColor"
       >
         <path d="M2 8.5h11V3l9.5 9-9.5 9v-5.5H2z" />
@@ -365,10 +365,10 @@ function Row({ industry }: { industry: IndustryShowcaseItem }) {
 
 /*
   At 1920 (redesign 2026-11-30): image card 457x602, phase cards about 320 wide and 503 tall, centred
-  on the image card, with the arrows in their own columns (67px after the image, 32px between phases).
+  on the image card, with the arrows in their own columns (67px after the image, 56px between phases; owner, 2026-11-30: bigger arrows, more space).
 */
 const listClass =
-  "is-list grid gap-5 md:grid-cols-2 md:items-start xl:grid-cols-[minmax(0,457fr)_minmax(0,67fr)_minmax(0,320fr)_minmax(0,32fr)_minmax(0,320fr)_minmax(0,32fr)_minmax(0,331fr)] xl:gap-0";
+  "is-list grid gap-5 md:grid-cols-2 md:items-start xl:grid-cols-[minmax(0,457fr)_minmax(0,67fr)_minmax(0,308fr)_minmax(0,56fr)_minmax(0,308fr)_minmax(0,56fr)_minmax(0,307fr)] xl:gap-0";
 
 type IndustryShowcaseProps = {
   industries: IndustryShowcaseItem[];

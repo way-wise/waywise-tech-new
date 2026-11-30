@@ -555,7 +555,7 @@ export const homeClientTestimonials = {
     },
   ] satisfies HomeClientTestimonial[],
   stats: [
-    { value: "100+", label: "Businesses Served", icon: "users" },
+    { value: "117+", label: "Businesses Served", icon: "users" },
     { value: "6+", label: "Industries", icon: "building" },
     { value: "98%", label: "Client Satisfaction", icon: "star" },
     { value: "2x", label: "Avg. Online Growth", icon: "growth" },
@@ -588,6 +588,8 @@ export type WorkProcessContent = {
   heading: { first: string; accent: string };
   description: string;
   center: {
+    /** The title at the top of the centre column (desktop). */
+    title: string;
     leftLabel: string;
     middleLabel: string;
     rightLabel: string;
@@ -599,7 +601,7 @@ export type WorkProcessContent = {
  * The Our Work Process section (components/sections/WorkProcess.tsx): on the Homepage after Our Work, and on /our-work since 2026-11-29.
  */
 export const homeWorkProcess: WorkProcessContent = {
-  eyebrow: "Our Work Process",
+  eyebrow: "Our Step-by-Step Process",
   heading: {
     first: "From First Idea to",
     accent: "Successful Launch",
@@ -607,6 +609,7 @@ export const homeWorkProcess: WorkProcessContent = {
   description:
     "A collaborative process transforming your ideas into reliable digital solutions, from discovery to ongoing support.",
   center: {
+    title: "Our Work Process",
     leftLabel: "Your Ideas",
     middleLabel: "WORKING TOGETHER",
     rightLabel: "Way Wise Tech",
