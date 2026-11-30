@@ -122,6 +122,7 @@ export function ContactForm() {
         <div className="grid gap-6 xl:max-w-[calc(var(--u)*1520)] xl:grid-cols-[minmax(0,820fr)_minmax(0,660fr)] xl:items-stretch xl:gap-[calc(var(--u)*40)]">
           {/* Form card. Visual only: there is no form backend, so nothing typed here is sent. */}
           <Reveal
+            id="send-message"
             each
             className="rounded-2xl bg-white p-5 sm:p-8 xl:rounded-[calc(var(--u)*16)] xl:px-[calc(var(--u)*40)] xl:pt-[calc(var(--u)*27.5)] xl:pb-[calc(var(--u)*29)]"
           >
@@ -160,6 +161,7 @@ export function ContactForm() {
 
           {/* Offices card. */}
           <Reveal
+            id="our-offices"
             each
             className="rounded-2xl border border-[#d0d8e0] bg-white p-5 sm:p-8 xl:rounded-[calc(var(--u)*16)] xl:px-[calc(var(--u)*40)] xl:pt-[calc(var(--u)*37.5)] xl:pb-[calc(var(--u)*40)]"
           >

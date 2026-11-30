@@ -36,9 +36,10 @@ export const homeHero = {
   /** The photo grid, in order: the tall left image, then the top and bottom right images. */
   images: [
     {
-      src: assets.heroAi,
-      width: 880,
-      height: 1216,
+      // The background only (owner, 2026-11-30); the floating head is laid over it in Hero.tsx.
+      src: assets.heroAiBackground,
+      width: 440,
+      height: 520,
       alt: "AI head made of circuitry in a city of data",
     },
     {

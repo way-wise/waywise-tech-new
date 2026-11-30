@@ -39,11 +39,11 @@ const heading =
   "text-[clamp(26px,7vw,36px)] leading-[1.1538] font-semibold tracking-[-0.015em] lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.159]";
 // Card headings: 45px on 54px lines, as drawn.
 const cardHeading =
-  "text-[clamp(26px,7.4vw,44px)] leading-[1.2] font-semibold tracking-[-0.015em] lg:text-[max(30px,calc(var(--u)*45))]";
+  "text-[clamp(26px,7.4vw,44px)] leading-[1.2] font-semibold tracking-[-0.015em] lg:text-[max(24px,calc(var(--u)*32))]"; // 32px at 1920 (owner, 2026-11-30; was 45)
 // Row spacing per card, as drawn: 16px between the challenges, 24px between the approach points.
-// The approach card's right column is drawn as a narrower text box (318px at 1920), so its points
-// wrap as in the reference ("Dedicated practice area / pages", "Lead generation focused / structure").
-const narrowText = "lg:max-w-[calc(var(--u)*318)]";
+// Card text sizes (owner, 2026-11-30): eyebrow 16px, heading 32px, points 20px at 1920. At 20px the
+// points fit their columns, so the earlier 318px cap on the approach card's right column (which
+// copied the reference's breaks at 24px) is removed.
 const rowGap = { challenge: "lg:gap-y-[calc(var(--u)*16)]", solution: "lg:gap-y-[calc(var(--u)*24)]" };
 
 function PointsCard({ kind, order }: { kind: Kind; order: number }) {
@@ -55,7 +55,7 @@ function PointsCard({ kind, order }: { kind: Kind; order: number }) {
       style={revealOrder(order)}
       className="ww-rise rounded-[calc(var(--u)*14.5)] bg-white px-5 py-8 sm:px-8 lg:px-[calc(var(--u)*60)] lg:pt-[calc(var(--u)*28)] lg:pb-[calc(var(--u)*29)]"
     >
-      <SectionEyebrow size="lg" weight="bold" tracking="0.063em">
+      <SectionEyebrow size="sm" weight="bold" tracking="0.063em">
         {eyebrow}
       </SectionEyebrow>
       <h3 id={id} className={`mt-2 text-navy lg:mt-[calc(var(--u)*12)] ${cardHeading}`}>
@@ -72,12 +72,12 @@ function PointsCard({ kind, order }: { kind: Kind; order: number }) {
         {points.map((point, index) => (
           <li
             key={index}
-            className="flex items-center gap-[max(12px,calc(var(--u)*20))] lg:min-h-[calc(var(--u)*40)] text-[max(17px,calc(var(--u)*26))] leading-[1.25] text-ink-muted lg:text-[max(17px,calc(var(--u)*24))] lg:leading-[1.25] lg:pl-[calc(var(--u)*4)]"
+            className="flex items-center gap-[max(12px,calc(var(--u)*20))] lg:min-h-[calc(var(--u)*40)] text-[max(17px,calc(var(--u)*26))] leading-[1.25] text-ink-muted lg:text-[max(16px,calc(var(--u)*20))] lg:leading-[1.35] lg:pl-[calc(var(--u)*4)]"
           >
             <span className="block size-[max(28px,calc(var(--u)*34))] shrink-0">
               <Marker kind={kind} />
             </span>
-            <span className={`min-w-0 ${kind === "solution" && index % 2 === 1 ? narrowText : ""}`}>
+            <span className="min-w-0">
               {/*
                 A "\n" in the content is a line break the design sets by hand. It breaks from lg,
                 where the points use the reference's column split; below that the parts are joined

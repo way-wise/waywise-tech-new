@@ -49,9 +49,9 @@ export const caseStudyOverview = {
     "We combine creativity, user research, and business strategy to deliver designs that not only look great, but also drive results.",
   image: {
     src: assets.caseStudyOverview,
-    width: 1502,
-    height: 545,
-    alt: "A laptop, phone and tablet on a sunlit stone plinth showing a property website design, with wireframe cards above",
+    width: 751,
+    height: 211,
+    alt: "A Way-Wise Tech presenter showing the team our core solutions on a meeting-room screen",
   },
   details: [
     { label: "Industry", value: "Law Farm/Personal Injury", icon: "building" },
@@ -78,8 +78,8 @@ export const caseStudyOverviewCards: WhyChooseUsContent = {
     "We combine creativity, user research, and business strategy to deliver designs that not only look great, but also drive results.",
   image: {
     src: assets.caseStudyOverview,
-    width: 1502,
-    height: 545,
+    width: 751,
+    height: 211,
     alt: "Team collaborating around a presentation screen",
   },
   reasons: [
@@ -130,7 +130,7 @@ export const caseStudyChallenges = {
     eyebrow: "The Challenge",
     heading: { first: "Key", second: "Challenges" },
     points: [
-      "Old and outdated website\ndesign",
+      "Old and outdated website design",
       "Low online visibility and organic traffic",
       "Unclear messaging and service information",
       "Limited trust signals and case results",

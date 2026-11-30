@@ -5,6 +5,7 @@ export const assets = {
   pdfIcon: "/images/pdf-icon.svg",
   heroBackground: "/images/hero-background.png",
   heroAi: "/images/hero-ai.png",
+  heroAiBackground: "/images/hero-ai-background.png", // 440x520, the AI tile's city-and-grid background without the head (owner, 2026-11-30); rounded corners in the file
   heroAiHead: "/images/hero-ai-head.png", // 259x280 cut-out of the head in hero-ai.png, transparent (owner, 2026-11-29)
   heroStrategy: "/images/hero-strategy.png",
   heroDashboard: "/images/hero-dashboard.png",
@@ -53,6 +54,7 @@ export const assets = {
   ctaBackground: "/images/cto/final-cta-background.png",
   ctaChairman: "/images/cto/firoz-bari.png",
   ctaCeo: "/images/cto/seung-lee.png",
+  navPortfolioFiroz: "/images/nav/firoz-portfolio.png", // Firoz Bari head-and-shoulders crop for the Our Work dropdown's portfolio card (owner, 2026-11-30)
   ctaCfo: "/images/cto/CFO.png",
   // /services Hero banner (owner, 2026-11-29): 1920x816, laptop and phone on a desk, empty peach wall on the left for the text.
   serviceListHero: "/images/service%20List/services-banner.png",
@@ -210,7 +212,7 @@ export const assets = {
   caseStudyHero: "/images/case%20study/Hero%20Image%20.png",
   // Case Study "Client Overview" image: a laptop, phone and tablet on a sunlit stone plinth with
   // wireframe cards above, 1502x545 (2x its 751x272.5 frame at 1920). Rounded corners are in the file.
-  caseStudyOverview: "/images/case%20study/computer.png",
+  caseStudyOverview: "/images/contact%20us/client-overview-team.png", // 751x211, the Contact Client Overview photo, reused (owner, 2026-11-30); was case study/computer.png
   // Case Study "Technologies We Used" logos: authentic brand SVGs, unmodified, downloaded
   // 2026-11-12 (sources recorded in AGENTS.md, "Case Study page"). Served unoptimized by next/image.
   techFigma: "/images/case%20study/tech/figma.svg", // Figma mark (Devicon), 128x128 viewBox

@@ -76,7 +76,7 @@ const unit = "[--u:0.8px] md:[--u:0.9px] xl:[--u:clamp(0.6667px,0.05208vw,1px)]"
 
 /**
  * "Client Overview" on the Case Study page, from Frame 2147239145.png. At 1920: a 1080px section on
- * sand, the text beside a 751x272.5 image (its rounded corners are in the file), then 60px below a
+ * sand, the text beside the 751x211 meeting-room photo (owner, 2026-11-30; its rounded corners are in the file), then 60px below a
  * white 1560px panel (16px radius, 60px padding) holding six details in two 700px columns 40px apart:
  * a 64px #faeddc circle with the red icon, the label (navy) and its value (ink-muted), with a 1px
  * #efe9e5 line under every row but the last. Below lg the text, image and panel stack, and the panel
@@ -120,13 +120,13 @@ export function CaseStudyOverview() {
             // From lg (942 frame, 2026-11-17, Frame 2147239024.png) the image is cropped to 750x246
             // (centred) with 14px corners and a faint 1px outline, as on the Contact Client Overview;
             // below lg the whole image shows, its corners baked into the file.
-            className="ww-rise relative aspect-[1502/545] w-full lg:aspect-[751/246] lg:overflow-hidden lg:rounded-[calc(var(--u)*14)] lg:after:pointer-events-none lg:after:absolute lg:after:inset-0 lg:after:rounded-[inherit] lg:after:ring-1 lg:after:ring-black/8 lg:after:ring-inset"
+            className="ww-rise relative aspect-[751/211] w-full"
           >
             <AssetImage
               src={image.src}
               alt={image.alt}
               sizes="(min-width: 1600px) 751px, (min-width: 1024px) 48vw, 100vw"
-              className="object-contain lg:object-cover"
+              className="object-contain"
             />
           </div>
         </Reveal>

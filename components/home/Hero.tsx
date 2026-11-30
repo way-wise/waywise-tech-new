@@ -131,16 +131,17 @@ export function Hero() {
                 />
                 {index === 0 && (
                   /*
-                    The animated head (hero-head.css). This box repeats object-cover for the 880x1124
-                    photo (as wide as the larger of the tile width and the tile height x 880/1124,
-                    centred), so the cut-out stays exactly over the head at x 186, y 252, 517px wide
-                    in the file, whatever the tile's crop.
+                    The floating head (hero-head.css) over the headless 440x520 background (owner,
+                    2026-11-30). This box repeats object-cover for that background (as wide as the
+                    larger of the tile width and the tile height x 440/520,
+                    centred), so the head keeps its place on the background (58.75% wide, its neck on
+                    the floor line) whatever the tile's crop.
                   */
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 left-1/2 aspect-[880/1124] w-[max(100cqw,calc(100cqh*880/1124))] -translate-x-1/2 -translate-y-1/2"
+                    className="pointer-events-none absolute top-1/2 left-1/2 aspect-[440/520] w-[max(100cqw,calc(100cqh*440/520))] -translate-x-1/2 -translate-y-1/2"
                   >
-                    <div className="hero-head absolute top-[22.42%] left-[21.136%] aspect-[259/280] w-[58.75%]">
+                    <div className="hero-head absolute top-[17%] left-[21.136%] aspect-[259/280] w-[58.75%]">
                       <AssetImage src={assets.heroAiHead} alt="" sizes="(min-width: 1024px) 14vw, 34vw" priority className="object-contain" />
                     </div>
                   </div>

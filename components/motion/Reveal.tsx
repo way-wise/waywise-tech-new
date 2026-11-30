@@ -8,6 +8,8 @@ const ATTRIBUTE = "data-reveal";
 type RevealProps = {
   children: ReactNode;
   className?: string;
+  /** An id for the wrapper, for in-page links (the Navbar's Contact menu). */
+  id?: string;
   /** Reveal each `.ww-rise` inside on its own as it enters, for content taller than the screen. */
   each?: boolean;
 };
@@ -16,7 +18,7 @@ type RevealProps = {
  * Plays an entrance once, when scrolled to. The hidden look only exists once this sets its attribute,
  * so content always shows without JavaScript. An attribute, not state, so scrolling never re-renders.
  */
-export function Reveal({ children, className, each = false }: RevealProps) {
+export function Reveal({ children, className, id, each = false }: RevealProps) {
   const root = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -81,7 +83,7 @@ export function Reveal({ children, className, each = false }: RevealProps) {
   }, [each]);
 
   return (
-    <div ref={root} className={className}>
+    <div ref={root} id={id} className={className}>
       {children}
     </div>
   );
