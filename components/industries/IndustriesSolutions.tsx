@@ -53,21 +53,12 @@ export function IndustriesSolutions() {
         </Reveal>
 
         {/*
-          As in the Homepage Our Work: the empty ::after gives the pinned cards room to stay pinned
-          while Final CTA rises over them, so the last card completes the stack. The negative margin
-          (spacer plus one gap) cancels it, so section and page heights do not change. It must exceed
-          the distance Final CTA travels to cover the stack (48px + card + section padding) but stay
-          below Final CTA's height plus that padding, or cards would show beneath Final CTA.
+          Normal scrolling after the stack (owner, 2026-11-29), as in Our Work: the cards stack while
+          the list is in view and release with it, and the next section (the FAQ) follows in the normal
+          flow. The earlier ::after spacer, its cancelling negative margin and --hold, which kept the
+          stack pinned while the next section rose over it, are removed.
         */}
-        {/*
-          Hold (2026-11-17 frame rule, as in the Homepage Our Work): the spacer grows by --hold while
-          the negative margin does not, so the finished stack rests before Final CTA rises and Final
-          CTA never shows before card 4 pins. --hold is 30svh plus the room Final CTA would otherwise
-          already have: 100svh minus card 4's pin (--p4: --t + 48px), the card (18.75vw, 360px at
-          1920; smaller widths only make it taller, so the hold errs longer) and the bottom padding.
-          From lg with motion allowed only; elsewhere --hold is unset (0).
-        */}
-        <CardStack className="ws-solutions mt-8 flex flex-col gap-5 [--cover:1000px] after:block after:h-[calc(var(--cover)+var(--hold,0px))] mb-[calc(-20px-var(--cover))] lg:mt-[clamp(32px,3.125vw,60px)] lg:gap-[30px] lg:[--cover:600px] lg:mb-[calc(-30px-var(--cover))] [--p4:144px] lg:[--p4:calc(var(--stack-top)+48px)] lg:motion-safe:[--hold:calc(30svh+max(0px,100svh-var(--p4)-18.75vw-clamp(56px,5.208vw,100px)))]">
+        <CardStack className="ws-solutions mt-8 flex flex-col gap-5 lg:mt-[clamp(32px,3.125vw,60px)] lg:gap-[30px]">
           {industrySolutions.map((solution, index) => (
             <li
               key={solution.number}

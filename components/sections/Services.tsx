@@ -18,7 +18,10 @@ const s = {
   // pb 61.75px, not 62: the fractional heading lines (2 x 61.74px) and images (192.13px at the
   // 493.33px card width) would otherwise end the section at 942.2px, past the 942 frame.
   frame:
-    "mx-auto w-full max-w-[1600px] px-12 py-12 md:px-8 md:py-16 lg:pt-[59px] lg:pb-[61.75px] xl:px-5",
+    "mx-auto w-full max-w-[1600px] px-12 py-12 md:px-8 md:py-16 xl:px-5",
+  // From lg: the default 942-frame padding, or the roomier padding the Homepage uses (owner, 2026-11-29).
+  pad: "lg:pt-[59px] lg:pb-[61.75px]",
+  padRoomy: "lg:pt-[clamp(72px,5.208vw,100px)] lg:pb-[clamp(72px,5.208vw,100px)]",
   header:
     "grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0",
   heading:
@@ -41,16 +44,19 @@ type ServicesProps = {
   services?: typeof serviceCards;
   /** The header button. Defaults to "View All Services"; `null` shows none (the Homepage, since 2026-11-29). */
   action?: { label: string; href: string } | null;
+  /** More space above and below (100px at 1920 instead of about 60). The Homepage, since 2026-11-29. */
+  roomy?: boolean;
 };
 
 export function Services({
   services = serviceCards,
   action = servicesSection.action,
+  roomy = false,
 }: ServicesProps) {
   return (
     <section aria-labelledby="services-heading" className="bg-[#eae2dd]">
       <Reveal each>
-        <div className={s.frame}>
+        <div className={`${s.frame} ${roomy ? s.padRoomy : s.pad}`}>
           <div className={s.header}>
             <div className="ww-rise">
               <p className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[18px]">

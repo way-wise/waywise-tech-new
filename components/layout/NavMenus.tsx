@@ -189,17 +189,19 @@ export function DesktopNav({
   return (
     <nav ref={nav} aria-label="Primary" className="group/nav relative -top-px hidden xl:block">
       {/*
-        While a menu is open, the page below the bar is dimmed slightly, so the bar and its sheet
-        read as one raised layer above the page. It never takes clicks: a click on the page still
+        While a menu is open, the whole screen is dimmed slightly (owner, 2026-11-29: from the top,
+        so the strips beside the floating card are dimmed too). The card (z-6) and its contents and
+        sheets (z-7) sit above the dim (z-5), so the bar and its sheet read as one raised layer and
+        every menu can still be hovered. It never takes clicks: a click on the page still
         reaches it and closes the menu (see the pointerdown listener above).
       */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-x-0 top-[var(--dim-top,100%)] bottom-0 z-[5] bg-navy/20 transition-opacity duration-300 motion-reduce:transition-none ${
+        className={`pointer-events-none fixed inset-0 z-[5] bg-navy/20 transition-opacity duration-300 motion-reduce:transition-none ${
           anyOpen ? "opacity-100" : "opacity-0"
         }`}
       />
-      <ul className={`flex items-center ${gapClassName}`}>
+      <ul className={`relative z-[7] flex items-center ${gapClassName}`}>
         {items.map((item) =>
           item.menu ? (
             <DesktopMenuItem

@@ -88,10 +88,10 @@ export function OurWork({
         </div>
 
         {/*
-          The empty ::after gives pinned cards room to stay pinned while Final CTA rises over them.
-          The negative margin cancels it, so section and page heights do not change. It must exceed
-          the distance Final CTA travels to cover the stack (64px + card + section padding) but stay
-          below Final CTA's height plus that padding, or cards would show beneath Final CTA.
+          Normal scrolling after the stack (owner, 2026-11-29): the cards stack while the list is in
+          view and release with it, and the next section follows in the normal flow. The earlier
+          ::after spacer (cancelled by a negative margin, plus a --hold) that kept the stack pinned
+          while the next section rose over it is removed.
         */}
         {/*
           Hold (2026-11-16 frame rule): the spacer grows by --hold while its negative margin does not,

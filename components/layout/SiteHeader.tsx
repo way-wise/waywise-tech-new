@@ -238,7 +238,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
               <div className="pointer-events-auto relative h-16 xl:h-20" {...pointerProps}>
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-0 rounded-[14px] border border-[#e7e0d5] transition-[background-color,box-shadow] duration-[350ms] ease-in-out motion-reduce:transition-none ${
+                  className={`absolute inset-0 z-[6] rounded-[14px] border border-[#e7e0d5] transition-[background-color,box-shadow] duration-[350ms] ease-in-out motion-reduce:transition-none ${
                     open || openMenu
                       ? "bg-white shadow-[0_10px_24px_-14px_rgb(13_29_68/0.28)]"
                       : compact
@@ -249,7 +249,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
                 <div className="relative flex h-full items-center justify-between gap-4 pr-2 pl-4 md:pl-5 xl:px-8">
                   <Link
                     href="/"
-                    className="relative block h-9 w-[171px] shrink-0 xl:h-[42px] xl:w-[199px]"
+                    className="relative z-[7] block h-9 w-[171px] shrink-0 xl:h-[42px] xl:w-[199px]"
                   >
                     <AssetImage
                       src={assets.logo}
@@ -268,7 +268,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
                     gapClassName="min-[1440px]:gap-[18px]"
                   />
 
-                  <div className="hidden items-center gap-3 xl:flex min-[1440px]:gap-[17px]">
+                  <div className="relative z-[7] hidden items-center gap-3 xl:flex min-[1440px]:gap-[17px]">
                     <ProfileCard size="small" />
                     <ButtonLink
                       href="#"
@@ -310,7 +310,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
           >
             <div
               aria-hidden="true"
-              className={`absolute inset-0 transition-[translate,background-color,box-shadow,backdrop-filter] duration-[350ms] ease-in-out motion-reduce:transition-none ${
+              className={`absolute inset-0 z-[6] transition-[translate,background-color,box-shadow,backdrop-filter] duration-[350ms] ease-in-out motion-reduce:transition-none ${
                 compact
                   ? `-translate-y-1 shadow-[0_1px_8px_rgba(35,31,32,0.06)] xl:-translate-y-[5px] ${open || openMenu ? "bg-white" : "bg-white/92 backdrop-blur-sm"}`
                   : "bg-white"
@@ -324,7 +324,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
               <div className="mx-auto flex h-full w-full max-w-[1600px] items-center justify-between gap-4 px-5 md:px-8 xl:px-5">
                 <Link
                   href="/"
-                  className="relative block h-10 w-[190px] shrink-0 min-[1440px]:h-[50px] min-[1440px]:w-[237px]"
+                  className="relative z-[7] block h-10 w-[190px] shrink-0 min-[1440px]:h-[50px] min-[1440px]:w-[237px]"
                 >
                   <AssetImage
                     src={assets.logo}
@@ -342,7 +342,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
                   compact={compact}
                 />
 
-                <div className="hidden items-center gap-3 xl:flex min-[1440px]:gap-6">
+                <div className="relative z-[7] hidden items-center gap-3 xl:flex min-[1440px]:gap-6">
                   <ProfileCard />
                   <ButtonLink
                     href="#"
