@@ -133,7 +133,7 @@ export const homeOurWork: OurWorkContent = {
       client: {
         name: "Valeriya Zhilko",
         role: "Owner | Medical Equipment & Software Business",
-        photo: { src: assets.workClient1, width: 84, height: 84 },
+        photo: { src: assets.clientValeriyaZhilko, width: 1254, height: 1254 },
       },
     },
     {
@@ -155,7 +155,7 @@ export const homeOurWork: OurWorkContent = {
       client: {
         name: "Lupe Gomez",
         role: "Owner | Calgrove Equipment Rentals",
-        photo: { src: assets.workClient2, width: 84, height: 84 },
+        photo: { src: assets.clientLupeGomez, width: 581, height: 581 },
       },
     },
     {
@@ -180,7 +180,7 @@ export const homeOurWork: OurWorkContent = {
       client: {
         name: "Roger Doumanian",
         role: "Attorney",
-        photo: { src: assets.workClient3, width: 84, height: 84 },
+        photo: { src: assets.clientRogerDoumanian, width: 612, height: 581 },
       },
     },
     {
@@ -203,7 +203,7 @@ export const homeOurWork: OurWorkContent = {
       client: {
         name: "Jean-Paul & Nikki Kinsella",
         role: "Founders | Doctors for Accidents",
-        photo: { src: assets.workClient4, width: 84, height: 84 },
+        photo: { src: assets.clientKinsella, width: 4095, height: 4096 },
       },
     },
     {
@@ -228,7 +228,7 @@ export const homeOurWork: OurWorkContent = {
       client: {
         name: "Michael D. Finley",
         role: "Family Law & Divorce Attorney",
-        photo: { src: assets.workClient5, width: 84, height: 84 },
+        photo: { src: assets.clientMichaelFinley, width: 726, height: 756 },
       },
     },
     {
@@ -251,7 +251,7 @@ export const homeOurWork: OurWorkContent = {
       client: {
         name: "David H. Chung",
         role: "Bankruptcy Attorney",
-        photo: { src: assets.workClient1, width: 84, height: 84 },
+        photo: { src: assets.clientDavidChung, width: 1169, height: 1078 },
       },
     },
     {
@@ -274,7 +274,7 @@ export const homeOurWork: OurWorkContent = {
       client: {
         name: "Motaz Gerges",
         role: "Personal Injury Attorney",
-        photo: { src: assets.workClient2, width: 84, height: 84 },
+        photo: { src: assets.clientMotazGerges, width: 1254, height: 1254 },
       },
     },
   ],
@@ -482,9 +482,9 @@ export const homeClientTestimonials = {
       location: "Santa Clarita, California",
       rating: 5,
       image: {
-        src: assets.workClient1,
-        width: 84,
-        height: 84,
+        src: assets.clientKinsella,
+        width: 4095,
+        height: 4096,
         alt: "Portrait of Jean-Paul & Nikki Kinsella",
       },
     },
@@ -498,9 +498,9 @@ export const homeClientTestimonials = {
       location: "Los Angeles County, California",
       rating: 5,
       image: {
-        src: assets.workClient2,
-        width: 84,
-        height: 84,
+        src: assets.clientMotazGerges,
+        width: 1254,
+        height: 1254,
         alt: "Portrait of Motaz Gerges",
       },
     },
@@ -514,9 +514,9 @@ export const homeClientTestimonials = {
       location: "Burbank, CA",
       rating: 5,
       image: {
-        src: assets.workClient3,
-        width: 84,
-        height: 84,
+        src: assets.clientDavidChung,
+        width: 1169,
+        height: 1078,
         alt: "Portrait of David H. Chung",
       },
     },
@@ -530,9 +530,9 @@ export const homeClientTestimonials = {
       location: "Newhall, CA",
       rating: 5,
       image: {
-        src: assets.workClient4,
-        width: 84,
-        height: 84,
+        src: assets.clientValeriyaZhilko,
+        width: 1254,
+        height: 1254,
         alt: "Portrait of Valeriya Zhilko",
       },
     },
@@ -546,9 +546,9 @@ export const homeClientTestimonials = {
       location: "San Fernando, California",
       rating: 5,
       image: {
-        src: assets.workClient5,
-        width: 84,
-        height: 84,
+        src: assets.clientLupeGomez,
+        width: 581,
+        height: 581,
         alt: "Portrait of Lupe Gomez",
       },
     },
