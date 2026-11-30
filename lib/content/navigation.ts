@@ -1,3 +1,4 @@
+import { assets } from "@/lib/assets";
 import { footerIndustries } from "./industries";
 import { services } from "./services";
 
@@ -32,7 +33,19 @@ export type NavMenu = {
   links: NavLink[];
   extra?: NavLink[];
   action: NavLink;
+  /** Replaces the navy brand card with a titled list of people (the Our Work menu). */
+  people?: NavPeopleCard;
 };
+
+/** A person in the Our Work menu's "Our Portfolios" card: photo, name and a link to their portfolio. */
+export type NavPerson = {
+  name: string;
+  label: string;
+  href: string;
+  image: { src: string; width: number; height: number; alt: string };
+};
+
+export type NavPeopleCard = { title: string; people: NavPerson[] };
 
 export type NavItem = NavLink & {
   menu?: NavMenu;
@@ -74,6 +87,59 @@ export const industriesMenu: NavMenu = {
   action: { label: "View All Industries", href: "/industries" },
 };
 
+/**
+ * The Our Work dropdown (owner's reference, 2026-11-30): eight service links in two columns, read
+ * top to bottom (left column first), beside an "Our Portfolios" card. The portfolios are
+ * the owner's external sites (owner, 2026-11-30) and open in a new tab.. The button is
+ * "View All Works" and goes to /our-work (owner, 2026-11-30; the design read "View All Industries").
+ */
+export const ourWorkMenu: NavMenu = {
+  title: "Our Works",
+  // Service names, as listed by the owner (2026-11-30; read top to bottom, left column first).
+  // No destinations yet: "#" until the owner supplies them (2026-11-30).
+  links: [
+    "UI/UX Design",
+    "Custom Software Development",
+    "Digital Marketing & SEO",
+    "DevOps & Automation",
+    "AI & ML Development",
+    "Custom Blockchain Development",
+    "Mobile App Development",
+    "Web Design & Development",
+  ].map((label) => ({ label, href: "#" })),
+  action: { label: "View All Works", href: "/our-work" },
+  people: {
+    title: "Our Portfolios",
+    people: [
+      {
+        name: "Firoz B.",
+        label: "View Portfolio",
+        href: "https://firoz.waywisetech.com/",
+        image: { src: assets.navPortfolioFiroz, width: 133, height: 158, alt: "" },
+      },
+      {
+        name: "Fiona B.",
+        label: "View Portfolio",
+        href: "https://fiona.waywisetech.com/",
+        image: { src: assets.ctaCfo, width: 682, height: 682, alt: "" },
+      },
+    ],
+  },
+};
+
+/**
+ * The Contact dropdown (owner, 2026-11-30): the two cards of the Contact page's "Send Us a Message /
+ * Our Offices" section, by their anchors (`id`s on the cards in ContactForm.tsx).
+ */
+export const contactMenu: NavMenu = {
+  title: "Contact",
+  links: [
+    { label: "Our Offices", href: "/contact#our-offices" },
+    { label: "Send Us a Message", href: "/contact#send-message" },
+  ],
+  action: { label: "Contact Us", href: "/contact" },
+};
+
 /** The About Us page. The Footer looks this link up too, so the destination lives in one place. */
 export const aboutUsLink: NavLink = { label: "About Us", href: "/about" };
 
@@ -112,8 +178,8 @@ export const primaryNav: NavItem[] = [
   { label: "Company", href: "/about", menu: companyMenu },
   { label: "Services", href: "/services", menu: servicesMenu },
   { label: "Industries", href: "/industries", menu: industriesMenu },
-  { label: "Our Work", href: "/our-work",},
-  { label: "Contact", href: "/contact" },
+  { label: "Our Work", href: "/our-work", menu: ourWorkMenu },
+  { label: "Contact", href: "/contact", menu: contactMenu },
 ];
 
 /** The Footer's three link columns, each ending in its action link (the same lists as the dropdowns). */

@@ -13,6 +13,7 @@ import {
   type PointerEvent,
   type Ref,
 } from "react";
+import { AssetImage } from "@/components/ui/AssetImage";
 import { navBrandCard, type NavItem, type NavMenu } from "@/lib/content/navigation";
 
 /** Delay before a hover-opened dropdown closes, so the pointer can cross small gaps. */
@@ -396,15 +397,18 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
   // Three links or fewer (Company) sit side by side on one row, each column as wide as its label,
   // equally spaced; a two-column list would run them down one column beside an empty one.
   const singleRow = !rich && menu.links.length <= 3;
-  const columns = rich ? 3 : singleRow ? menu.links.length : menu.links.length <= 5 ? 2 : 3;
+  // Four to eight links run down two columns (Industries, Our Work), filled top to bottom.
+  const columns = rich ? 3 : singleRow ? menu.links.length : menu.links.length <= 8 ? 2 : 3;
+  const rows = Math.ceil(menu.links.length / columns);
+  // Fixed classes (no inline style), so the server and client render the same markup.
+  const rowClass = ({ 2: "grid-rows-2", 3: "grid-rows-3", 4: "grid-rows-4" } as Record<number, string>)[rows] ?? "";
   const list = rich
     ? "grid-cols-3"
     : singleRow
       ? "grid-flow-col auto-cols-max self-center"
       : columns === 2
-      ? `grid-flow-col grid-cols-[repeat(2,clamp(290px,15.6vw,300px))] ${
-          menu.links.length > 2 ? "grid-rows-3" : ""
-        }`
+      ? // 330px from 1920 fits the longest label ("Home Technicians & Repair Vendors") on one line.
+        `grid-flow-col grid-cols-[repeat(2,clamp(290px,17.2vw,330px))] ${menu.links.length > 2 ? rowClass : ""}`
       : "grid-cols-[repeat(3,minmax(152px,max-content))]";
   // The brand card is as tall as its own text. Beside a list taller than the card (Services,
   // Industries) it starts with the first row of links; beside a short list (Company) it runs from
@@ -462,7 +466,8 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
               const current = isCurrent(link.href);
               return (
                 <li
-                  key={link.label}
+                  // Label + position: a menu may repeat a label (Our Work).
+                  key={`${link.label}-${index}`}
                   // Links rise in one after another as the sheet opens.
                   style={{ transitionDelay: isOpen ? `${80 + index * 30}ms` : "0ms" }}
                   className={`transition-[opacity,translate] duration-500 motion-reduce:transition-none ${settle} ${
@@ -504,22 +509,70 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
             })}
           </ul>
 
-          {/*
-            The brand card: the Footer's own introduction; two CSS glows echo the Footer's light
-            beams. Placed per menu (see cardPlace).
-          */}
-          <div
-            className={`relative isolate col-start-2 flex flex-col gap-3 overflow-hidden rounded-2xl bg-navy px-6 py-[22px] text-white ${cardPlace}`}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute -inset-[40%] -z-10 bg-[radial-gradient(40%_35%_at_85%_15%,rgb(64_196_255/0.22),transparent_70%),radial-gradient(45%_40%_at_10%_100%,rgb(255_184_77/0.14),transparent_70%)]"
-            />
-            <p className="text-[15px] leading-[1.5] text-white/86">{navBrandCard.intro}</p>
-            <p className="text-[12px] leading-4 tracking-[0.16em] text-white/50 uppercase">
-              {navBrandCard.regions}
-            </p>
-          </div>
+          {menu.people ? (
+            /*
+              The Our Work menu's "Our Portfolios" card (owner's reference, 2026-11-30): a navy card
+              with its title and one white row per person (round photo, name, "View Portfolio", an
+              arrow), each a link. Placed like the brand card (see cardPlace).
+            */
+            <div className={`col-start-2 flex flex-col gap-3 rounded-2xl bg-navy p-4 text-white ${cardPlace}`}>
+              <p className="px-1 pt-1 text-[clamp(20px,1.15vw,22px)] leading-7 font-semibold">{menu.people.title}</p>
+              <ul className="flex flex-col gap-3">
+                {menu.people.people.map((person) => (
+                  <li key={person.name}>
+                    <Link
+                      href={person.href}
+                      onClick={onNavigate}
+                      // External portfolio sites open in a new tab, like the Footer's social links.
+                      {...(person.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group/person flex items-center gap-3.5 rounded-xl bg-white py-2.5 pr-4 pl-3 text-ink outline-none transition-colors duration-200 hover:bg-[#fbf3f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-sand">
+                        <AssetImage src={person.image.src} alt={person.image.alt} sizes="48px" className="object-cover object-top" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[18px] leading-6 font-semibold transition-colors duration-200 group-hover/person:text-brand">
+                          {person.name}
+                        </span>
+                        <span className="block text-[15px] leading-5 text-ink-muted">{person.label}</span>
+                      </span>
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        className="size-4 shrink-0 transition-[translate,color] duration-200 group-hover/person:translate-x-0.5 group-hover/person:-translate-y-0.5 group-hover/person:text-brand motion-reduce:transition-none"
+                      >
+                        <path d="M4 12 12 4M5.5 4H12v6.5" />
+                      </svg>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <>
+            {/*
+              The brand card: the Footer's own introduction; two CSS glows echo the Footer's light
+              beams. Placed per menu (see cardPlace).
+            */}
+            <div
+              className={`relative isolate col-start-2 flex flex-col gap-3 overflow-hidden rounded-2xl bg-navy px-6 py-[22px] text-white ${cardPlace}`}
+            >
+              <span
+                aria-hidden="true"
+                className="absolute -inset-[40%] -z-10 bg-[radial-gradient(40%_35%_at_85%_15%,rgb(64_196_255/0.22),transparent_70%),radial-gradient(45%_40%_at_10%_100%,rgb(255_184_77/0.14),transparent_70%)]"
+              />
+              <p className="text-[15px] leading-[1.5] text-white/86">{navBrandCard.intro}</p>
+              <p className="text-[12px] leading-4 tracking-[0.16em] text-white/50 uppercase">
+                {navBrandCard.regions}
+              </p>
+            </div>
+            </>
+          )}
         </div>
 
         {/* The action bar: extra links on the left, the menu's action on the right. */}
@@ -626,8 +679,8 @@ export function MobileNavItem({ item, onNavigate }: { item: NavItem; onNavigate:
           <div className="mt-1 mb-3 rounded-2xl border border-ink/[0.07] bg-[linear-gradient(160deg,#f8f3ee,#fdf3f2)] p-1.5">
             <ul>
               {/* Main links then extras: the Footer column's full list, in its order. */}
-              {[...item.menu.links, ...(item.menu.extra ?? [])].map((link) => (
-                <li key={link.label}>
+              {[...item.menu.links, ...(item.menu.extra ?? [])].map((link, index) => (
+                <li key={`${link.label}-${index}`}>
                   <Link
                     href={link.href}
                     onClick={onNavigate}

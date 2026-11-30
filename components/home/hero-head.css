@@ -1,29 +1,39 @@
 /*
-  The AI head in the Homepage Hero (Hero.tsx, owner 2026-11-29): the owner's cut-out of the head,
-  laid exactly over the head in hero-ai.png, sways and nods gently. It pivots at the bottom of the
-  neck, so its base stays joined to the body in the photo underneath and never shows a gap.
-  Off with reduced motion (the photo's own head shows, identical).
+  The AI head in the Homepage Hero (Hero.tsx, owner 2026-11-30): the owner's cut-out of the head,
+  floating over the headless city background (hero-ai-background.png). It rises and sinks gently
+  with a slight tilt, and its glow breathes with it. Nothing behind it is a copy of the head, so it
+  can move freely. It sits a little below the floor line and its neck fades out, so no cut edge
+  shows at the top of the float. Still with reduced motion.
 */
+.hero-head {
+  filter: drop-shadow(0 0 18px rgb(255 120 40 / 0.28));
+}
+
+/*
+  The neck fades out over its last 22%, so its cut edge never shows while the head floats up. The
+  mask is on the image, not on .hero-head: a mask there would also clip the glow to the box.
+*/
+.hero-head img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-head {
-    transform-origin: 50% 100%;
-    animation: hero-head 7s ease-in-out infinite;
-    will-change: transform;
+    transform-origin: 50% 60%;
+    animation: hero-head-float 6s ease-in-out infinite;
+    will-change: transform, filter;
   }
 }
 
-@keyframes hero-head {
+@keyframes hero-head-float {
   0%,
   100% {
-    transform: rotate(0deg) scale(1);
-  }
-  25% {
-    transform: rotate(-1.6deg) scale(1.012);
+    transform: translateY(0) rotate(0deg);
+    filter: drop-shadow(0 0 18px rgb(255 120 40 / 0.28));
   }
   50% {
-    transform: rotate(0.4deg) scale(1.006);
-  }
-  75% {
-    transform: rotate(1.3deg) scale(1.012);
+    transform: translateY(-4.5%) rotate(-1.2deg);
+    filter: drop-shadow(0 0 28px rgb(255 120 40 / 0.45));
   }
 }
