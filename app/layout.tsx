@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
 import { SCROLL_EFFECTS } from "@/components/motion/scrollEffects";
+import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-effects={SCROLL_EFFECTS ? "" : undefined}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <ScrollToTopButton />
+      </body>
     </html>
   );
 }
