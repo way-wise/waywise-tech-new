@@ -93,6 +93,29 @@ export function LegalPolicyPage({ policy }: { policy: LegalPolicyContent }) {
                           ))}
                         </ul>
                       )}
+                      {section.afterBullets?.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                      {section.subsections?.map((sub) => (
+                        <div key={sub.title} className="mt-5 space-y-3">
+                          <h3 className="text-[19px] leading-snug font-semibold text-navy lg:text-[clamp(18px,1.2vw,22px)]">
+                            {sub.title}
+                          </h3>
+                          {sub.paragraphs.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                          ))}
+                          {sub.bullets && (
+                            <ul className="list-disc space-y-2 pl-5">
+                              {sub.bullets.map((bullet) => (
+                                <li key={bullet}>{bullet}</li>
+                              ))}
+                            </ul>
+                          )}
+                          {sub.afterBullets?.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                          ))}
+                        </div>
+                      ))}
                     </div>
                   </section>
                 ))}
