@@ -163,7 +163,7 @@ export const servicesHero = {
   heading: { first: "Smart Digital Solutions", accent: "for Your Business" },
   description:
     "We help businesses design, build, and grow with modern technology. Explore our services and find the right solution for your business.",
-  primaryAction: { label: "Start Your Project", href: "#" },
-  secondaryAction: { label: "Explore Our Services", href: "#" },
+  primaryAction: { label: "Start Your Project", href: "/contact#contact-form" },
+  secondaryAction: { label: "Explore Our Services", href: "#all-services" },
   features: ["Custom Solutions", "Experienced Team", "Modern Technology"],
 };

@@ -33,7 +33,9 @@ const statIcons: Record<StatIcon, ReactNode> = {
       <path d="M8.5 8h3M8.5 11.5h3M8.5 15h3M16.5 14h0M16.5 17h0" />
     </>
   ),
-  star: <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" />,
+  star: (
+    <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" />
+  ),
   growth: (
     <>
       <path d="M3.5 3.5v17h17" />
@@ -238,7 +240,8 @@ export function ClientTestimonials() {
               tone="navy"
               className="mt-3"
             >
-              {heading.first} <span className="text-brand">{heading.accent}</span>
+              {heading.first}{" "}
+              <span className="text-brand">{heading.accent}</span>
             </SectionHeading>
             <p className="mx-auto mt-3 max-w-2xl text-[18px] leading-[1.45] text-ink-muted lg:text-[clamp(17px,1.146vw,22px)]">
               {description}
@@ -246,141 +249,144 @@ export function ClientTestimonials() {
           </div>
 
           <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-center lg:gap-12 xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-14">
-            <div style={revealOrder(1)} className="ww-rise">
-            <QuoteMark />
-            <h3 className="mt-5 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-navy lg:text-[clamp(22px,1.667vw,32px)]">
-              {intro.heading}
-            </h3>
-            <p className="mt-3 text-[16px] leading-[1.45] text-ink-muted lg:text-[clamp(16px,1.042vw,20px)]">
-              {intro.subtext}
-            </p>
-            <div className="mt-6 flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Previous testimonial"
-                onClick={() => step(-1)}
-                className="flex size-10 items-center justify-center rounded-lg border border-black/10 bg-white text-ink transition hover:border-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                <ArrowIcon direction="prev" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next testimonial"
-                onClick={() => step(1)}
-                className="flex size-10 items-center justify-center rounded-lg bg-brand text-white transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
-                <ArrowIcon direction="next" />
-              </button>
-            </div>
-          </div>
-
-          <div
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Client testimonials"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocusCapture={() => setIsPaused(true)}
-            onBlurCapture={() => setIsPaused(false)}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={finishDrag}
-            onPointerCancel={finishDrag}
-            style={revealOrder(2)}
-            className="ww-rise cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing"
-          >
             <div
-              style={trackStyle}
-              className={`flex [--cols:1] [--gap:20px] md:[--cols:2] lg:[--cols:3] lg:[--gap:24px] gap-(--gap) ${
-                isDragging
-                  ? "transition-none"
-                  : "transition-transform duration-500 ease-out"
-              }`}
+              style={revealOrder(1)}
+              className="ww-rise flex flex-col items-center text-center lg:items-start lg:text-left"
             >
-              {items.map((item) => (
-                <article
-                  key={item.id}
-                  className="flex w-[calc((100%-(var(--cols)-1)*var(--gap))/var(--cols))] shrink-0 flex-col justify-between"
+              <QuoteMark />
+              <h3 className="mt-5 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-navy lg:text-[clamp(22px,1.667vw,32px)]">
+                {intro.heading}
+              </h3>
+              <p className="mt-3 text-[16px] leading-[1.45] text-ink-muted lg:text-[clamp(16px,1.042vw,20px)]">
+                {intro.subtext}
+              </p>
+              <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start">
+                <button
+                  type="button"
+                  aria-label="Previous testimonial"
+                  onClick={() => step(-1)}
+                  className="flex size-10 items-center justify-center rounded-lg border border-black/10 bg-white text-ink transition hover:border-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
-                  <div className="flex-1 rounded-[10px] border border-black/6 bg-white p-6 shadow-[0_2px_10px_rgba(13,29,68,0.04)] transition-colors duration-300 ease-out hover:border-brand sm:p-7">
-                    <StarRating rating={item.rating} />
-                    <h4 className="mt-4 text-[20px] leading-6.5 font-semibold text-navy">
-                      {item.headline}
-                    </h4>
-                    <blockquote className="mt-2.5 text-[16px] leading-5.5 tracking-wide text-ink-muted lg:text-[clamp(15px,0.885vw,17px)]">
-                      {item.quote}
-                    </blockquote>
-                  </div>
+                  <ArrowIcon direction="prev" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next testimonial"
+                  onClick={() => step(1)}
+                  className="flex size-10 items-center justify-center rounded-lg bg-brand text-white transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  <ArrowIcon direction="next" />
+                </button>
+              </div>
+            </div>
 
-                  <div className="mt-4 flex items-center gap-3.5">
-                    <div className="relative size-12 shrink-0 overflow-hidden rounded-md bg-white">
-                      <AssetImage
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        sizes="48px"
-                        className="pointer-events-none object-cover"
-                      />
+            <div
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Client testimonials"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocusCapture={() => setIsPaused(true)}
+              onBlurCapture={() => setIsPaused(false)}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={finishDrag}
+              onPointerCancel={finishDrag}
+              style={revealOrder(2)}
+              className="ww-rise cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing"
+            >
+              <div
+                style={trackStyle}
+                className={`flex [--cols:1] [--gap:20px] md:[--cols:2] lg:[--cols:3] lg:[--gap:24px] gap-(--gap) ${
+                  isDragging
+                    ? "transition-none"
+                    : "transition-transform duration-500 ease-out"
+                }`}
+              >
+                {items.map((item) => (
+                  <article
+                    key={item.id}
+                    className="flex w-[calc((100%-(var(--cols)-1)*var(--gap))/var(--cols))] shrink-0 flex-col justify-between"
+                  >
+                    <div className="flex-1 rounded-[10px] border border-black/6 bg-white p-6 shadow-[0_2px_10px_rgba(13,29,68,0.04)] transition-colors duration-300 ease-out hover:border-brand sm:p-7">
+                      <StarRating rating={item.rating} />
+                      <h4 className="mt-4 text-[20px] leading-6.5 font-semibold text-navy">
+                        {item.headline}
+                      </h4>
+                      <blockquote className="mt-2.5 text-[16px] leading-5.5 tracking-wide text-ink-muted lg:text-[clamp(15px,0.885vw,17px)]">
+                        {item.quote}
+                      </blockquote>
                     </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-[16px] font-semibold text-navy">
-                        {item.name}
-                      </p>
-                      <p className="truncate text-[14px] text-steel">
-                        {item.role}
-                      </p>
-                      <p className="truncate text-[14px] text-ink-muted">
-                        {item.location}
-                      </p>
+
+                    <div className="mt-4 flex items-center gap-3.5">
+                      <div className="relative size-12 shrink-0 overflow-hidden rounded-md bg-white">
+                        <AssetImage
+                          src={item.image.src}
+                          alt={item.image.alt}
+                          sizes="48px"
+                          className="pointer-events-none object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-[16px] font-semibold text-navy">
+                          {item.name}
+                        </p>
+                        <p className="truncate text-[14px] text-steel">
+                          {item.role}
+                        </p>
+                        <p className="truncate text-[14px] text-ink-muted">
+                          {item.location}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
-        <ul
-          style={revealOrder(3)}
-          className="ww-rise mt-10 grid gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0"
-        >
-          {stats.map((stat, statIndex) => (
-            <li
-              key={stat.label}
-              className={`flex items-center gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(110px,7.813vw,150px)] ${statPadding[statIndex] ?? "lg:pl-8"} ${
-                statIndex > 0
-                  ? "lg:relative lg:before:absolute lg:before:top-1/2 lg:before:left-0 lg:before:h-[60%] lg:before:w-0.5 lg:before:-translate-x-1/2 lg:before:-translate-y-1/2 lg:before:bg-[#e7e0d5]"
-                  : ""
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#faeddc] text-brand lg:size-[clamp(52px,3.75vw,72px)]"
+          <ul
+            style={revealOrder(3)}
+            className="ww-rise mt-10 grid gap-10  sm:gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0"
+          >
+            {stats.map((stat, statIndex) => (
+              <li
+                key={stat.label}
+                className={`flex flex-col items-center text-center sm:flex-row sm:text-left gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(110px,7.813vw,150px)] ${statPadding[statIndex] ?? "lg:pl-8"} ${
+                  statIndex > 0
+                    ? "lg:relative lg:before:absolute lg:before:top-1/2 lg:before:left-0 lg:before:h-[60%] lg:before:w-0.5 lg:before:-translate-x-1/2 lg:before:-translate-y-1/2 lg:before:bg-[#e7e0d5]"
+                    : ""
+                }`}
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="size-8 lg:size-[clamp(28px,1.875vw,36px)]"
+                <span
+                  aria-hidden="true"
+                  className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#faeddc] text-brand lg:size-[clamp(52px,3.75vw,72px)]"
                 >
-                  {statIcons[stat.icon]}
-                </svg>
-              </span>
-              <span className="min-w-0">
-                <RollingNumber
-                  value={stat.value}
-                  className="block text-[36px] leading-[1.1] font-semibold text-navy lg:text-[clamp(32px,2.5vw,48px)] lg:leading-[0.85]"
-                />
-                <span className="mt-1 block text-[17px] leading-6 text-ink-muted lg:mt-[clamp(8px,0.833vw,16px)] lg:text-[clamp(15px,1.146vw,22px)]">
-                  {stat.label}
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-8 lg:size-[clamp(28px,1.875vw,36px)]"
+                  >
+                    {statIcons[stat.icon]}
+                  </svg>
                 </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Container>
+                <span className="min-w-0">
+                  <RollingNumber
+                    value={stat.value}
+                    className="block text-[36px] leading-[1.1] font-semibold text-navy lg:text-[clamp(32px,2.5vw,48px)] lg:leading-[0.85]"
+                  />
+                  <span className="mt-1 block text-[17px] leading-6 text-ink-muted lg:mt-[clamp(8px,0.833vw,16px)] lg:text-[clamp(15px,1.146vw,22px)]">
+                    {stat.label}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Container>
       </Reveal>
     </section>
   );

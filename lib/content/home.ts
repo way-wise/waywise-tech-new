@@ -22,8 +22,8 @@ export const homeHero = {
   },
   description:
     "We design and develop custom software, high-performance websites, mobile apps and AI-powered digital solutions that accelerate business growth.",
-  primaryAction: { label: "Explore Our Work", href: "#" },
-  secondaryAction: { label: "Discuss Your Project", href: "#" },
+  primaryAction: { label: "Explore Our Work", href: "#our-work" },
+  secondaryAction: { label: "Discuss Your Project", href: "/contact#contact-form" },
   /** In reading order: the first four make the first row, the last two the second (Hero.tsx). */
   features: [
     "Web Development",

@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { usePathname } from "next/navigation";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -12,7 +20,13 @@ import { ProfileCard } from "./ProfileCard";
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d={open ? "m6 6 12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"}
         stroke="currentColor"
@@ -40,7 +54,11 @@ type SiteHeaderProps = {
   variant?: "bar" | "floating";
 };
 
-export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderProps) {
+export function SiteHeader({
+  showBanner = true,
+  variant = "bar",
+}: SiteHeaderProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   // The open desktop dropdown's label. The bar turns solid while one is open.
@@ -57,6 +75,21 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
   const autoHide = useRef<number | undefined>(undefined);
   // A mouse resting on the bar (or its open sheet) is about to use it: the timer does not hide it then.
   const pointerInside = useRef(false);
+  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    setOpenMenu(null);
+    if (pathname === "/") {
+      event.preventDefault();
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      if (window.location.hash) {
+        window.history.pushState(null, "", "/");
+      }
+    }
+  };
+
   const stopAutoHide = useCallback(() => {
     window.clearTimeout(autoHide.current);
     autoHide.current = undefined;
@@ -67,7 +100,12 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
       autoHide.current = undefined;
       // Checked when it fires, so a timer can never act on a state that changed after it started.
       // Keyboard focus inside the bar keeps it on screen through CSS (has-[:focus-visible]) even so.
-      if (window.scrollY > TOP_ZONE && !menuOpen.current && !pointerInside.current) setHidden(true);
+      if (
+        window.scrollY > TOP_ZONE &&
+        !menuOpen.current &&
+        !pointerInside.current
+      )
+        setHidden(true);
     }, AUTO_HIDE_MS);
   }, []);
   useEffect(() => {
@@ -108,7 +146,9 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
   // Compact starts once the banner has scrolled away, which is when the bar actually sticks.
   useEffect(() => {
     if (!banner.current) return;
-    const observer = new IntersectionObserver(([entry]) => setCompact(!entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) =>
+      setCompact(!entry.isIntersecting),
+    );
     observer.observe(banner.current);
     return () => observer.disconnect();
   }, []);
@@ -180,7 +220,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
       aria-controls="mobile-menu"
       onClick={() => setOpen((value) => !value)}
       // relative z-[7]: above the bar's background layer (z-6), like the logo and the nav.
-      className="relative z-[7] flex size-11 items-center justify-center rounded-lg text-ink focus-visible:outline-2 focus-visible:outline-ink xl:hidden"
+      className="relative z-7 flex size-11 items-center justify-center rounded-lg text-ink focus-visible:outline-2 focus-visible:outline-ink xl:hidden"
     >
       <MenuIcon open={open} />
     </button>
@@ -190,17 +230,27 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
     <nav
       aria-label="Mobile"
       className={`flex flex-col gap-4 overflow-y-auto px-5 py-5 ${
-        floating ? "max-h-[calc(100dvh-6rem)] md:px-6" : "max-h-[calc(100dvh-5rem)] md:px-8"
+        floating
+          ? "max-h-[calc(100dvh-6rem)] md:px-6"
+          : "max-h-[calc(100dvh-5rem)] md:px-8"
       }`}
     >
       <ul>
         {primaryNav.map((item) => (
-          <MobileNavItem key={item.label} item={item} onNavigate={() => setOpen(false)} />
+          <MobileNavItem
+            key={item.label}
+            item={item}
+            onNavigate={() => setOpen(false)}
+          />
         ))}
       </ul>
       <div className="flex flex-col gap-3 sm:flex-row">
         <ProfileCard showThumbnail={false} />
-        <ButtonLink href="#" onClick={() => setOpen(false)} className={cta}>
+        <ButtonLink
+          href="/contact#contact-form"
+          onClick={() => setOpen(false)}
+          className={cta}
+        >
           Start a Project
         </ButtonLink>
       </div>
@@ -233,13 +283,16 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
           */
           <div
             data-nav-hidden={concealed || undefined}
-            className={`pointer-events-none sticky top-0 z-30 -mb-[76px] h-[76px] xl:-mb-[100px] xl:h-[100px] ${hideClass}`}
+            className={`pointer-events-none sticky top-0 z-30 -mb-19 h-19 xl:-mb-25 xl:h-25 ${hideClass}`}
           >
             <div className="mx-auto h-full w-full max-w-[1600px] px-3 pt-3 sm:px-5 md:px-8 xl:px-5 xl:pt-5">
-              <div className="pointer-events-auto relative h-16 xl:h-20" {...pointerProps}>
+              <div
+                className="pointer-events-auto relative h-16 xl:h-20"
+                {...pointerProps}
+              >
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-0 z-[6] rounded-[14px] border border-[#e7e0d5] transition-[background-color,box-shadow] duration-[350ms] ease-in-out motion-reduce:transition-none ${
+                  className={`absolute inset-0 z-6 rounded-[14px] border border-[#e7e0d5] transition-[background-color,box-shadow] duration-350 ease-in-out motion-reduce:transition-none ${
                     open || openMenu
                       ? "bg-white shadow-[0_10px_24px_-14px_rgb(13_29_68/0.28)]"
                       : compact
@@ -250,7 +303,8 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
                 <div className="relative flex h-full items-center justify-between gap-4 pr-2 pl-4 md:pl-5 xl:px-8">
                   <Link
                     href="/"
-                    className="relative z-[7] block h-9 w-[171px] shrink-0 xl:h-[42px] xl:w-[199px]"
+                    onClick={handleLogoClick}
+                    className="relative z-7 block h-9 w-42.75 shrink-0 xl:h-10.5 xl:w-49.75"
                   >
                     <AssetImage
                       src={assets.logo}
@@ -269,11 +323,11 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
                     gapClassName="min-[1440px]:gap-[18px]"
                   />
 
-                  <div className="relative z-[7] hidden items-center gap-3 xl:flex min-[1440px]:gap-[17px]">
+                  <div className="relative z-7 hidden items-center gap-3 xl:flex min-[1440px]:gap-4.25">
                     <ProfileCard size="small" />
                     <ButtonLink
-                      href="#"
-                      className="h-12 px-5 text-[17.5px] leading-[21px] min-[1440px]:w-[159px] min-[1440px]:px-0"
+                      href="/contact#contact-form"
+                      className="h-12 px-5 text-[17.5px] leading-5.25 min-[1440px]:w-39.75 min-[1440px]:px-0"
                     >
                       Start a Project
                     </ButtonLink>
@@ -318,13 +372,19 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
               } ${
                 // While a desktop menu is open the bar gets its own edge (a warm hairline and a soft
                 // shadow), so it reads as a separate layer above the floating dropdown sheet.
-                openMenu ? "xl:shadow-[0_1px_0_#e3dbd2,0_10px_24px_-14px_rgb(13_29_68/0.28)]" : ""
+                openMenu
+                  ? "xl:shadow-[0_1px_0_#e3dbd2,0_10px_24px_-14px_rgb(13_29_68/0.28)]"
+                  : ""
               }`}
             />
-            <div className="pointer-events-auto relative h-full" {...pointerProps}>
+            <div
+              className="pointer-events-auto relative h-full"
+              {...pointerProps}
+            >
               <div className="mx-auto flex h-full w-full max-w-[1600px] items-center justify-between gap-4 px-5 md:px-8 xl:px-5">
                 <Link
                   href="/"
+                  onClick={handleLogoClick}
                   className="relative z-[7] block h-10 w-[190px] shrink-0 min-[1440px]:h-[50px] min-[1440px]:w-[237px]"
                 >
                   <AssetImage
@@ -346,7 +406,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
                 <div className="relative z-[7] hidden items-center gap-3 xl:flex min-[1440px]:gap-6">
                   <ProfileCard />
                   <ButtonLink
-                    href="#"
+                    href="/contact#contact-form"
                     className="h-[59px] w-[165px] text-[20px] leading-[23px] min-[1440px]:w-[191px]"
                   >
                     Start a Project

@@ -347,8 +347,8 @@ export const industriesHero = {
   heading: { first: "We Design for", accent: "Every Industry" },
   description:
     "We create modern and user-friendly designs for different types of businesses. No matter your industry, we design digital experiences that fit your goals and help you grow.",
-  primaryAction: { label: "Discuss Your Project", href: "#" },
-  secondaryAction: { label: "Explore Our Work", href: "#" },
+  primaryAction: { label: "Discuss Your Project", href: "/contact#contact-form" },
+  secondaryAction: { label: "Explore Our Work", href: "/our-work" },
   features: ["Web Development", "Mobile Apps", "UI/UX Design", "AI & Automation"],
   /** Alt text for each Hero image, by the image it describes. */
   imageAlts: {

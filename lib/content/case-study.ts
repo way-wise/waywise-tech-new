@@ -16,7 +16,7 @@ export const caseStudyHero = {
   },
   description:
     "We create intuitive, user-focused designs that turn ideas into beautiful digital products and make every interaction simple and engaging.",
-  primaryAction: { label: "Visit Live Website", href: "#" },
+  primaryAction: { label: "Explore Our Work", href: "/our-work#portfolio-projects" },
   secondaryAction: { label: "Discuss a Similar Project", href: "/contact" },
   image: {
     src: assets.caseStudyHero,

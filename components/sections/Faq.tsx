@@ -69,7 +69,7 @@ function FaqItem({
   column of full-width rows (all eight questions; the first six fill the 942 frame), 75px above and
   76px below at 1920, an 18px eyebrow and a 53.5px heading.
 */
-export function Faq() {
+export function Faq({ showAction = true }: { showAction?: boolean } = {}) {
   // Single-open accordion (owner, 2026-11-23): opening a question closes the one that was open;
   // clicking the open question again closes it. null = all closed.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -106,13 +106,15 @@ export function Faq() {
             <p className="text-[18px] leading-[1.45] tracking-[0.036em] text-[#0d1d44] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)] lg:leading-[1.5]">
               {servicesFaq.description}
             </p>
-            <ButtonLink
-              href={servicesFaq.action.href}
-              variant="secondary"
-              className="mt-6 h-[60px] border-[#a49e9b]! px-7 text-[20px] hover:border-ink! lg:min-w-[161px]"
-            >
-              <StaggerText text={servicesFaq.action.label} />
-            </ButtonLink>
+            {showAction && (
+              <ButtonLink
+                href={servicesFaq.action.href}
+                variant="secondary"
+                className="mt-6 h-[60px] border-[#a49e9b]! px-7 text-[20px] hover:border-ink! lg:min-w-[161px]"
+              >
+                <StaggerText text={servicesFaq.action.label} />
+              </ButtonLink>
+            )}
           </div>
         </Reveal>
 

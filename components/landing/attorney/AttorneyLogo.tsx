@@ -19,7 +19,7 @@ import logo from "@/assets/landing/shared/logo.webp";
 const AttorneyLogo = ({ className }: { className?: string }) => {
   return (
     <Link
-      href="/attorney"
+      href="/"
       className={cn("inline-flex shrink-0 items-center", className)}
       aria-label="Way Wise Tech"
     >
