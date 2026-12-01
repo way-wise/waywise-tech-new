@@ -145,10 +145,9 @@ export const serviceOurWork: OurWorkContent = {
   action: undefined,
 };
 
-/** The same section on /services (owner, 2026-11-29), with a "View All Projects" button to /our-work. */
+/** The Our Work section on /services only. */
 export const servicesPageOurWork: OurWorkContent = {
-  ...serviceOurWork,
-  action: { label: "View All Projects", href: "/our-work" },
+  ...homeOurWork,
 };
 
 /** Recent Projects, identical on every Service Details page (owner decision). */

@@ -595,7 +595,7 @@ export const industryShowcase: IndustryShowcaseItem[] = [
     ],
   },
   {
-    title: "Doctor, Dentist & Healthcare Professionals",
+    title: "Healthcare",
     theme: "navy",
     description:
       "Build professional websites, simplify appointments and improve patient experiences.",
@@ -765,7 +765,7 @@ export const industryShowcase: IndustryShowcaseItem[] = [
     ],
   },
   {
-    title: "Plumbers, Electricians, Technicians & Other Repair Vendor",
+    title: "Home Technicians & Repair Vendors",
     theme: "olive",
     description:
       "Build digital tools that attract local customers, increase bookings, and support your growth.",
@@ -937,7 +937,7 @@ export const industryShowcase: IndustryShowcaseItem[] = [
     ],
   },
   {
-    title: "Restaurant & Food Brands",
+    title: "Restaurants & Hospitality",
     theme: "rust",
     description:
       "Reach more diners, increase online orders, and build a stronger restaurant brand.",
@@ -1112,11 +1112,11 @@ export const industryShowcase: IndustryShowcaseItem[] = [
   },
   {
     // A word joiner after the hyphen keeps "E-Commerce" on one line, as drawn.
-    title: "Retail Shop & E-Commerce Businesses",
+    title: "Retail & eCommerce",
     theme: "maroon",
     // As drawn: this repeats the Restaurant description ("diners", "food brand"); to confirm.
     description:
-      "eCommerce websites and digital tools that simplify sales and enhance shopping experiences",
+      "eCommerce websites and digital tools that simplify sales and enhance shopping experiences.",
     image: {
       src: assets.industryEcommerceShowcase,
       width: 457,
