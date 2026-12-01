@@ -87,14 +87,16 @@ export const industryPhases = [
     phase: "PHASE 1",
     name: "Practice Launch",
     price: "$950-$2950",
-    description: "Build your legal brand and establish a trusted and reliable online presence.",
+    description:
+      "Build your legal brand and establish a trusted and reliable online presence.",
     row: "Brand Identity",
   },
   {
     phase: "PHASE 2",
     name: "Client Management Platform",
     price: "$2975 – $6700",
-    description: "Improve client communication and create a modern legal experience.",
+    description:
+      "Improve client communication and create a modern legal experience.",
     row: "Client Experience",
   },
   {
@@ -204,7 +206,10 @@ export const industriesAtAGlance: IndustryAtAGlanceCard[] = [
       width: 75,
       height: 72,
       alt: "QR code: scan to explore our field service solutions",
-      caption: { title: "Scan to explore", text: "Our Field Service Solutions" },
+      caption: {
+        title: "Scan to explore",
+        text: "Our Field Service Solutions",
+      },
     },
     action: { label: "Contact for Price", href: "/contact#contact-form" },
     fade: "118 128 58",
@@ -262,8 +267,10 @@ export const industriesTrustSection = {
   eyebrow: "Why Businesses Choose Us",
   /** The first line is navy; the second is the red `accent`. */
   heading: { first: "A Trusted Partner", accent: "Across Industries" },
-  description: "We understand different business needs and deliver designs that create real value.",
-  imageAlt: "Phone, laptop and tablet on stone blocks, each showing a property website design",
+  description:
+    "We understand different business needs and deliver designs that create real value.",
+  imageAlt:
+    "Phone, laptop and tablet on stone blocks, each showing a property website design",
 };
 
 /** Icons drawn for the Industries page trust stats. */
@@ -273,7 +280,11 @@ export type IndustryStatIcon = "users" | "building" | "star" | "growth";
  * The Industries page "A Trusted Partner Across Industries" stats, exactly as in the design
  * (Trust Section.png). The figures are the design's own and still need the owner's confirmation.
  */
-export const industryStats: { value: string; label: string; icon: IndustryStatIcon }[] = [
+export const industryStats: {
+  value: string;
+  label: string;
+  icon: IndustryStatIcon;
+}[] = [
   { value: "117+", label: "Businesses Served", icon: "users" },
   { value: "6+", label: "Industries", icon: "building" },
   { value: "98%", label: "Client Satisfaction", icon: "star" },
@@ -288,7 +299,11 @@ export const industryStats: { value: string; label: string; icon: IndustryStatIc
 export const industrySolutionsSection = {
   eyebrow: "Industry Solutions",
   /** The first line is navy; the second line is `second` in navy, then the red `accent`. */
-  heading: { first: "Complete Digital Solutions", second: "for", accent: "Your Industry" },
+  heading: {
+    first: "Complete Digital Solutions",
+    second: "for",
+    accent: "Your Industry",
+  },
   description:
     "From website design to custom software, we provide everything you need to grow your business online.",
 };
@@ -301,7 +316,8 @@ export const industrySolutions = [
   {
     number: "01",
     title: "Website Design & Development",
-    description: "Modern, responsive and user-friendly websites tailored for your industry and business goals",
+    description:
+      "Modern, responsive and user-friendly websites tailored for your industry and business goals",
     tags: ["Business Websites", "Landing Page", "Custom Development"],
     image: assets.industrySolutionWeb,
     alt: "Laptop on a blue stand showing the Aria Home online store with featured products",
@@ -310,7 +326,8 @@ export const industrySolutions = [
   {
     number: "02",
     title: "Mobile App Development",
-    description: "Powerful and easy-to-use mobile apps for iOS and Android to help you reach more customers.",
+    description:
+      "Powerful and easy-to-use mobile apps for iOS and Android to help you reach more customers.",
     tags: ["Business Websites", "Cross-Platform", "Custom Features"],
     image: assets.industrySolutionMobile,
     alt: "Hand holding a phone showing the QuickFix home services app",
@@ -319,7 +336,8 @@ export const industrySolutions = [
   {
     number: "03",
     title: "Custom Software Development",
-    description: "Scalable and secure software solutions to streamline your operations and improve efficiency.",
+    description:
+      "Scalable and secure software solutions to streamline your operations and improve efficiency.",
     tags: ["Web Applications", "SaaS Platforms", "Business Automation"],
     image: assets.industrySolutionSoftware,
     alt: "Laptop showing a dark analytics dashboard with revenue figures and a sales chart",
@@ -328,7 +346,8 @@ export const industrySolutions = [
   {
     number: "04",
     title: "UI/UX & Product Design",
-    description: "Beautiful and user-friendly designs that improve customer experience and engagement.",
+    description:
+      "Beautiful and user-friendly designs that improve customer experience and engagement.",
     tags: ["UI/UX Design", "Wireframes", "Prototypes"],
     image: assets.industrySolutionDesign,
     alt: "Laptop showing the Noodle Lab restaurant website with a ramen bowl and menu",
@@ -347,9 +366,17 @@ export const industriesHero = {
   heading: { first: "We Design for", accent: "Every Industry" },
   description:
     "We create modern and user-friendly designs for different types of businesses. No matter your industry, we design digital experiences that fit your goals and help you grow.",
-  primaryAction: { label: "Discuss Your Project", href: "/contact#contact-form" },
+  primaryAction: {
+    label: "Discuss Your Project",
+    href: "/contact#contact-form",
+  },
   secondaryAction: { label: "Explore Our Work", href: "/our-work" },
-  features: ["Web Development", "Mobile Apps", "UI/UX Design", "AI & Automation"],
+  features: [
+    "Web Design & Development",
+    "Mobile Apps",
+    "UI/UX Design",
+    "AI & Automation",
+  ],
   /** Alt text for each Hero image, by the image it describes. */
   imageAlts: {
     background: "Soft beige background with golden light streaks",
@@ -357,7 +384,8 @@ export const industriesHero = {
       "Technician repairing a washing machine in a laundry room while a smiling homeowner watches",
     law: "Gavel and scales of justice on a desk while two lawyers shake hands",
     dental: "Dentist in a mask examining a smiling patient in a dental chair",
-    restaurant: "Waiter serving diners in a bright restaurant with tall windows",
+    restaurant:
+      "Waiter serving diners in a bright restaurant with tall windows",
   },
 };
 
@@ -380,7 +408,12 @@ export type IndustryPhaseCard = {
 };
 
 /** Colour theme of an industry's phase cards (the colours are set in IndustryShowcase.tsx). */
-export type IndustryShowcaseTheme = "gold" | "navy" | "olive" | "rust" | "maroon";
+export type IndustryShowcaseTheme =
+  | "gold"
+  | "navy"
+  | "olive"
+  | "rust"
+  | "maroon";
 
 export type IndustryShowcaseItem = {
   title: string;
@@ -401,7 +434,8 @@ export const industryShowcase: IndustryShowcaseItem[] = [
   {
     title: "Law Firms & Legal",
     theme: "gold",
-    description: "Secure websites and digital tools that help law firms build trust and attract clients.",
+    description:
+      "Secure websites and digital tools that help law firms build trust and attract clients.",
     image: {
       src: assets.industryAttorney,
       width: 457,
@@ -420,7 +454,8 @@ export const industryShowcase: IndustryShowcaseItem[] = [
       {
         phase: "Phase 1",
         title: "Practice Launch",
-        description: "A professional, bar-compliant online presence that turns searches into consultations.",
+        description:
+          "A professional, bar-compliant online presence that turns searches into consultations.",
         icon: "monitor",
         features: [
           {
@@ -464,7 +499,8 @@ export const industryShowcase: IndustryShowcaseItem[] = [
       {
         phase: "Phase 2",
         title: "Client Engagement Platform",
-        description: "Never miss a lead again. Capture, book, and onboard clients 24/7 without adding staff.",
+        description:
+          "Never miss a lead again. Capture, book, and onboard clients 24/7 without adding staff.",
         icon: "users",
         features: [
           {
@@ -494,13 +530,13 @@ export const industryShowcase: IndustryShowcaseItem[] = [
           },
           {
             title: "Grow Your Practice",
-            points: [
-              "Automatic Lead Follow-Up",
-              "Lead Source Tracking",
-            ],
+            points: ["Automatic Lead Follow-Up", "Lead Source Tracking"],
           },
         ],
-        note: { label: "FREE", text: "60 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "60 days of support + staff training session",
+        },
       },
       {
         phase: "Phase 3",
@@ -551,14 +587,18 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "90 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "90 days of support + staff training session",
+        },
       },
     ],
   },
   {
     title: "Doctor, Dentist & Healthcare Professionals",
     theme: "navy",
-    description: "Build professional websites, simplify appointments and improve patient experiences.",
+    description:
+      "Build professional websites, simplify appointments and improve patient experiences.",
     image: {
       src: assets.industryDoctorShowcase,
       width: 457,
@@ -661,7 +701,10 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "60 days of support + front-desk training session" },
+        note: {
+          label: "FREE",
+          text: "60 days of support + front-desk training session",
+        },
       },
       {
         phase: "Phase 3",
@@ -714,14 +757,18 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "90 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "90 days of support + staff training session",
+        },
       },
     ],
   },
   {
     title: "Plumbers, Electricians, Technicians & Other Repair Vendor",
     theme: "olive",
-    description: "Build digital tools that attract local customers, increase bookings, and support your growth.",
+    description:
+      "Build digital tools that attract local customers, increase bookings, and support your growth.",
     image: {
       src: assets.industryPlumberShowcase,
       width: 457,
@@ -733,14 +780,18 @@ export const industryShowcase: IndustryShowcaseItem[] = [
       width: 75,
       height: 72,
       alt: "QR code: scan to explore our field service solutions",
-      caption: { title: "Scan to explore", text: "Our Field Service Solutions" },
+      caption: {
+        title: "Scan to explore",
+        text: "Our Field Service Solutions",
+      },
     },
     action: { label: "Contact for Price", href: "/contact" },
     phases: [
       {
         phase: "Phase 1",
         title: "Business Launch",
-        description: 'A professional brand and website that turns "near me" searches into phone calls.',
+        description:
+          'A professional brand and website that turns "near me" searches into phone calls.',
         icon: "monitor",
         features: [
           {
@@ -823,7 +874,10 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "60 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "60 days of support + staff training session",
+        },
       },
       {
         phase: "Phase 3",
@@ -875,14 +929,18 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "90 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "90 days of support + staff training session",
+        },
       },
     ],
   },
   {
     title: "Restaurant & Food Brands",
     theme: "rust",
-    description: "Reach more diners, increase online orders, and build a stronger restaurant brand.",
+    description:
+      "Reach more diners, increase online orders, and build a stronger restaurant brand.",
     image: {
       src: assets.industryRestaurant,
       width: 457,
@@ -988,7 +1046,10 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "60 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "60 days of support + staff training session",
+        },
       },
       {
         phase: "Phase 3",
@@ -1042,7 +1103,10 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "90 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "90 days of support + staff training session",
+        },
       },
     ],
   },
@@ -1051,7 +1115,8 @@ export const industryShowcase: IndustryShowcaseItem[] = [
     title: "Retail Shop & E-Commerce Businesses",
     theme: "maroon",
     // As drawn: this repeats the Restaurant description ("diners", "food brand"); to confirm.
-    description: "eCommerce websites and digital tools that simplify sales and enhance shopping experiences",
+    description:
+      "eCommerce websites and digital tools that simplify sales and enhance shopping experiences",
     image: {
       src: assets.industryEcommerceShowcase,
       width: 457,
@@ -1076,7 +1141,11 @@ export const industryShowcase: IndustryShowcaseItem[] = [
         features: [
           {
             title: "Brand & Identity",
-            points: ["Logo & Brand Guide", "Social Media & Promo Graphics", "Business Cards, Signs & Packaging Design"],
+            points: [
+              "Logo & Brand Guide",
+              "Social Media & Promo Graphics",
+              "Business Cards, Signs & Packaging Design",
+            ],
           },
           {
             title: "Store Website",
@@ -1093,11 +1162,18 @@ export const industryShowcase: IndustryShowcaseItem[] = [
           },
           {
             title: "Local SEO & Lead Generation",
-            points: ["Local SEO & Google Business Profile Setup", "Contact & Product Inquiry Forms", "Social Profile Setup"],
+            points: [
+              "Local SEO & Google Business Profile Setup",
+              "Contact & Product Inquiry Forms",
+              "Social Profile Setup",
+            ],
           },
           {
             title: "Hosting & Security",
-            points: ["Domain, Hosting & Email (First Year)", "SSL & Daily Backups"],
+            points: [
+              "Domain, Hosting & Email (First Year)",
+              "SSL & Daily Backups",
+            ],
           },
         ],
         note: { label: "FREE", text: "30 days of post-launch support" },
@@ -1129,7 +1205,11 @@ export const industryShowcase: IndustryShowcaseItem[] = [
           },
           {
             title: "Sales & Marketing",
-            points: ["Discount Codes & Promotional Campaigns", "Abandoned Cart Emails & SMS", "Google Shopping Listings"],
+            points: [
+              "Discount Codes & Promotional Campaigns",
+              "Abandoned Cart Emails & SMS",
+              "Google Shopping Listings",
+            ],
           },
           {
             title: "Customer Retention & Growth",
@@ -1140,7 +1220,10 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "60 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "60 days of support + staff training session",
+        },
       },
       {
         phase: "Phase 3",
@@ -1169,7 +1252,11 @@ export const industryShowcase: IndustryShowcaseItem[] = [
           },
           {
             title: "Team & Store Management",
-            points: ["Multi-Store Management", "User Roles & Permissions", "Staff Portal & Multi-User Access"],
+            points: [
+              "Multi-Store Management",
+              "User Roles & Permissions",
+              "Staff Portal & Multi-User Access",
+            ],
           },
           {
             title: "Reports & Analytics",
@@ -1188,7 +1275,10 @@ export const industryShowcase: IndustryShowcaseItem[] = [
             ],
           },
         ],
-        note: { label: "FREE", text: "90 days of support + staff training session" },
+        note: {
+          label: "FREE",
+          text: "90 days of support + staff training session",
+        },
       },
     ],
   },

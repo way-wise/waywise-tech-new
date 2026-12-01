@@ -45,7 +45,7 @@ const headingTypography = {
 const serviceLinks = [
   { label: "UI/UX & Product Design", href: "/services" },
   { label: "Custom Software Development", href: "/services" },
-  { label: "Web Development", href: "/services" },
+  { label: "Web Design Development", href: "/services" },
   { label: "Mobile App Development", href: "/services" },
   { label: "AI, Data & Automation", href: "/services" },
   { label: "Branding & Digital Growth", href: "/services" },
@@ -163,7 +163,8 @@ const RestaurantFooter = () => {
                 className="inline-flex shrink-0 items-center"
                 aria-label="Way Wise Tech"
               >
-                <Image unoptimized
+                <Image
+                  unoptimized
                   src={LOGO}
                   alt="Way Wise Tech"
                   width={LOGO_WIDTH}
@@ -190,7 +191,12 @@ const RestaurantFooter = () => {
                     >
                       {/* currentColor so the mark follows the link's hover colour — a
                           hardcoded stroke would stay put while the border moved. */}
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                      >
                         <path
                           d={path}
                           stroke="currentColor"

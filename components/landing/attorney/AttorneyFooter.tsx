@@ -35,7 +35,7 @@ const headingTypography = {
 const serviceLinks = [
   { label: "UI/UX & Product Design", href: "/services" },
   { label: "Custom Software Development", href: "/services" },
-  { label: "Web Development", href: "/services" },
+  { label: "Web Design & Development", href: "/services" },
   { label: "Mobile App Development", href: "/services" },
   { label: "AI, Data & Automation", href: "/services" },
   { label: "Branding & Digital Growth", href: "/services" },

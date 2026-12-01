@@ -530,7 +530,7 @@ export const customSoftwareDevelopment: ServiceDetails = {
 */
 export const webDevelopment: ServiceDetails = {
   slug: "web-development",
-  title: "Web Development",
+  title: "Web Design & Development",
   metaDescription:
     "We design fast, responsive websites that build trust, improve user experiences, and turn visitors into valuable online business leads.",
   hero: {
@@ -1216,8 +1216,7 @@ export const brandingDigitalGrowth: ServiceDetails = {
       {
         number: "06",
         title: "Campaign Execution & Digital Promotion",
-        description:
-          "Launch SEO, paid ads, social media, and email campaigns.",
+        description: "Launch SEO, paid ads, social media, and email campaigns.",
         icon: "documentation",
       },
       {
