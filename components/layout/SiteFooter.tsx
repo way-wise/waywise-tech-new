@@ -5,10 +5,9 @@ import { revealOrder } from "@/components/motion/revealOrder";
 import { StaggerText } from "@/components/motion/StaggerText";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { assets } from "@/lib/assets";
-import { footerIndustries } from "@/lib/content/industries";
 import {
-  aboutUsLink,
   companyLinks,
+  industriesMenu,
   legalLinks,
   navBrandCard,
 } from "@/lib/content/navigation";
@@ -16,37 +15,30 @@ import { services } from "@/lib/content/services";
 import { FooterBackground } from "./FooterBackground";
 import { FooterSocialLinks } from "./FooterSocialLinks";
 
-/*
-  Destinations for column links that have a page: About Us and Insights so far (owner, 2026-11-11),
-  read from the Navbar's navigation data so each URL lives in one place. Every other link stays a
-  "#" placeholder until the owner provides or approves its destination.
-*/
-const insightsLink = companyLinks.find((link) => link.label === "Insights");
-const linkHrefs: Record<string, string> = {
-  [aboutUsLink.label]: aboutUsLink.href,
-  ...(insightsLink && { [insightsLink.label]: insightsLink.href }),
-};
-
-/*
-  Column labels come from the shared content lists, in their order. Only the labels are reused: each
-  link's destination still comes from `linkHrefs` above, so the Footer's links stay exactly as they
-  are (the Navbar data has more real routes, which the Footer does not use yet).
-*/
 const columns = [
   {
     title: "Services",
-    links: services.map((service) => service.title),
-    action: "View All Services",
+    links: services.map((service) => ({
+      label: service.title,
+      href: service.card?.href ?? "/services",
+    })),
+    action: { label: "View All Services", href: "/services" },
   },
   {
     title: "Industries",
-    links: footerIndustries,
-    action: "View All Industries",
+    links: industriesMenu.links.map((link) => ({
+      label: link.label,
+      href: link.href === "#" ? "/industries" : link.href,
+    })),
+    action: industriesMenu.action,
   },
   {
     title: "Company",
-    links: companyLinks.map((link) => link.label),
-    action: "Contact Us",
+    links: companyLinks.map((link) => ({
+      label: link.label,
+      href: link.href === "#" ? "/about" : link.href,
+    })),
+    action: { label: "Contact Us", href: "/contact" },
   },
 ];
 
@@ -96,7 +88,7 @@ export function SiteFooter() {
               className="ww-rise mt-[52px] max-w-[586px] rounded-lg border border-white/20 bg-white/10 px-[19px] pt-[19px] pb-[19px] backdrop-blur-sm"
             >
               <p className={`text-[16px] leading-5 ${textShadow}`}>Start a Conversation</p>
-              <ButtonLink href="#" className="mt-[13px] h-[49px] w-full text-[21px] font-medium!">
+              <ButtonLink href="/contact#contact-form" className="mt-[13px] h-[49px] w-full text-[21px] font-medium!">
                 <StaggerText text="Get in Touch" />
               </ButtonLink>
             </div>
@@ -117,21 +109,21 @@ export function SiteFooter() {
                 </h2>
                 <ul className="mt-[27px] space-y-3.5">
                   {column.links.map((link) => (
-                    <li key={link}>
+                    <li key={link.label}>
                       <Link
-                        href={linkHrefs[link] ?? "#"}
+                        href={link.href}
                         className={`inline-block text-[16px] leading-6 transition-opacity duration-200 hover:opacity-70 ${focusRing}`}
                       >
-                        {link}
+                        {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
                 <Link
-                  href="#"
+                  href={column.action.href}
                   className={`mt-[29px] inline-block text-[16px] leading-6 font-semibold transition-opacity duration-200 hover:opacity-70 ${focusRing}`}
                 >
-                  {column.action}
+                  {column.action.label}
                 </Link>
               </nav>
             ))}

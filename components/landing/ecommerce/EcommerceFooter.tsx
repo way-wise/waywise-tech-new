@@ -57,17 +57,17 @@ const serviceLinks = [
 const industryLinks = [
   { label: "Healthcare & Medical", href: "/doctor" },
   { label: "Legal & Professional Services", href: "/attorney" },
-  { label: "Real Estate & Construction", href: "#" },
-  { label: "Finance, Insurance & Accounting", href: "#" },
+  { label: "Real Estate & Construction", href: "/industries" },
+  { label: "Finance, Insurance & Accounting", href: "/industries" },
   { label: "Retail, E-commerce & Logistics", href: "/ecommerce" },
 ];
 
 const companyLinks = [
-  { label: "About Us", href: "/about-us" },
-  { label: "How We Work", href: "#" },
-  { label: "Our Team", href: "#" },
-  { label: "Global Delivery", href: "#" },
-  { label: "Careers", href: "#" },
+  { label: "About Us", href: "/about" },
+  { label: "How We Work", href: "/how-we-work" },
+  { label: "Our Team", href: "/about" },
+  { label: "Global Delivery", href: "/about" },
+  { label: "Careers", href: "/contact" },
   { label: "Insights", href: "/insights" },
   { label: "Our Work", href: "#our-work" },
 ];
