@@ -32,7 +32,7 @@ export function PortfolioHero() {
         <AssetImage
           src={assets.portfolioHero}
           alt={heroImageAlt}
-          sizes="100vw"
+          sizes="(min-width: 1024px) 100vw, 1px"
           priority
           className="object-cover"
         />

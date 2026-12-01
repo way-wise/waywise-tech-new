@@ -17,11 +17,11 @@ const { eyebrow, heading, description } = servicesSection;
 const s = {
   // pb 61.75px, not 62: the fractional heading lines (2 x 61.74px) and images (192.13px at the
   // 493.33px card width) would otherwise end the section at 942.2px, past the 942 frame.
-  frame:
-    "mx-auto w-full max-w-[1600px] px-12 py-12 md:px-8 md:py-16 xl:px-5",
+  frame: "mx-auto w-full max-w-[1600px] px-12 py-12 md:px-8 md:py-16 xl:px-5",
   // From lg: the default 942-frame padding, or the roomier padding the Homepage uses (owner, 2026-11-29).
   pad: "lg:pt-[59px] lg:pb-[61.75px]",
-  padRoomy: "lg:pt-[clamp(72px,5.208vw,100px)] lg:pb-[clamp(72px,5.208vw,100px)]",
+  padRoomy:
+    "lg:pt-[clamp(72px,5.208vw,100px)] lg:pb-[clamp(72px,5.208vw,100px)]",
   header:
     "grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0",
   heading:
@@ -54,14 +54,18 @@ export function Services({
   roomy = false,
 }: ServicesProps) {
   return (
-    <section aria-labelledby="services-heading" className="bg-[#eae2dd]">
+    <section
+      id="all-services"
+      aria-labelledby="services-heading"
+      className="bg-sand"
+    >
       <Reveal each>
         <div className={`${s.frame} ${roomy ? s.padRoomy : s.pad}`}>
           <div className={s.header}>
             <div className="ww-rise">
               <p className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[18px]">
                 <span
-                  className="h-[3px] w-[22px] shrink-0 bg-brand"
+                  className="h-0.75 w-5.5 shrink-0 bg-brand"
                   aria-hidden="true"
                 />
                 {eyebrow}
@@ -76,11 +80,15 @@ export function Services({
             </div>
 
             <div style={revealOrder(1)} className="ww-rise">
-              <p className="text-[18px] leading-[1.45] text-[#626262] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)]">
+              <p className="text-[18px] leading-[1.45] text-ink-muted max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)]">
                 {description}
               </p>
               {action ? (
-                <ButtonLink href={action.href} variant="outline" className={s.button}>
+                <ButtonLink
+                  href={action.href}
+                  variant="outline"
+                  className={s.button}
+                >
                   {action.label}
                 </ButtonLink>
               ) : null}
@@ -94,39 +102,39 @@ export function Services({
                 style={revealOrder(index % 4)}
                 className="ww-rise"
               >
-              <article
-                className={`relative flex h-full flex-col overflow-hidden ${s.card} shadow-[0_1px_1.5px_rgba(0,0,0,0.18)] transition-[translate,box-shadow] duration-300 ease-out focus-within:shadow-[0_8px_20px_rgba(35,31,32,0.1)] hover:shadow-[0_8px_20px_rgba(35,31,32,0.1)] motion-safe:focus-within:-translate-y-1 motion-safe:hover:-translate-y-1`}
-              >
-                <div className={`relative ${s.image}`}>
-                  <AssetImage
-                    src={service.image}
-                    alt={service.alt}
-                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                {/*
+                <article
+                  className={`relative flex h-full flex-col overflow-hidden ${s.card} shadow-[0_1px_1.5px_rgba(0,0,0,0.18)] transition-[translate,box-shadow] duration-300 ease-out focus-within:shadow-[0_8px_20px_rgba(35,31,32,0.1)] hover:shadow-[0_8px_20px_rgba(35,31,32,0.1)] motion-safe:focus-within:-translate-y-1 motion-safe:hover:-translate-y-1`}
+                >
+                  <div className={`relative ${s.image}`}>
+                    <AssetImage
+                      src={service.image}
+                      alt={service.alt}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  {/*
                   The white is on the body, not the card: a white card background behind the photo
                   bled through the anti-aliased rounded clip as a thin white rim at the top corners.
                 */}
-                <div className={`flex-1 bg-white ${s.body}`}>
-                  <h3 className={s.title}>
-                    {/*
+                  <div className={`flex-1 bg-white ${s.body}`}>
+                    <h3 className={s.title}>
+                      {/*
                       The title is the link; its ::after covers the whole card, so the card is
                       clickable while the article and its focus-within lift stay as they were.
                     */}
-                    <Link
-                      href={service.href}
-                      className={`outline-none after:absolute after:inset-0 ${s.link} after:outline-offset-[-3px] focus-visible:after:outline-2 focus-visible:after:outline-ink`}
-                    >
-                      {service.title}
-                    </Link>
-                  </h3>
-                  <p className={s.text}>{service.description}</p>
-                </div>
-              </article>
-            </li>
-          ))}
+                      <Link
+                        href={service.href}
+                        className={`outline-none after:absolute after:inset-0 ${s.link} after:outline-offset-[-3px] focus-visible:after:outline-2 focus-visible:after:outline-ink`}
+                      >
+                        {service.title}
+                      </Link>
+                    </h3>
+                    <p className={s.text}>{service.description}</p>
+                  </div>
+                </article>
+              </li>
+            ))}
           </ul>
         </div>
       </Reveal>

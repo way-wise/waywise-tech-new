@@ -8,13 +8,11 @@ import { serviceCards } from "@/lib/content/services";
  * until the owner confirms the copy.
  */
 export const contactHero = {
-  eyebrow: "Case Study",
+  eyebrow: "Contact Us",
   /** The first line is ink; the second is the red `accent`. */
   heading: { first: "Let’s Discuss Your", accent: "Next Project" },
   description:
     "Have a project idea or need expert advice? Our team is here to help. Get in touch and let's build something amazing together.",
-  primaryAction: { label: "Visit Live Website", href: "#" },
-  secondaryAction: { label: "Discuss a Similar Project", href: "#" },
   imageAlt:
     "Two business people in suits shaking hands over a desk with documents, a pen and a laptop, a city skyline behind",
 };

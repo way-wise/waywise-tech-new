@@ -134,7 +134,7 @@ const RestaurantNavbar = () => {
         <div className="w-full px-4">
           <div className="mx-auto flex w-full max-w-[1420px] items-center justify-between py-[22px]">
             <Link
-              href="/restaurant"
+              href="/"
               className="inline-flex shrink-0 items-center"
               aria-label="Way Wise Tech"
             >
@@ -221,7 +221,7 @@ const RestaurantNavbar = () => {
       >
         <div className="flex shrink-0 items-center justify-between border-b border-[#0F1A1A]/10 p-5">
           <Link
-            href="/restaurant"
+            href="/"
             onClick={() => setMobileOpen(false)}
             className="inline-flex shrink-0 items-center"
             aria-label="Way Wise Tech"

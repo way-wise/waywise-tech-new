@@ -155,7 +155,7 @@ const EcommerceFooter = () => {
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-14">
             <div className="max-w-[600px]">
               <Link
-                href="/ecommerce"
+                href="/"
                 className="inline-flex shrink-0 items-center"
                 aria-label="Way Wise Tech"
               >

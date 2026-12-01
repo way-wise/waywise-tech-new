@@ -32,6 +32,7 @@ export function WhyChoose({ eyebrow, heading, description, points, image }: WhyC
               src={image.src}
               alt={image.alt}
               sizes="(min-width: 1600px) 727px, (min-width: 1024px) 46vw, 520px"
+              priority
               className="object-contain lg:object-cover"
             />
           </div>

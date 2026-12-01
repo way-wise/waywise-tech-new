@@ -200,7 +200,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
       </ul>
       <div className="flex flex-col gap-3 sm:flex-row">
         <ProfileCard showThumbnail={false} />
-        <ButtonLink href="#" onClick={() => setOpen(false)} className={cta}>
+        <ButtonLink href="/contact#contact-form" onClick={() => setOpen(false)} className={cta}>
           Start a Project
         </ButtonLink>
       </div>
@@ -272,7 +272,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
                   <div className="relative z-[7] hidden items-center gap-3 xl:flex min-[1440px]:gap-[17px]">
                     <ProfileCard size="small" />
                     <ButtonLink
-                      href="#"
+                      href="/contact#contact-form"
                       className="h-12 px-5 text-[17.5px] leading-[21px] min-[1440px]:w-[159px] min-[1440px]:px-0"
                     >
                       Start a Project
@@ -346,7 +346,7 @@ export function SiteHeader({ showBanner = true, variant = "bar" }: SiteHeaderPro
                 <div className="relative z-[7] hidden items-center gap-3 xl:flex min-[1440px]:gap-6">
                   <ProfileCard />
                   <ButtonLink
-                    href="#"
+                    href="/contact#contact-form"
                     className="h-[59px] w-[165px] text-[20px] leading-[23px] min-[1440px]:w-[191px]"
                   >
                     Start a Project

@@ -46,7 +46,7 @@ export function InsightsHero() {
       {/* Homepage Hero standard: the Homepage grid and padding, with an empty 760/562 right column. */}
       <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecd8c1] max-lg:min-h-0">
         <div className="absolute inset-0 hidden lg:block">
-          <AssetImage src={image.src} alt={image.alt} sizes="100vw" priority className="object-cover" />
+          <AssetImage src={image.src} alt={image.alt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
         </div>
 
         {/* Below lg the text starts under the shared floating Navbar card, as on the Homepage Hero. */}

@@ -1,5 +1,10 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { industriesSection, industryCards, industryPhases, industryShowcase } from "@/lib/content/industries";
+import {
+  industriesSection,
+  industryCards,
+  industryPhases,
+  industryShowcase,
+} from "@/lib/content/industries";
 import { IndustryCarousel } from "./IndustryCarousel";
 import { IndustryShowcase } from "./IndustryShowcase";
 
@@ -28,7 +33,10 @@ const phaseStyles = [
   },
 ];
 
-const phases = industryPhases.map((phase, index) => ({ ...phase, ...phaseStyles[index] }));
+const phases = industryPhases.map((phase, index) => ({
+  ...phase,
+  ...phaseStyles[index],
+}));
 
 /*
   Layout per variant. "default" holds the original strings (/services, with the Phase cards).
@@ -61,12 +69,20 @@ type IndustriesProps = {
   variant?: keyof typeof layouts;
 };
 
-export function Industries({ cards = industryCards, variant = "default" }: IndustriesProps) {
+export function Industries({
+  cards = industryCards,
+  variant = "default",
+}: IndustriesProps) {
   const layout = layouts[variant];
   const headingBlock = (
-    <>
-      <p className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[18px]">
-        <span className="h-[3px] w-[22px] shrink-0 -translate-y-0.5 bg-brand" aria-hidden="true" />
+    <div className="contents">
+      <p
+        className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[18px]"
+      >
+        <span
+          className="h-0.75 w-5.5 shrink-0 -translate-y-0.5 bg-brand"
+          aria-hidden="true"
+        />
         {eyebrow}
       </p>
       <h2 id="industries-heading" className={layout.heading}>
@@ -74,11 +90,15 @@ export function Industries({ cards = industryCards, variant = "default" }: Indus
         <br />
         <span className="text-brand">{heading.accent}</span>
       </h2>
-    </>
+    </div>
   );
   const introText = <p className={layout.intro}>{intro}</p>;
   const actionLink = (
-    <ButtonLink href={action.href} variant="outline" className="h-[52px] px-4 text-[18px] sm:px-6 lg:text-[20px]">
+    <ButtonLink
+      href={action.href}
+      variant="outline"
+      className="h-13 px-4 text-[18px] sm:px-6 lg:text-[20px]"
+    >
       {action.label}
     </ButtonLink>
   );
@@ -88,38 +108,63 @@ export function Industries({ cards = industryCards, variant = "default" }: Indus
       {/* The redesign (2026-11-26, compact: Homepage and /services) replaces the card carousel with
           the industry showcase: an image card and three phase cards per industry. */}
       {variant === "compact" ? (
-        <IndustryShowcase industries={industryShowcase} heading={headingBlock} intro={introText} action={actionLink} />
+        <IndustryShowcase
+          industries={industryShowcase}
+          eyebrow={eyebrow}
+          heading={heading}
+          headingClassName={layout.heading}
+          intro={intro}
+          introClassName={layout.intro}
+          action={action}
+        />
       ) : (
-        <IndustryCarousel cards={cards} variant={variant} heading={headingBlock} intro={introText} action={actionLink} />
+        <IndustryCarousel
+          cards={cards}
+          variant={variant}
+          heading={headingBlock}
+          intro={introText}
+          action={actionLink}
+        />
       )}
 
       {/* The Phase pricing cards belong to the original design only; the redesign removes them. */}
       {variant === "default" && (
-        <div className="mx-auto mt-[27px] w-full max-w-[1600px] px-5 md:px-8 xl:px-5">
+        <div className="mx-auto mt-6.75 w-full max-w-[1600px] px-5 md:px-8 xl:px-5">
           <hr className="border-0 border-t border-[#adada6]" />
 
           <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {phases.map((phase) => (
-              <li key={phase.phase} className={`flex flex-col items-start rounded-2xl px-5 pt-4 pb-6 sm:px-[30px] lg:px-[clamp(20px,1.5625vw,30px)] ${phase.card}`}>
-                <p className={`text-[28px] leading-[1.25] font-semibold lg:text-[clamp(24px,1.667vw,32px)] ${phase.label}`}>
+              <li
+                key={phase.phase}
+                className={`flex flex-col items-start rounded-2xl px-5 pt-4 pb-6 sm:px-7.5 lg:px-[clamp(20px,1.5625vw,30px)] ${phase.card}`}
+              >
+                <p
+                  className={`text-[28px] leading-tight font-semibold lg:text-[clamp(24px,1.667vw,32px)] ${phase.label}`}
+                >
                   {phase.phase}
                 </p>
-                <h3 className="mt-[11px] text-[18px] leading-[1.25] font-bold lg:text-[20px]">
+                <h3 className="mt-2.75 text-[18px] leading-tight font-bold lg:text-[20px]">
                   {phase.name}
                 </h3>
                 <p
-                  className={`mt-5 inline-block rounded-lg px-[13px] py-[6px] text-[26px] leading-10 font-bold whitespace-nowrap sm:text-[28px] lg:text-[clamp(24px,1.667vw,32px)] ${phase.pill}`}
+                  className={`mt-5 inline-block rounded-lg px-3.25 py-1.5 text-[26px] leading-10 font-bold whitespace-nowrap sm:text-[28px] lg:text-[clamp(24px,1.667vw,32px)] ${phase.pill}`}
                 >
                   {phase.price}
                 </p>
-                <p className="mt-[21px] text-[17px] leading-[26px] lg:text-[18px]">
+                <p className="mt-5.25 text-[17px] leading-6.5 lg:text-[18px]">
                   {phase.description}
                 </p>
                 <div
-                  className={`mt-auto flex w-full items-center justify-between border-b pt-[30px] pb-[15px] text-[16px] leading-5 font-medium ${phase.rule}`}
+                  className={`mt-auto flex w-full items-center justify-between border-b pt-7.5 pb-3.75 text-[16px] leading-5 font-medium ${phase.rule}`}
                 >
                   {phase.row}
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
                     <path
                       d="m5.75 8 5.25 5 5.25-5"
                       stroke="currentColor"

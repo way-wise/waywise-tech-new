@@ -21,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${outfit.variable} h-full scroll-pt-27.5 antialiased`}
+      data-scroll-behavior="smooth"
       data-scroll-effects={SCROLL_EFFECTS ? "" : undefined}
       suppressHydrationWarning
     >

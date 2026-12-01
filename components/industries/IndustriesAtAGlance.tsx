@@ -44,7 +44,7 @@ const cardFade = (rgb: string) =>
  * Layout: header with View All Industries button + prev/next carousel controls, followed by a
  * 3 + 2 grid of industry cards that cycle on arrow click with an ease-in entrance.
  */
-export function IndustriesAtAGlance() {
+export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolean }) {
   const { eyebrow, heading, description, action } = industriesAtAGlanceSection;
   const [startIndex, setStartIndex] = useState(0);
   const [slideCount, setSlideCount] = useState(0);
@@ -91,19 +91,21 @@ export function IndustriesAtAGlance() {
                 {description}
               </p>
               <div className="mt-5 flex items-center justify-between gap-4">
-                <ButtonLink
-                  href={action.href}
-                  variant="outline"
-                  className="h-12 px-6 text-[17px]"
-                >
-                  {action.label}
-                </ButtonLink>
-                <div className="flex items-center gap-3">
+                {showAction && (
+                  <ButtonLink
+                    href={action.href}
+                    variant="outline"
+                    className="h-12 px-6 text-[17px]"
+                  >
+                    {action.label}
+                  </ButtonLink>
+                )}
+                <div className={`flex items-center gap-3 ${showAction ? "" : "w-full justify-center"}`}>
                   <button
                     type="button"
                     aria-label="Previous industry"
                     onClick={() => step(-1)}
-                    className="flex size-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    className="flex size-10 items-center justify-center rounded-lg border border-brand text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     <ArrowIcon direction="left" />
                   </button>
@@ -111,7 +113,7 @@ export function IndustriesAtAGlance() {
                     type="button"
                     aria-label="Next industry"
                     onClick={() => step(1)}
-                    className="flex size-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    className="flex size-10 items-center justify-center rounded-lg border border-brand text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     <ArrowIcon direction="right" />
                   </button>

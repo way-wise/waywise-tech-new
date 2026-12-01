@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AssetImage } from "@/components/ui/AssetImage";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/revealOrder";
@@ -33,8 +34,20 @@ function Check() {
       aria-hidden="true"
       className="size-[max(19px,calc(var(--u)*21))] shrink-0 text-[#067717]"
     >
-      <circle cx="10.5" cy="10.5" r="9.5" stroke="currentColor" strokeWidth="1.75" />
-      <path d="m6.5 10.8 2.8 2.8 5.2-5.6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      <circle
+        cx="10.5"
+        cy="10.5"
+        r="9.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
+      <path
+        d="m6.5 10.8 2.8 2.8 5.2-5.6"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -44,20 +57,28 @@ export function Footer() {
   const { cta, columns, copyright, teamRoles } = homeFooter;
 
   return (
-    <footer aria-labelledby="footer-cta-heading" className={`${unit} relative`}>
+    <footer
+      aria-labelledby="footer-cta-heading"
+      className={`${unit} relative z-10`}
+    >
       {/* The CTA band. From xl the artwork is framed as drawn (117.5% wide, left-aligned, its top
           20vw above the band); below xl it simply covers the band. */}
       <div className="relative overflow-hidden bg-[#f2e6d6]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 xl:inset-auto xl:-top-[20vw] xl:left-0 xl:aspect-[3840/2160] xl:w-[117.5%]"
+          className="absolute inset-0 xl:inset-auto xl:top-[-20vw] xl:left-0 xl:aspect-3840/2160 xl:w-[117.5%]"
         >
-          <AssetImage src={assets.ctaBackground} alt="" sizes="(min-width: 1280px) 118vw, 300vw" className="object-cover" />
+          <AssetImage
+            src={assets.ctaBackground}
+            alt=""
+            sizes="(min-width: 1280px) 118vw, 300vw"
+            className="object-cover"
+          />
         </div>
 
         <Reveal each>
           <Container className="relative grid gap-10 py-12 md:py-16 xl:grid-cols-[minmax(0,761fr)_minmax(0,799fr)] xl:gap-0 xl:pt-[calc(var(--u)*70)] xl:pb-[calc(var(--u)*59.5)]">
-            <div className="min-w-0 xl:-mt-[calc(var(--u)*2.4)]">
+            <div className="min-w-0 xl:mt-[calc(-2.4*var(--u))]">
               <h2
                 id="footer-cta-heading"
                 className="ww-rise text-[clamp(26px,7vw,36px)] leading-[1.11] font-semibold text-navy lg:text-[clamp(32px,2.1875vw,42px)]"
@@ -68,11 +89,14 @@ export function Footer() {
               </h2>
               <p
                 style={revealOrder(1)}
-                className="ww-rise mt-4 text-[18px] leading-[1.5] text-navy xl:mt-[calc(var(--u)*19)] xl:max-w-[calc(var(--u)*720)] xl:text-[max(17px,calc(var(--u)*22))] xl:tracking-[0.04em]"
+                className="ww-rise mt-4 text-[18px] leading-normal text-navy xl:mt-[calc(var(--u)*19)] xl:max-w-[calc(var(--u)*720)] xl:text-[max(17px,calc(var(--u)*22))] xl:tracking-[0.04em]"
               >
                 {description}
               </p>
-              <ul style={revealOrder(2)} className="ww-rise mt-4 xl:mt-[calc(var(--u)*11.4)]">
+              <ul
+                style={revealOrder(2)}
+                className="ww-rise mt-4 xl:mt-[calc(var(--u)*11.4)]"
+              >
                 {promises.map((promise) => (
                   <li
                     key={promise}
@@ -83,23 +107,25 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-              <Link
+              <ButtonLink
                 href={cta.href}
                 style={revealOrder(3)}
-                className="ww-rise mt-6 flex w-fit h-[max(56px,calc(var(--u)*72))] items-center justify-center rounded-[max(10px,calc(var(--u)*12))] bg-brand px-[max(20px,calc(var(--u)*24))] text-[max(16px,calc(var(--u)*20))] leading-none font-semibold text-white transition-colors duration-200 hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink xl:mt-[calc(var(--u)*15)]"
+                className="ww-rise mt-6 w-fit h-[max(56px,calc(var(--u)*72))] rounded-[max(10px,calc(var(--u)*12))] px-[max(20px,calc(var(--u)*24))] text-[max(16px,calc(var(--u)*20))] leading-none xl:mt-[calc(var(--u)*15)]"
               >
                 {cta.label}
-              </Link>
+              </ButtonLink>
             </div>
 
-            <ul className="grid grid-cols-3 gap-2 sm:gap-[17px] xl:gap-[calc(var(--u)*17)]">
+            <ul className="grid grid-cols-3 gap-2 self-start sm:gap-4.25 xl:gap-[calc(var(--u)*17)]">
               {team.map((person, index) => (
                 <li
                   key={person.name}
                   style={revealOrder(index + 2)}
-                  className="ww-rise self-start rounded-lg bg-white p-2 sm:p-4 xl:pt-[calc(var(--u)*16)] xl:pr-[calc(var(--u)*15)] xl:pb-[calc(var(--u)*15)] xl:pl-[calc(var(--u)*16)]"
+                  className="ww-rise rounded-lg bg-white p-2 sm:p-4 xl:pt-[calc(var(--u)*16)] xl:pr-[calc(var(--u)*15)] xl:pb-[calc(var(--u)*15)] xl:pl-[calc(var(--u)*16)]"
                 >
-                  <div className={`relative aspect-[224/219] overflow-hidden rounded-lg ${teamTiles[index]}`}>
+                  <div
+                    className={`relative aspect-224/219 overflow-hidden rounded-lg ${teamTiles[index]}`}
+                  >
                     <AssetImage
                       src={person.photo.src}
                       alt={person.name}
@@ -110,7 +136,7 @@ export function Footer() {
                   <p className="mt-3 text-[15px] leading-6 font-medium text-navy-muted sm:text-[20px] xl:mt-[calc(var(--u)*15)] xl:text-[max(18px,calc(var(--u)*21))] xl:leading-[calc(var(--u)*24)]">
                     {person.name}
                   </p>
-                  <p className="mt-0.5 text-[13px] leading-[22px] text-steel sm:text-[16px] xl:mt-[calc(var(--u)*2)] xl:leading-[calc(var(--u)*22)]">
+                  <p className="mt-0.5 text-[13px] leading-5.5 text-steel sm:text-[16px] xl:mt-[calc(var(--u)*2)] xl:leading-[calc(var(--u)*22)]">
                     {teamRoles[index] ?? person.role}
                   </p>
                 </li>
@@ -125,8 +151,16 @@ export function Footer() {
         <Container className="pt-12 pb-10 xl:pt-[calc(var(--u)*60.5)] xl:pb-[calc(var(--u)*43.15)]">
           <div className="grid gap-10 xl:grid-cols-[minmax(0,889fr)_minmax(0,671fr)] xl:gap-0">
             <div>
-              <Link href="/" className="relative block h-10 w-[190px] xl:h-[calc(var(--u)*40)] xl:w-[calc(var(--u)*190)]">
-                <AssetImage src={assets.footerLogo} alt="Way-Wise Tech" sizes="190px" className="object-contain object-left" />
+              <Link
+                href="/"
+                className="relative block h-10 w-47.5 xl:h-[calc(var(--u)*40)] xl:w-[calc(var(--u)*190)]"
+              >
+                <AssetImage
+                  src={assets.footerLogo}
+                  alt="Way-Wise Tech"
+                  sizes="190px"
+                  className="object-contain object-left"
+                />
               </Link>
               <p className="mt-6 max-w-[30em] text-[17px] leading-[1.3] xl:mt-[calc(var(--u)*30)] xl:max-w-[calc(var(--u)*460)] xl:text-[max(16px,calc(var(--u)*18))] xl:leading-[calc(var(--u)*22)]">
                 {navBrandCard.intro}
@@ -136,7 +170,10 @@ export function Footer() {
 
             <div className="grid gap-10 sm:grid-cols-[minmax(0,247fr)_minmax(0,312fr)_minmax(max-content,112fr)] sm:gap-x-6 xl:gap-x-0">
               {columns.map((column) => (
-                <nav key={column.title} aria-labelledby={`footer-col-${column.title}`}>
+                <nav
+                  key={column.title}
+                  aria-labelledby={`footer-col-${column.title}`}
+                >
                   <h3
                     id={`footer-col-${column.title}`}
                     className="text-[19px] leading-6 font-semibold xl:text-[max(18px,calc(var(--u)*20))] xl:leading-[calc(var(--u)*24)]"
@@ -148,7 +185,7 @@ export function Footer() {
                       <li key={link.label}>
                         <Link
                           href={link.href}
-                          className="block w-fit text-[17px] leading-[22px] transition-colors duration-200 hover:text-[#f5c98f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:text-[max(16px,calc(var(--u)*17.6))] xl:leading-[calc(var(--u)*22)]"
+                          className="block w-fit text-[17px] leading-5.5 transition-colors duration-200 hover:text-[#f5c98f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:text-[max(16px,calc(var(--u)*17.6))] xl:leading-[calc(var(--u)*22)]"
                         >
                           {link.label}
                         </Link>
@@ -157,7 +194,7 @@ export function Footer() {
                   </ul>
                   <Link
                     href={column.action.href}
-                    className="mt-5 block w-fit text-[17px] leading-[22px] font-semibold transition-colors duration-200 hover:text-[#f5c98f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:mt-[calc(var(--u)*21)] xl:text-[max(16px,calc(var(--u)*17.6))] xl:leading-[calc(var(--u)*22)]"
+                    className="mt-5 block w-fit text-[17px] leading-5.5 font-semibold transition-colors duration-200 hover:text-[#f5c98f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:mt-[calc(var(--u)*21)] xl:text-[max(16px,calc(var(--u)*17.6))] xl:leading-[calc(var(--u)*22)]"
                   >
                     {column.action.label}
                   </Link>
@@ -167,7 +204,7 @@ export function Footer() {
           </div>
 
           <div className="mt-10 border-t border-white/95 pt-5 xl:mt-[calc(var(--u)*40.5)] xl:pt-[calc(var(--u)*19.5)]">
-            <div className="flex flex-col gap-4 text-[16px] leading-[22px] text-[#f3f3f3] md:flex-row md:items-center md:justify-between xl:text-[max(15px,calc(var(--u)*17.6))] xl:leading-[calc(var(--u)*22)]">
+            <div className="flex flex-col gap-4 text-[16px] leading-5.5 text-[#f3f3f3] md:flex-row md:items-center md:justify-between xl:text-[max(15px,calc(var(--u)*17.6))] xl:leading-[calc(var(--u)*22)]">
               <p>{copyright}</p>
               {/*
                 The legal links (Cookie Policy, Terms of Service, Privacy Policy) are hidden from the

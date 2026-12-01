@@ -1,7 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import "./industry-showcase.css";
 import type {
@@ -175,12 +183,24 @@ function Chevron({ open }: { open: boolean }) {
       aria-hidden="true"
       className={`shrink-0 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
     >
-      <path d="m1 1 6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="m1 1 6 6 6-6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme }) {
+function PhaseCard({
+  phase,
+  theme,
+}: {
+  phase: IndustryPhaseCard;
+  theme: Theme;
+}) {
   const id = useId();
   // One row open at a time; null = all closed.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -190,7 +210,9 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
       data-phase-card
       className={`flex flex-col overflow-hidden rounded-t-[64px] rounded-b-[48px] border ${theme.card} xl:mt-[max(0px,calc((var(--img-h,0px)-var(--card-h,0px))/2))] xl:rounded-t-[clamp(56px,4.167vw,80px)] xl:rounded-b-[clamp(40px,2.917vw,56px)]`}
     >
-      <div className={`${theme.top} px-6 pt-6 pb-6 text-white xl:px-[clamp(18px,1.25vw,24px)] xl:pt-[clamp(20px,1.302vw,25px)] xl:pb-[clamp(18px,1.146vw,22px)]`}>
+      <div
+        className={`${theme.top} px-6 pt-6 pb-6 text-white xl:px-[clamp(18px,1.25vw,24px)] xl:pt-[clamp(20px,1.302vw,25px)] xl:pb-[clamp(18px,1.146vw,22px)]`}
+      >
         {/*
           Even spacing whatever the text length (owner, 2026-11-29): the header (icon, phase, title)
           takes the tallest header's height, so every description starts on one line, and each
@@ -198,70 +220,90 @@ function PhaseCard({ phase, theme }: { phase: IndustryPhaseCard; theme: Theme })
           above and below it instead of collecting at the bottom.
         */}
         <div className="md:min-h-(--head-h)">
-        <div data-head className="flex items-start justify-center gap-4">
-          <span className={`flex size-[60px] shrink-0 items-center justify-center rounded-full ${theme.icon} xl:size-[clamp(48px,3.125vw,60px)]`}>
-            <PhaseIcon name={phase.icon} />
-          </span>
-          <div className="min-w-0">
-            <h3 className="mt-0.5 text-[22px] leading-6 font-bold text-[#F7F4EC] uppercase xl:text-[clamp(18px,1.146vw,22px)]">{phase.phase}</h3>
-            <p className={`mt-2 text-[18px] leading-[1.28] font-semibold ${theme.title} xl:mt-[clamp(6px,0.417vw,8px)] xl:text-[clamp(15px,0.9375vw,18px)]`}>
-              {phase.title}
-            </p>
+          <div data-head className="flex items-start justify-center gap-4">
+            <span
+              className={`flex size-15 shrink-0 items-center justify-center rounded-full ${theme.icon} xl:size-[clamp(48px,3.125vw,60px)]`}
+            >
+              <PhaseIcon name={phase.icon} />
+            </span>
+            <div className="min-w-0">
+              <h3 className="mt-0.5 text-[22px] leading-6 font-bold text-[#F7F4EC] uppercase xl:text-[clamp(18px,1.146vw,22px)]">
+                {phase.phase}
+              </h3>
+              <p
+                className={`mt-2 text-[18px] leading-[1.28] font-semibold ${theme.title} xl:mt-[clamp(6px,0.417vw,8px)] xl:text-[clamp(15px,0.9375vw,18px)]`}
+              >
+                {phase.title}
+              </p>
+            </div>
           </div>
         </div>
-        </div>
         <div className="mt-3 md:flex md:min-h-(--desc-h) md:items-center md:justify-center">
-          <p data-desc className={`text-center text-[16px] leading-[1.45] font-normal ${theme.description} xl:text-[clamp(14px,0.833vw,16px)]`}>{phase.description}</p>
+          <p
+            data-desc
+            className={`text-center text-[16px] leading-[1.45] font-normal ${theme.description} xl:text-[clamp(14px,0.833vw,16px)]`}
+          >
+            {phase.description}
+          </p>
         </div>
       </div>
 
       <div className="flex flex-1 flex-col px-6 pt-3 pb-9 xl:px-[clamp(16px,1.198vw,23px)] xl:pt-[clamp(10px,0.625vw,12px)] xl:pb-[clamp(28px,1.875vw,36px)]">
         <div className="flex flex-1 flex-col md:min-h-(--bottom-h)">
-        <ul data-feature-list>
-          {phase.features.map((feature, index) => {
-            const open = openIndex === index;
-            const panelId = `${id}-panel-${index}`;
-            return (
-              <li key={feature.title}>
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  aria-controls={panelId}
-                  onClick={() => setOpenIndex(open ? null : index)}
-                  title={feature.title}
-                  className={`flex w-full items-center justify-between gap-3 py-2 text-left text-[16px] leading-none text-black transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.hover} xl:text-[clamp(14px,0.833vw,16px)]`}
-                >
-                  <span className="-my-[0.125em] min-w-0 truncate leading-[1.25]">{feature.title}</span>
-                  <Chevron open={open} />
-                </button>
-                <div
-                  data-panel
-                  id={panelId}
-                  role="region"
-                  aria-label={feature.title}
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
-                >
-                  <div className="overflow-hidden">
-                    {feature.points.length > 0 && (
-                      <ul className="space-y-1.5 pt-1 pb-2 pl-1 text-[15px] leading-[1.35] text-ink-muted xl:text-[clamp(14px,0.833vw,16px)]">
-                        {feature.points.map((point) => (
-                          <li key={point} className="flex gap-2">
-                            <span className={`mt-[0.5em] size-1.5 shrink-0 rounded-full ${theme.dot}`} aria-hidden="true" />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+          <ul data-feature-list>
+            {phase.features.map((feature, index) => {
+              const open = openIndex === index;
+              const panelId = `${id}-panel-${index}`;
+              return (
+                <li key={feature.title}>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(open ? null : index)}
+                    title={feature.title}
+                    className={`flex w-full items-center justify-between gap-3 py-2 text-left text-[16px] leading-none text-black transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.hover} xl:text-[clamp(14px,0.833vw,16px)]`}
+                  >
+                    <span className="-my-[0.125em] min-w-0 truncate leading-[1.25]">
+                      {feature.title}
+                    </span>
+                    <Chevron open={open} />
+                  </button>
+                  <div
+                    data-panel
+                    id={panelId}
+                    role="region"
+                    aria-label={feature.title}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
+                  >
+                    <div className="overflow-hidden">
+                      {feature.points.length > 0 && (
+                        <ul className="space-y-1.5 pt-1 pb-2 pl-1 text-[15px] leading-[1.35] text-ink-muted xl:text-[clamp(14px,0.833vw,16px)]">
+                          {feature.points.map((point) => (
+                            <li key={point} className="flex gap-2">
+                              <span
+                                className={`mt-[0.5em] size-1.5 shrink-0 rounded-full ${theme.dot}`}
+                                aria-hidden="true"
+                              />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                </li>
+              );
+            })}
+          </ul>
 
-        <p data-note className={`mt-auto pt-5 text-[16px] leading-[1.3] ${theme.accent} xl:text-[clamp(14px,0.833vw,16px)]`}>
-          <span className="font-semibold">{phase.note.label} —</span> {phase.note.text}
-        </p>
+          <p
+            data-note
+            className={`mt-auto pt-5 text-[16px] leading-[1.3] ${theme.accent} xl:text-[clamp(14px,0.833vw,16px)]`}
+          >
+            <span className="font-semibold">{phase.note.label} —</span>{" "}
+            {phase.note.text}
+          </p>
         </div>
       </div>
     </li>
@@ -312,14 +354,28 @@ function ImageCard({ industry }: { industry: IndustryShowcaseItem }) {
         <h3 className="mt-[14px] text-[28px] leading-[1.25] font-semibold xl:mt-[clamp(10px,0.729vw,14px)] xl:text-[clamp(26px,1.7vw,32.64px)]">
           {industry.title}
         </h3>
-        <p className="mt-1.5 text-[18px] leading-[1.25] xl:text-[clamp(17px,1.133vw,21.76px)]">{industry.description}</p>
+        <p className="mt-1.5 text-[18px] leading-[1.25] xl:text-[clamp(17px,1.133vw,21.76px)]">
+          {industry.description}
+        </p>
         <ButtonLink
           href={industry.action.href}
           className="mt-4 gap-2 rounded-md! px-[15px] py-[14px] text-[18px] leading-none font-semibold"
         >
           {industry.action.label}
-          <svg width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden="true">
-            <path d="m1.5 1.5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <svg
+            width="8"
+            height="13"
+            viewBox="0 0 8 13"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="m1.5 1.5 5 5-5 5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </ButtonLink>
       </div>
@@ -339,7 +395,11 @@ function StepArrow({ theme, large }: { theme: Theme; large?: boolean }) {
     >
       <svg
         viewBox="0 0 24 24"
-        className={large ? "w-[clamp(28px,1.875vw,36px)]" : "w-[clamp(26px,1.719vw,33px)]"}
+        className={
+          large
+            ? "w-[clamp(28px,1.875vw,36px)]"
+            : "w-[clamp(26px,1.719vw,33px)]"
+        }
         fill="currentColor"
       >
         <path d="M2 8.5h11V3l9.5 9-9.5 9v-5.5H2z" />
@@ -352,7 +412,7 @@ function Row({ industry }: { industry: IndustryShowcaseItem }) {
   const theme = themes[industry.theme];
   return (
     <>
-      <ImageCard industry={industry} />
+      <ImageCard key="image" industry={industry} />
       {industry.phases.map((phase, index) => (
         <Fragment key={phase.phase}>
           <StepArrow theme={theme} large={index === 0} />
@@ -372,13 +432,28 @@ const listClass =
 
 type IndustryShowcaseProps = {
   industries: IndustryShowcaseItem[];
-  heading: ReactNode;
-  intro: ReactNode;
-  action: ReactNode;
+  eyebrow: string;
+  heading: { first: string; accent: string };
+  headingClassName: string;
+  intro: string;
+  introClassName: string;
+  action: { label: string; href: string };
 };
 
-export function IndustryShowcase({ industries, heading, intro, action }: IndustryShowcaseProps) {
-  const [{ index, dir, turn }, setView] = useState<{ index: number; dir?: "next" | "prev"; turn: number }>({
+export function IndustryShowcase({
+  industries,
+  eyebrow,
+  heading,
+  headingClassName,
+  intro,
+  introClassName,
+  action,
+}: IndustryShowcaseProps) {
+  const [{ index, dir, turn }, setView] = useState<{
+    index: number;
+    dir?: "next" | "prev";
+    turn: number;
+  }>({
     index: 0,
     turn: 0,
   });
@@ -387,15 +462,30 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
   const list = useRef<HTMLUListElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const measureBox = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState({ hover: false, focus: false, away: true, hidden: false, reduced: false });
+  const [paused, setPaused] = useState({
+    hover: false,
+    focus: false,
+    away: true,
+    hidden: false,
+    reduced: false,
+  });
   /*
     The row that is leaving (owner, 2026-11-29: a crossfade). It keeps the measured sizes of the
     moment it left, so it does not re-flow while fading out, and is dropped when its fade ends. Not kept with reduced motion (nothing would end it).
   */
-  const [leaving, setLeaving] = useState<{ industry: IndustryShowcaseItem; style: string; turn: number } | null>(null);
+  const [leaving, setLeaving] = useState<{
+    industry: IndustryShowcaseItem;
+    style: string;
+    turn: number;
+  } | null>(null);
   // turn changes on every move, so the autoplay countdown restarts after an arrow press too.
   const step = (delta: number) => {
-    if (!paused.reduced) setLeaving({ industry, style: list.current?.getAttribute("style") ?? "", turn });
+    if (!paused.reduced)
+      setLeaving({
+        industry,
+        style: list.current?.getAttribute("style") ?? "",
+        turn,
+      });
     setView((current) => ({
       index: (current.index + delta + count) % count,
       dir: delta > 0 ? "next" : "prev",
@@ -404,7 +494,9 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
   };
   const pause = useCallback(
     (key: keyof typeof paused, value: boolean) =>
-      setPaused((current) => (current[key] === value ? current : { ...current, [key]: value })),
+      setPaused((current) =>
+        current[key] === value ? current : { ...current, [key]: value },
+      ),
     [],
   );
 
@@ -419,9 +511,12 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onMotion = () => pause("reduced", motion.matches);
     const onVisibility = () => pause("hidden", document.hidden);
-    const observer = new IntersectionObserver(([entry]) => pause("away", entry.intersectionRatio < 0.4), {
-      threshold: [0, 0.4, 1],
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => pause("away", entry.intersectionRatio < 0.4),
+      {
+        threshold: [0, 0.4, 1],
+      },
+    );
     onMotion();
     onVisibility();
     observer.observe(el);
@@ -438,7 +533,8 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
   useEffect(() => {
     if (stopped) return;
     const timer = window.setTimeout(() => {
-      if (list.current?.querySelector('[aria-expanded="true"]')) setView((current) => ({ ...current, turn: current.turn + 1 }));
+      if (list.current?.querySelector('[aria-expanded="true"]'))
+        setView((current) => ({ ...current, turn: current.turn + 1 }));
       else step(1);
     }, AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
@@ -463,27 +559,50 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
         open), so the phase cards keep the same height whichever industry is shown.
       */
       const cards = [...all.querySelectorAll<HTMLElement>("[data-phase-card]")];
-      const height = (node: Element | null) => (node as HTMLElement | null)?.offsetHeight ?? 0;
+      const height = (node: Element | null) =>
+        (node as HTMLElement | null)?.offsetHeight ?? 0;
       const openHeight = (card: Element) =>
-        [...card.querySelectorAll("[data-panel]")].reduce((sum, panel) => sum + height(panel), 0);
-      const head = Math.max(...cards.map((card) => height(card.querySelector("[data-head]"))));
-      const desc = Math.max(...cards.map((card) => height(card.querySelector("[data-desc]"))));
+        [...card.querySelectorAll("[data-panel]")].reduce(
+          (sum, panel) => sum + height(panel),
+          0,
+        );
+      const head = Math.max(
+        ...cards.map((card) => height(card.querySelector("[data-head]"))),
+      );
+      const desc = Math.max(
+        ...cards.map((card) => height(card.querySelector("[data-desc]"))),
+      );
       el.style.setProperty("--head-h", `${head}px`);
       el.style.setProperty("--desc-h", `${desc}px`);
       const bottom = Math.max(
         ...cards.map(
-          (card) => height(card.querySelector("[data-feature-list]")) - openHeight(card) + height(card.querySelector("[data-note]")),
+          (card) =>
+            height(card.querySelector("[data-feature-list]")) -
+            openHeight(card) +
+            height(card.querySelector("[data-note]")),
         ),
       );
       el.style.setProperty("--bottom-h", `${bottom}px`);
       const shown = [...el.querySelectorAll<HTMLElement>("[data-phase-card]")];
-      el.style.setProperty("--card-h", `${Math.max(...shown.map((card) => card.offsetHeight - openHeight(card)))}px`);
-      el.style.setProperty("--img-h", `${height(el.querySelector("[data-image-card]"))}px`);
+      el.style.setProperty(
+        "--card-h",
+        `${Math.max(...shown.map((card) => card.offsetHeight - openHeight(card)))}px`,
+      );
+      el.style.setProperty(
+        "--img-h",
+        `${height(el.querySelector("[data-image-card]"))}px`,
+      );
     };
     measure();
     const observer = new ResizeObserver(measure);
-    all.querySelectorAll("[data-head], [data-desc], [data-feature-list], [data-note]").forEach((node) => observer.observe(node));
-    el.querySelectorAll("[data-image-card]").forEach((node) => observer.observe(node));
+    all
+      .querySelectorAll(
+        "[data-head], [data-desc], [data-feature-list], [data-note]",
+      )
+      .forEach((node) => observer.observe(node));
+    el.querySelectorAll("[data-image-card]").forEach((node) =>
+      observer.observe(node),
+    );
     return () => observer.disconnect();
   }, [industry]);
 
@@ -493,25 +612,63 @@ export function IndustryShowcase({ industries, heading, intro, action }: Industr
   return (
     <div
       ref={root}
-      onPointerEnter={(event) => event.pointerType === "mouse" && pause("hover", true)}
-      onPointerLeave={(event) => event.pointerType === "mouse" && pause("hover", false)}
-      onFocus={(event) => pause("focus", event.target.matches(":focus-visible"))}
+      onPointerEnter={(event) =>
+        event.pointerType === "mouse" && pause("hover", true)
+      }
+      onPointerLeave={(event) =>
+        event.pointerType === "mouse" && pause("hover", false)
+      }
+      onFocus={(event) =>
+        pause("focus", event.target.matches(":focus-visible"))
+      }
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) pause("focus", false);
+        if (!event.currentTarget.contains(event.relatedTarget))
+          pause("focus", false);
       }}
       className="mx-auto w-full max-w-[1600px] px-5 md:px-8 xl:px-5"
     >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,868fr)_minmax(0,692fr)] lg:gap-0">
-        <div>{heading}</div>
         <div>
-          {intro}
+          <p className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[18px]">
+            <span
+              className="h-0.75 w-5.5 shrink-0 -translate-y-0.5 bg-brand"
+              aria-hidden="true"
+            />
+            {eyebrow}
+          </p>
+          <h2 id="industries-heading" className={headingClassName}>
+            {heading.first}
+            <br />
+            <span className="text-brand">{heading.accent}</span>
+          </h2>
+        </div>
+        <div>
+          <p className={introClassName}>{intro}</p>
           <div className="mt-[23px] flex items-end justify-between gap-1 sm:gap-3 lg:mt-[29px]">
-            {action}
+            <ButtonLink
+              href={action.href}
+              variant="outline"
+              className="h-13 px-4 text-[18px] sm:px-6 lg:text-[20px]"
+            >
+              {action.label}
+            </ButtonLink>
             <div className="-mr-1 -mb-1 flex shrink-0 gap-1">
-              <button type="button" aria-label="Previous industry" disabled={count < 2} onClick={() => step(-1)} className={arrowClass}>
+              <button
+                type="button"
+                aria-label="Previous industry"
+                disabled={count < 2}
+                onClick={() => step(-1)}
+                className={arrowClass}
+              >
                 <ArrowIcon direction="left" />
               </button>
-              <button type="button" aria-label="Next industry" disabled={count < 2} onClick={() => step(1)} className={arrowClass}>
+              <button
+                type="button"
+                aria-label="Next industry"
+                disabled={count < 2}
+                onClick={() => step(1)}
+                className={arrowClass}
+              >
                 <ArrowIcon direction="right" />
               </button>
             </div>

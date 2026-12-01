@@ -39,7 +39,7 @@ export default function IndustriesPage() {
         {/* Held while the trust section rises over it, as Services is on the Homepage. */}
         {/* A 942 frame since 2026-11-17: it rests fully in view for 30svh before the trust section rises. */}
         <PinnedSection hold="30svh">
-          <IndustriesAtAGlance />
+          <IndustriesAtAGlance showAction={false} />
         </PinnedSection>
         {/*
           Held while Industry Solutions rises over it, after an extra 70svh of scrolling with the

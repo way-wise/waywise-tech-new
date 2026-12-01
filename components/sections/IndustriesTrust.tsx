@@ -31,7 +31,9 @@ const icons: Record<IndustryStatIcon, ReactNode> = {
       <path d="M8.5 8h3M8.5 11.5h3M8.5 15h3M16.5 14h0M16.5 17h0" />
     </>
   ),
-  star: <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" />,
+  star: (
+    <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" />
+  ),
   growth: (
     <>
       <path d="M3.5 3.5v17h17" />
@@ -57,15 +59,26 @@ const statPadding = [
  */
 export function IndustriesTrust() {
   return (
-    <section aria-labelledby="industries-trust-heading" className="bg-[#d0d0c8]">
+    <section
+      aria-labelledby="industries-trust-heading"
+      className="bg-[#d0d0c8]"
+    >
       <Container className="py-12 md:py-16 lg:pt-[clamp(56px,4.688vw,90px)] lg:pb-[clamp(54px,4.531vw,87px)]">
         <Reveal each>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
             <div className="min-w-0">
-              <SectionEyebrow weight="bold" tracking="0.069em" className="ww-rise">
+              <SectionEyebrow
+                weight="bold"
+                tracking="0.069em"
+                className="ww-rise"
+              >
                 {eyebrow}
               </SectionEyebrow>
-              <SectionHeading id="industries-trust-heading" tone="navy" className="mt-2 lg:mt-1.5">
+              <SectionHeading
+                id="industries-trust-heading"
+                tone="navy"
+                className="mt-2 lg:mt-1.5"
+              >
                 <MaskLine order={1}>{heading.first}</MaskLine>{" "}
                 <MaskLine order={2} className="text-brand">
                   {heading.accent}
@@ -82,7 +95,7 @@ export function IndustriesTrust() {
 
           <div
             style={revealOrder(4)}
-            className="ww-rise relative mt-8 aspect-[1560/412] overflow-hidden rounded-2xl lg:mt-[clamp(24px,2.083vw,40px)]"
+            className="ww-rise relative mt-8 aspect-1560/412 overflow-hidden rounded-2xl lg:mt-[clamp(24px,2.083vw,40px)]"
           >
             <AssetImage
               src={assets.industryTrustedPartner}
@@ -94,12 +107,12 @@ export function IndustriesTrust() {
 
           <ul
             style={revealOrder(5)}
-            className="ww-rise relative mt-8 grid gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:mt-[clamp(24px,2.083vw,40px)] lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0"
+            className="ww-rise relative mt-8 grid gap-10 sm:gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:mt-[clamp(24px,2.083vw,40px)] lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0"
           >
             {industryStats.map((stat, index) => (
               <li
                 key={stat.label}
-                className={`flex items-center gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(110px,7.813vw,150px)] ${statPadding[index]} ${
+                className={`flex flex-col items-center text-center sm:flex-row sm:text-left gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(110px,7.813vw,150px)] ${statPadding[index]} ${
                   index > 0
                     ? "lg:relative lg:before:absolute lg:before:top-1/2 lg:before:left-0 lg:before:h-[60%] lg:before:w-0.5 lg:before:-translate-x-1/2 lg:before:-translate-y-1/2 lg:before:bg-[#e7e0d5]"
                     : ""

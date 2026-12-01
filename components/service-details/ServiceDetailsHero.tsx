@@ -36,7 +36,7 @@ export function ServiceDetailsHero({
         <AssetImage
           src={image.src}
           alt=""
-          sizes="100vw"
+          sizes="(min-width: 1024px) 100vw, 1px"
           priority
           className="object-cover"
         />

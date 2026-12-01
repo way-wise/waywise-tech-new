@@ -10,7 +10,7 @@ export const insightsHero = {
   heading: { first: "Fresh Ideas, Smarter", second: "Digital Solutions" },
   description:
     "Explore the latest trends, expert tips, and useful insights on technology, design, AI, and digital growth to help your business move forward.",
-  primaryAction: { label: "Explore Insights", href: "#" },
+  primaryAction: { label: "Explore Insights", href: "#insights-articles" },
   secondaryAction: { label: "Discuss a Project", href: "/contact" },
   image: {
     src: assets.insightsHero,

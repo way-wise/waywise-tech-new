@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { Arrow, Brand, LinkIcon, type BrandIcon } from "@/components/blog-details/BlogIcons";
 import { blogDetails, type BlogComment, type BlogImage, type BlogSection } from "@/lib/content/blog-details";
+import type { InsightsArticle } from "@/lib/content/insights";
 
 /*
   The Blog Details page (an Insights article), from "Blog Details.png". Ordinary document flow
@@ -18,10 +19,20 @@ const NAVY = "text-[#043461]";
 const shareIcons: BrandIcon[] = ["facebook", "instagram", "x", "youtube"];
 
 /** A whole image in a frame of its own ratio. */
-function Picture({ image, sizes, className = "" }: { image: BlogImage; sizes: string; className?: string }) {
+function Picture({
+  image,
+  sizes,
+  className = "",
+  priority = false,
+}: {
+  image: BlogImage;
+  sizes: string;
+  className?: string;
+  priority?: boolean;
+}) {
   return (
     <div className={`relative w-full ${className}`} style={{ aspectRatio: `${image.width} / ${image.height}` }}>
-      <AssetImage src={image.src} alt={image.alt} sizes={sizes} className="object-contain" />
+      <AssetImage src={image.src} alt={image.alt} sizes={sizes} priority={priority} className="object-contain" />
     </div>
   );
 }
@@ -93,7 +104,7 @@ function Comment({ comment }: { comment: BlogComment }) {
   );
 }
 
-export function BlogDetails() {
+export function BlogDetails({ article }: { article?: InsightsArticle }) {
   const d = blogDetails;
   const field =
     "block w-full rounded-xl border border-[#cfcfd6] bg-white px-5 text-[16px] text-[#1d2123] placeholder:text-[#afb6c1] focus:border-[#043461] focus:outline-none lg:px-[29px]";
@@ -105,16 +116,40 @@ export function BlogDetails() {
           The hero card is one supplied image with the title, author, date, read time and share icons
           drawn into it, so they are also given as text for screen readers and search engines.
         */}
-        <header className="mx-auto max-w-[1190px]">
-          <Picture image={d.hero} sizes="(min-width: 1230px) 1190px, 100vw" />
-          <h1 className="sr-only">{d.title}</h1>
-          <p className="sr-only">
-            By {d.author}, {d.date}, {d.readTime}
-          </p>
-        </header>
+        {article ? (
+          <header className="mx-auto max-w-[1190px]">
+            <div className="mb-6 flex flex-wrap items-center gap-3 text-[15px] font-semibold tracking-[0.06em] uppercase lg:text-[16px]">
+              <span className="text-brand">{article.category}</span>
+              <span aria-hidden="true" className="text-[#999999]">•</span>
+              <time dateTime={article.date} className="text-[#626262]">
+                {article.dateLabel}
+              </time>
+            </div>
+            <h1 className={`text-[clamp(28px,6vw,48px)] leading-[1.15] font-semibold tracking-[-0.015em] ${NAVY}`}>
+              {article.title}
+            </h1>
+            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl">
+              <AssetImage
+                src={article.image.src}
+                alt={article.image.alt}
+                sizes="(min-width: 1230px) 1190px, 100vw"
+                priority
+                className="object-cover"
+              />
+            </div>
+          </header>
+        ) : (
+          <header className="mx-auto max-w-[1190px]">
+            <Picture image={d.hero} sizes="(min-width: 1230px) 1190px, 100vw" priority />
+            <h1 className="sr-only">{d.title}</h1>
+            <p className="sr-only">
+              By {d.author}, {d.date}, {d.readTime}
+            </p>
+          </header>
+        )}
 
         <div className="mx-auto mt-10 max-w-[986px] lg:mt-[64px]">
-          <p>{d.intro}</p>
+          <p>{article ? article.excerpt : d.intro}</p>
           <h2
             className={`mt-10 text-center text-[32px] leading-[1.25] font-semibold ${NAVY} lg:mt-[39px] lg:text-[54.7px] lg:leading-[71px]`}
           >
@@ -125,6 +160,7 @@ export function BlogDetails() {
         <Picture
           image={d.wideImage}
           sizes="(min-width: 944px) 904px, 100vw"
+          priority
           className="mx-auto mt-10 max-w-[904px] lg:mt-[65px]"
         />
 

@@ -142,7 +142,7 @@ const DoctorNavbar = () => {
             }`}
           >
             <Link
-              href="/doctor"
+              href="/"
               className="inline-flex shrink-0 items-center"
               aria-label="Way Wise Tech"
             >
@@ -234,7 +234,7 @@ const DoctorNavbar = () => {
       >
         <div className="flex shrink-0 items-center justify-between border-b border-[#FFFFFFB2] p-5">
           <Link
-            href="/doctor"
+            href="/"
             onClick={() => setMobileOpen(false)}
             className="inline-flex shrink-0 items-center"
             aria-label="Way Wise Tech"

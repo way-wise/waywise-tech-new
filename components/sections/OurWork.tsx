@@ -46,7 +46,7 @@ export function OurWork({
   }));
 
   return (
-    <section aria-labelledby={`${idPrefix}-heading`} className="bg-[#eee9e1]">
+    <section id={idPrefix} aria-labelledby={`${idPrefix}-heading`} className="bg-[#eee9e1]">
       <div className="mx-auto w-full max-w-[1600px] px-5 pt-12 pb-6 md:px-8 md:pt-16 md:pb-6 lg:pt-24.5 lg:pb-6 xl:px-5">
         <div
           className={`grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:gap-0 ${stackHeader}`}
