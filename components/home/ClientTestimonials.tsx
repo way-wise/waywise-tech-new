@@ -249,7 +249,10 @@ export function ClientTestimonials() {
           </div>
 
           <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-center lg:gap-12 xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-14">
-            <div style={revealOrder(1)} className="ww-rise">
+            <div
+              style={revealOrder(1)}
+              className="ww-rise flex flex-col items-center text-center lg:items-start lg:text-left"
+            >
               <QuoteMark />
               <h3 className="mt-5 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-navy lg:text-[clamp(22px,1.667vw,32px)]">
                 {intro.heading}
@@ -257,7 +260,7 @@ export function ClientTestimonials() {
               <p className="mt-3 text-[16px] leading-[1.45] text-ink-muted lg:text-[clamp(16px,1.042vw,20px)]">
                 {intro.subtext}
               </p>
-              <div className="mt-6 flex items-center gap-3">
+              <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start">
                 <button
                   type="button"
                   aria-label="Previous testimonial"
