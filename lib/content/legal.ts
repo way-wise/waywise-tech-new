@@ -28,7 +28,7 @@ export type LegalPolicyContent = {
   title: string;
   description: string;
   statusNote: string;
-  sidebarNote: {
+  sidebarNote?: {
     title: string;
     text: string;
   };

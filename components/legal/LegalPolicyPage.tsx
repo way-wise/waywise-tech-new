@@ -59,13 +59,6 @@ export function LegalPolicyPage({ policy }: { policy: LegalPolicyContent }) {
                     title,
                   }))}
                 />
-
-                <div className="mt-8 border-t border-black/8 pt-5 text-[14px] leading-[1.55] text-ink-muted">
-                  <p className="font-semibold text-navy">
-                    {policy.sidebarNote.title}
-                  </p>
-                  <p className="mt-1.5">{policy.sidebarNote.text}</p>
-                </div>
               </aside>
 
               <div className="max-w-195 space-y-10 lg:space-y-12">
