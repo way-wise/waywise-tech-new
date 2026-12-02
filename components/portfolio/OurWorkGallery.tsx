@@ -169,7 +169,7 @@ export function OurWorkGallery() {
                               className="object-cover"
                             />
                           </div>
-                          <div className="flex flex-1 flex-col px-4 pt-3.5 pb-3 sm:px-6 sm:pt-4 sm:pb-2.5 lg:px-8 lg:pb-2">
+                          <div className="flex flex-1 flex-col p-4 pt-3.5 pb-3 sm:px-6 sm:pt-4 sm:pb-2.5 lg:p-8">
                             <ul
                               className="flex flex-wrap gap-1.5 sm:gap-2"
                               aria-label="Tags"
