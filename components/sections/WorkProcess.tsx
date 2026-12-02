@@ -115,6 +115,7 @@ function VennDiagram({
   center: WorkProcessContent["center"];
 }) {
   const { leftLabel, middleLabel, rightLabel } = center;
+  const titleWords = center.title.split(" ");
 
   return (
     <div className="relative flex h-full w-full items-center justify-center">
@@ -186,9 +187,15 @@ function VennDiagram({
         />
       ))}
 
-      {/* The title at the top of the centre column, above the connector curves (desktop only). */}
-      <p className="pointer-events-none absolute inset-x-0 top-[clamp(24px,2.2vw,42px)] z-20 hidden text-center text-[clamp(26px,1.875vw,36px)] leading-tight font-semibold text-navy lg:block">
-        {center.title}
+      {/*
+        The title at the top of the centre column, above the connector curves (desktop only).
+        Styled as in the owner's reference (2026-12-01): uppercase, extra bold, two lines, the first
+        word brand red, the second ink, the rest red on the second line ("OUR WORK" / "PROCESS").
+      */}
+      <p className="pointer-events-none absolute inset-x-0 top-[clamp(16px,1.5vw,28px)] z-20 hidden text-center text-[clamp(30px,2.5vw,48px)] leading-[1.05] font-extrabold tracking-[0.01em] text-brand uppercase lg:block">
+        {titleWords[0]} <span className="text-ink">{titleWords[1]}</span>
+        <br />
+        {titleWords.slice(2).join(" ")}
       </p>
 
       {/* Venn circles */}

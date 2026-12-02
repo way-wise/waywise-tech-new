@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
 import { SCROLL_EFFECTS } from "@/components/motion/scrollEffects";
+import { SectionScroll } from "@/components/motion/SectionScroll";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -24,7 +25,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-effects={SCROLL_EFFECTS ? "" : undefined}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {/* Section-by-section wheel and keyboard scrolling on every page (scrollEffects.ts). */}
+        <SectionScroll />
+      </body>
     </html>
   );
 }

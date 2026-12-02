@@ -66,7 +66,7 @@ export const assets = {
   clientDavidChung: "/images/client/David%20H.%20Chung.jpg",
   clientMotazGerges: "/images/client/Motaz%20Gerges.png",
   ctaBackground: "/images/cto/final-cta-background.png",
-  ctaChairman: "/images/cto/firoz-bari.png",
+  ctaChairman: "/images/cto/firoz-bari-2.png",
   ctaCeo: "/images/cto/seung-lee.png",
   navPortfolioFiroz: "/images/nav/firoz-portfolio.png", // Firoz Bari head-and-shoulders crop for the Our Work dropdown's portfolio card (owner, 2026-11-30)
   ctaCfo: "/images/cto/CFO.png",
