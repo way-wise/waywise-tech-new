@@ -91,6 +91,8 @@ export const faqQuestions = {
  *
  * `items` is in display order, one column (2026-11-17, Frame 2147239032.png): the reference's six
  * questions in its order, then the two it does not show.
+ * Five questions since 2026-12-02 (owner): the last three (startups and small businesses,
+ * mobile-friendly, third-party tools and APIs) were removed so the whole section fits one screen.
  * "Contact Us" is a "#" placeholder until its destination is confirmed.
  */
 export const servicesFaq = {
@@ -124,21 +126,6 @@ export const servicesFaq = {
       question: "What is the cost of a project?",
       answer:
         "Cost depends on your project's scope, features, and complexity, so there is no single price. After we discuss your goals, we'll send a proposal outlining the work and its cost before anything starts.",
-    },
-    {
-      question: "Do you work with startups and small businesses?",
-      answer:
-        "Yes. We work with businesses of different sizes. If you're just starting out, we can help you plan a focused first version and build on it as you grow.",
-    },
-    {
-      question: "Will my website or app be mobile-friendly?",
-      answer:
-        "Yes. We design websites and apps to work well across phones, tablets, and desktops, and we check them on different screen sizes during development.",
-    },
-    {
-      question: "Can you integrate third-party tools and APIs?",
-      answer:
-        "Yes. We can connect your product with third-party tools through their APIs, such as payment, CRM, or marketing platforms. We'll review what you use and confirm what's possible during planning.",
     },
   ],
 };

@@ -81,7 +81,8 @@ export function CardStack({ children, className }: CardStackProps) {
   }, []);
 
   return (
-    <ul ref={list} className={className}>
+    // data-card-stack: SectionScroll gives each card its own stop (one gesture per card).
+    <ul ref={list} className={className} data-card-stack="">
       {children}
     </ul>
   );
