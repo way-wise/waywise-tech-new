@@ -17,6 +17,8 @@ export function ScrollToTopButton() {
       setVisible(nextVisible);
       if (!nextVisible) {
         setNearCursor(false);
+        setIsFocused(false);
+        buttonRef.current?.blur();
       }
     };
 
@@ -51,6 +53,8 @@ export function ScrollToTopButton() {
   }, [visible]);
 
   const handleClick = () => {
+    setIsFocused(false);
+    buttonRef.current?.blur();
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
