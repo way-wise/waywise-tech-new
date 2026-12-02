@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
 import { SCROLL_EFFECTS } from "@/components/motion/scrollEffects";
+import { SectionScroll } from "@/components/motion/SectionScroll";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 
 const outfit = Outfit({
@@ -28,6 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {children}
+        {/* Section-by-section wheel and keyboard scrolling on every page (scrollEffects.ts). */}
+        <SectionScroll />
         <ScrollToTopButton />
       </body>
     </html>

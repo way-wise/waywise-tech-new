@@ -22,3 +22,10 @@
  * Set it to true to bring every effect back exactly as it was.
  */
 export const SCROLL_EFFECTS = false;
+
+/**
+ * Full-page section-by-section scrolling (owner, 2026-12-01): one wheel gesture or key press
+ * (Page Up/Down, Arrow Up/Down, Home, End) moves one section. See SectionScroll.tsx. Set to false
+ * for plain native scrolling again. Only runs while SCROLL_EFFECTS is off.
+ */
+export const SECTION_SCROLL = true;

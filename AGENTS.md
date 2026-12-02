@@ -63,6 +63,33 @@ Last updated 2026-11-10. Read this before changing anything. Details were verifi
 - **Verified 2026-11-25** (headless Chrome, 1920×942 and 390×844, all 13 main routes including the 404): no pinned section anywhere; sticky elements only in the two card stacks; no horizontal overflow; every page ends exactly at its Footer. `tsc` and `eslint` pass.
 - **Relation to the planned Lenis + Layered Depth work:** that plan builds on the pinned transitions, so it needs revisiting with the owner before it starts.
 
+## Section-by-section scrolling (owner, 2026-12-01)
+
+One wheel gesture or key press moves one section, on every page. `components/motion/SectionScroll.tsx` (client, renders nothing) is mounted once in `app/layout.tsx`; the switch is `SECTION_SCROLL` in `components/motion/scrollEffects.ts` (true; it only runs while `SCROLL_EFFECTS` is off). No section or page has its own code.
+- **Sections:** found on each event, not stored. They are the direct children of the visible `<main>` (visited pages stay mounted but hidden) plus whatever follows it (the Footer). Blocks under 120px join the one before; the first stop is the page top.
+- **Wheel:** an eased scroll (650–1000ms, ease-in-out cubic) to the next or previous section's top. Further wheel events of the same gesture (trackpad inertia, a fast spin) are swallowed until the wheel is quiet for 160ms, capped at 1.5s.
+- **Tall sections:** a section taller than the screen scrolls natively inside itself (so the card stacks still play). Its last stretch (under 60% of a screen) is finished in one eased move. Scrolling up into a tall section lands on its last screen.
+- **Keys:** Page Down / Arrow Down go to the next section, Page Up / Arrow Up the previous, Home the top, End the bottom. Inside a tall section a key moves 80% of a screen. Repeated presses build on the move in progress.
+- **Left alone:**
+  - horizontal and Ctrl+wheel;
+  - wheel over an inner element that can still scroll that way;
+  - keys a component already handled (`preventDefault`: carousels, Navbar menus, the booklet);
+  - keys with Shift, Alt, Ctrl or Meta;
+  - focus in form fields, editable content, ARIA widgets or a carousel region;
+  - a scroll-locked page (`overflow: hidden` on html or body), full screen;
+  - touch scrolling;
+  - reduced motion (fully native).
+- **Cancelling and opting out:** a pointer or touch press cancels a move in progress. `data-section-scroll-ignore` opts a subtree out.
+- **Verified 2026-12-01** (headless Chrome through DevTools, real wheel and key events):
+  - **Wheel down, 1920×942:** stepped through `/`, `/about`, `/services` and `/contact`.
+  - **Wheel up and keys:** checked on `/about`.
+  - **Fast burst:** 25 wheel events moved one section.
+  - **Form field:** a focused textarea kept its Arrow keys.
+  - **Reduced motion:** native scrolling.
+  - **Phone width (390):** wheel works.
+  - **Overflow and checks:** no horizontal overflow; `tsc` and `eslint` pass.
+- **Not tested:** Safari, Firefox, real trackpads.
+
 ## Section titles: 42px site-wide (owner, 2026-11-26)
 
 Every section title (`h2`) on every main-site page is **42px at 1920**: `text-[clamp(26px,7vw,36px)] lg:text-[clamp(32px,2.1875vw,42px)]` (27px at 390, 32px from 1024 to about 1460, then up to 42px). This overrides the 52–64px heading sizes quoted in the section notes below.
@@ -786,7 +813,7 @@ Bottom padding reduced to 24px at every width (owner, 2026-11-29; was 100px from
 
 ### Footer CTA team designations (owner, 2026-11-29)
 
-`homeFooter.teamRoles` (`lib/content/home.ts`) is now "CEO (Co-Founder)", "CTO (Co-Founder)", "CFO & Head Of Design" (Firoz Bari, Seung Lee, Fiona Bari; names unchanged). Photos (owner, 2026-11-29): `ctaChairman` → `cto/firoz-bari.png` and `ctaCeo` → `cto/seung-lee.png` (both 224×219, the frame size at 1920, so 1× only; corners rounded in the files); Fiona keeps `cto/CFO.png`. The old `Chairman.png` and `CEO.png` are kept, unused.
+`homeFooter.teamRoles` (`lib/content/home.ts`) is now "CEO (Co-Founder)", "CTO (Co-Founder)", "CFO & Head Of Design" (Firoz Bari, Seung Lee, Fiona Bari; names unchanged). Photos (owner, 2026-11-29): `ctaChairman` → `cto/firoz-bari.png` and `ctaCeo` → `cto/seung-lee.png` (both 224×219, the frame size at 1920, so 1× only; corners rounded in the files); Fiona keeps `cto/CFO.png`. The old `Chairman.png` and `CEO.png` are kept, unused. Firoz Bari photo replaced (owner, 2026-12-01): `ctaChairman` → `cto/firoz-bari-2.png` (224×219, standing in front of the Way-Wise sign); `firoz-bari.png` kept, unused.
 
 ### Footer social links (2026-11-22, owner's instruction; awaiting approval)
 
