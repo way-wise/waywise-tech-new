@@ -284,9 +284,9 @@ export const privacyPolicy: LegalPolicyContent = {
           bullets: [
             "Company: Way Wise Tech",
             "Office Address: 23216 Lyons Avenue Newhall, California, USA",
-            "Email: info@waywisetech / support@waywisetech (NB: Include after confirmation)",
+            "Email: info@waywisetech.com",
             "Website: https://waywisetech.com",
-            "Phone: +123 456 789 (NB: Include after confirmation)",
+            "Phone: +1 (310) 528-6170",
           ],
           afterBullets: [
             'Please use the subject line "Privacy Policy Inquiry" or "Privacy Rights Request" when contacting us about privacy matters.',
@@ -632,9 +632,9 @@ export const termsOfService: LegalPolicyContent = {
       bullets: [
         "Company: Way Wise Tech",
         "Office Address: 23216 Lyons Avenue Newhall, California, USA",
-        "Email: info@waywisetech / support@waywisetech (NB: Include after confirmation)",
+        "Email: info@waywisetech.com",
         "Website: https://waywisetech.com",
-        "Phone: +123 456 789 (NB: Include after confirmation)",
+        "Phone: +1 (310) 528-6170",
       ],
       afterBullets: [
         "We welcome your questions and value transparent, professional relationships with our clients and partners.",
@@ -948,6 +948,13 @@ export const cookiePolicy: LegalPolicyContent = {
       paragraphs: [
         "If you have questions, concerns, or requests regarding this Cookie Policy, our cookie practices, or your privacy preferences, please contact our team.",
         "We are committed to addressing privacy-related inquiries and providing clear information about how our website uses cookies and similar technologies.",
+      ],
+      bullets: [
+        "Company: Way Wise Tech",
+        "Office Address: 23216 Lyons Avenue Newhall, California, USA",
+        "Email: info@waywisetech.com",
+        "Website: https://waywisetech.com",
+        "Phone: +1 (310) 528-6170",
       ],
     },
     {

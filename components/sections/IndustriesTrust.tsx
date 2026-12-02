@@ -14,8 +14,6 @@ import {
   type IndustryStatIcon,
 } from "@/lib/content/industries";
 
-const { eyebrow, heading, description, imageAlt } = industriesTrustSection;
-
 /** Line icons drawn for the stats, 24-unit grid, in the brand red like the reference. */
 const icons: Record<IndustryStatIcon, ReactNode> = {
   users: (
@@ -57,7 +55,15 @@ const statPadding = [
  * from Trust Section.png, and a white stats bar sits 40px below it, split into
  * quarters by thin dividers. Below lg the text stacks and the stats go two across, then one.
  */
-export function IndustriesTrust() {
+export function IndustriesTrust({
+  content = industriesTrustSection,
+  stats = industryStats,
+}: {
+  content?: typeof industriesTrustSection;
+  stats?: typeof industryStats;
+} = {}) {
+  const { eyebrow, heading, description, imageAlt } = content;
+
   return (
     <section
       aria-labelledby="industries-trust-heading"
@@ -109,7 +115,7 @@ export function IndustriesTrust() {
             style={revealOrder(5)}
             className="ww-rise relative mt-8 grid gap-10 sm:gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:mt-[clamp(24px,2.083vw,40px)] lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0"
           >
-            {industryStats.map((stat, index) => (
+            {stats.map((stat, index) => (
               <li
                 key={stat.label}
                 className={`flex flex-col items-center text-center sm:flex-row sm:text-left gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(110px,7.813vw,150px)] ${statPadding[index]} ${

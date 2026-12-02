@@ -5,8 +5,7 @@ import { IndustriesTrust } from "@/components/sections/IndustriesTrust";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
-import { PortfolioProjects } from "@/components/portfolio/PortfolioProjects";
-import { WorkProcess } from "@/components/sections/WorkProcess";
+import { OurWorkGallery } from "@/components/portfolio/OurWorkGallery";
 import { Faq } from "@/components/sections/Faq";
 
 export const metadata: Metadata = {
@@ -34,9 +33,9 @@ export default function OurPortfolioPage() {
           {/* The Homepage's 100px strip: Hero (842) + strip fill the 1920x942 frame. */}
           <ClientLogos height="compact" />
         </PinnedSection>
-        {/* The project grid (owner, 2026-11-29), held while the trust section rises over it. */}
+        {/* The grouped project gallery by service category. */}
         <PinnedSection hold="30svh">
-          <PortfolioProjects />
+          <OurWorkGallery />
         </PinnedSection>
         {/*
           As on the Industries page: held for an extra 70svh so its stats finish rolling. Capped at
@@ -45,23 +44,16 @@ export default function OurPortfolioPage() {
         */}
         <PinnedSection
           hold="70svh"
-          limitCoverTo="#our-work-process"
+          limitCoverTo="section:has(#faq-heading)"
         >
           <IndustriesTrust />
-        </PinnedSection>
-        {/*
-          The Homepage's Our Work Process section (owner, 2026-11-29: in place of Our Process here),
-          with its own ids. After a 30svh rest it holds while the FAQ rises over it.
-        */}
-        <PinnedSection hold="30svh">
-          <WorkProcess idPrefix="our-work-process" />
         </PinnedSection>
         {/*
           The shared FAQ (owner, 2026-11-29), as on /services and /contact. The last section: after a
           30svh rest it holds while the Footer rises over it, capped at this page's Footer so the pin
           never adds empty scrolling.
         */}
-        <PinnedSection limitCoverTo="main:has(#our-work-process) + footer" hold="30svh">
+        <PinnedSection limitCoverTo="main:has(#portfolio-projects) + footer" hold="30svh">
           <Faq />
         </PinnedSection>
       </main>

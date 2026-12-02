@@ -10,24 +10,34 @@ import { MaskLine } from "@/components/motion/MaskLine";
 import { Reveal } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/revealOrder";
 import { portfolioProjects } from "@/lib/content/portfolio";
-
-const { eyebrow, heading, description, categories, filterLabel, projects } =
-  portfolioProjects;
+import type { PortfolioProjectsContent } from "@/lib/content/our-work-categories";
 
 /**
  * The project grid after the Hero + logos on /our-work (owner's reference, 2026-11-29). At 1920: a
  * centred header (eyebrow, two-line heading, 18px description), a row of seven category buttons
  * (54px tall, the selected one brand red), then six 504px cards in three columns, 24px apart (25px
  * between rows): a 504x360 photo over a white body with two pills, a 28px title and a 20px
- * description. Sizes are the 1920 values times --u. The buttons filter the cards by category
- * (aria-pressed); see `portfolioProjects` for why every button shows all six sample cards for now.
- * Two columns from md, one below.
+ * description. Sizes are the 1920 values times --u. When `categoryRoutes` is provided, each
+ * category pill links to its category details page; otherwise the buttons filter cards locally.
  */
-export function PortfolioProjects() {
-  const [active, setActive] = useState(categories[0]);
-  const shown = projects.filter((project) =>
-    project.categories.includes(active),
+export function PortfolioProjects({
+  content = portfolioProjects,
+  activeCategory,
+  categoryRoutes,
+}: {
+  content?: PortfolioProjectsContent;
+  activeCategory?: string;
+  categoryRoutes?: Record<string, string>;
+} = {}) {
+  const { eyebrow, heading, description, categories, filterLabel, projects } =
+    content;
+  const [selectedState, setSelectedState] = useState(
+    activeCategory ?? categories[0],
   );
+  const active = activeCategory ?? selectedState;
+  const shown = categoryRoutes
+    ? projects
+    : projects.filter((project) => project.categories.includes(active));
 
   return (
     <section
@@ -70,17 +80,33 @@ export function PortfolioProjects() {
           >
             {categories.map((category) => {
               const selected = category === active;
+              const routeHref = categoryRoutes?.[category];
+              const pillClass = `inline-flex h-11 items-center justify-center rounded-md border px-5 text-[16px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:h-[max(44px,calc(var(--u)*54))] lg:px-[calc(var(--u)*29)] lg:text-[max(15px,calc(var(--u)*20))] ${
+                selected
+                  ? "border-brand bg-brand text-white"
+                  : "border-[#cbbfb4] bg-[#f4efea] text-ink hover:border-ink"
+              }`;
+
+              if (routeHref) {
+                return (
+                  <Link
+                    key={category}
+                    href={routeHref}
+                    aria-current={selected ? "page" : undefined}
+                    className={pillClass}
+                  >
+                    {category}
+                  </Link>
+                );
+              }
+
               return (
                 <button
                   key={category}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => setActive(category)}
-                  className={`h-11 rounded-md border px-5 text-[16px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:h-[max(44px,calc(var(--u)*54))] lg:px-[calc(var(--u)*29)] lg:text-[max(15px,calc(var(--u)*20))] ${
-                    selected
-                      ? "border-brand bg-brand text-white"
-                      : "border-[#cbbfb4] bg-[#f4efea] text-ink hover:border-ink"
-                  }`}
+                  onClick={() => setSelectedState(category)}
+                  className={pillClass}
                 >
                   {category}
                 </button>
@@ -117,7 +143,7 @@ export function PortfolioProjects() {
                     </ul>
                     <h3 className="mt-3 text-[24px] leading-tight font-semibold text-ink lg:mt-[calc(var(--u)*14)] lg:text-[max(20px,calc(var(--u)*28))]">
                       <Link
-                        href="/case-study"
+                        href={("href" in project && project.href) || "/case-study"}
                         className="outline-none transition-colors hover:text-brand after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-ink"
                       >
                         {project.title}

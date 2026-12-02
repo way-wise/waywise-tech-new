@@ -4,18 +4,10 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { assets } from "@/lib/assets";
 import { portfolioHero } from "@/lib/content/portfolio";
+import type { PortfolioHeroContent } from "@/lib/content/our-work-categories";
 
 // Entrance animations are CSS only, so content never depends on JavaScript to appear.
 const textEnter = "animate-hero-text motion-reduce:animate-hero-fade";
-
-const {
-  eyebrow,
-  heading,
-  description,
-  primaryAction,
-  secondaryAction,
-  imageAlt: heroImageAlt,
-} = portfolioHero;
 
 /**
  * The Our Portfolio page Hero (reference `Homepage.png`, 2026-11-17, which shows this page). From lg
@@ -25,12 +17,26 @@ const {
  * whole area, with the text centred vertically on the left. Below lg the text comes first and the whole artwork follows,
  * its top edge faded, as on the Service Details Hero.
  */
-export function PortfolioHero() {
+export function PortfolioHero({
+  content = portfolioHero,
+}: {
+  content?: PortfolioHeroContent;
+} = {}) {
+  const {
+    eyebrow,
+    heading,
+    description,
+    primaryAction,
+    secondaryAction,
+    imageSrc = assets.portfolioHero,
+    imageAlt: heroImageAlt,
+  } = content;
+
   return (
     <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecdac4] max-lg:min-h-0">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage
-          src={assets.portfolioHero}
+          src={imageSrc}
           alt={heroImageAlt}
           sizes="(min-width: 1024px) 100vw, 1px"
           priority
