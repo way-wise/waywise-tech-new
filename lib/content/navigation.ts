@@ -1,5 +1,6 @@
 import { assets } from "@/lib/assets";
 import { footerIndustries } from "./industries";
+import { ourWorkCategoryBySlug } from "./our-work-categories";
 import { services } from "./services";
 
 /*
@@ -88,32 +89,27 @@ export const industriesMenu: NavMenu = {
 };
 
 /**
- * The Our Work dropdown (owner's reference, 2026-11-30): eight service links in two columns, read
- * top to bottom (left column first), beside an "Our Portfolios" card. The portfolios are
- * the owner's external sites (owner, 2026-11-30) and open in a new tab.. The button is
- * "View All Works" and goes to /our-work (owner, 2026-11-30; the design read "View All Industries").
+ * The Our Work dropdown: keeps the eight service labels (left column first),
+ * linking to the corresponding /our-work/[slug] category details pages, beside the "Our Portfolios" card.
+ * The button is "View All Works" and goes to /our-work.
  */
-const serviceHrefByTitle = Object.fromEntries(
-  services.map((service) => [service.title, service.card?.href]),
-);
+const ourWorkDropdownLinks = [
+  { label: "UI/UX Design", slug: "ui-ux-design" },
+  { label: "Custom Software Development", slug: "custom-software" },
+  { label: "Digital Marketing & SEO", slug: "branding" },
+  { label: "DevOps & Automation", slug: "saas-platforms" },
+  { label: "AI & ML Development", slug: "saas-platforms" },
+  { label: "Custom Blockchain Development", slug: "custom-software" },
+  { label: "Mobile App Development", slug: "mobile-apps" },
+  { label: "Web Design & Development", slug: "websites" },
+];
 
 export const ourWorkMenu: NavMenu = {
   title: "Our Works",
-  // Service names, as listed by the owner (2026-11-30; read top to bottom, left column first).
-  links: [
-    "UI/UX Design",
-    "Custom Software Development",
-    "Digital Marketing & SEO",
-    "DevOps & Automation",
-    "AI & ML Development",
-    "Custom Blockchain Development",
-    "Mobile App Development",
-    "Web Design & Development",
-  ].map((label) => {
-    const href = serviceHrefByTitle[label];
-    const slug = href?.split("/").pop();
-    return { label, href: href && slug ? `${href}#${slug}-our-work` : "#" };
-  }),
+  links: ourWorkDropdownLinks.map(({ label, slug }) => ({
+    label,
+    href: ourWorkCategoryBySlug.has(slug) ? `/our-work/${slug}` : "/our-work",
+  })),
   action: { label: "View All Works", href: "/our-work" },
   people: {
     title: "Our Portfolios",

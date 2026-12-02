@@ -69,7 +69,13 @@ function FaqItem({
   column of full-width rows (all eight questions; the first six fill the 942 frame), 75px above and
   76px below at 1920, an 18px eyebrow and a 53.5px heading.
 */
-export function Faq({ showAction = true }: { showAction?: boolean } = {}) {
+export function Faq({
+  showAction = true,
+  content = servicesFaq,
+}: {
+  showAction?: boolean;
+  content?: typeof servicesFaq;
+} = {}) {
   // Single-open accordion (owner, 2026-11-23): opening a question closes the one that was open;
   // clicking the open question again closes it. null = all closed.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -89,30 +95,30 @@ export function Faq({ showAction = true }: { showAction?: boolean } = {}) {
                 className="h-[3px] w-[22px] shrink-0 -translate-y-px bg-brand"
                 aria-hidden="true"
               />
-              {servicesFaq.eyebrow}
+              {content.eyebrow}
             </p>
             <h2
               id="faq-heading"
               className="mt-1 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-[#0d1d44] lg:mt-2 lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.159]"
             >
-              <MaskLine order={1}>{servicesFaq.heading.first}</MaskLine>{" "}
+              <MaskLine order={1}>{content.heading.first}</MaskLine>{" "}
               <MaskLine order={2} className="text-brand">
-                {servicesFaq.heading.accent}
+                {content.heading.accent}
               </MaskLine>
             </h2>
           </div>
 
           <div style={revealOrder(3)} className="ww-rise">
             <p className="text-[18px] leading-[1.45] tracking-[0.036em] text-[#0d1d44] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)] lg:leading-[1.5]">
-              {servicesFaq.description}
+              {content.description}
             </p>
             {showAction && (
               <ButtonLink
-                href={servicesFaq.action.href}
+                href={content.action.href}
                 variant="secondary"
                 className="mt-6 h-[60px] border-[#a49e9b]! px-7 text-[20px] hover:border-ink! lg:min-w-[161px]"
               >
-                <StaggerText text={servicesFaq.action.label} />
+                <StaggerText text={content.action.label} />
               </ButtonLink>
             )}
           </div>
@@ -122,7 +128,7 @@ export function Faq({ showAction = true }: { showAction?: boolean } = {}) {
           each
           className="mt-8 flex flex-col gap-5 lg:mt-[60.5px] min-[1600px]:-mx-[14.5px]"
         >
-          {servicesFaq.items.map((item: Question, index) => (
+          {content.items.map((item: Question, index) => (
             <FaqItem
               key={item.question}
               {...item}

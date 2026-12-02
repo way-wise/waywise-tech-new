@@ -8,6 +8,7 @@ import { PortfolioHero } from "@/components/portfolio/PortfolioHero";
 import { PortfolioProjects } from "@/components/portfolio/PortfolioProjects";
 import { WorkProcess } from "@/components/sections/WorkProcess";
 import { Faq } from "@/components/sections/Faq";
+import { ourWorkCategoryRoutes } from "@/lib/content/our-work-categories";
 
 export const metadata: Metadata = {
   title: "Our Portfolio | Way-Wise Tech",
@@ -36,7 +37,7 @@ export default function OurPortfolioPage() {
         </PinnedSection>
         {/* The project grid (owner, 2026-11-29), held while the trust section rises over it. */}
         <PinnedSection hold="30svh">
-          <PortfolioProjects />
+          <PortfolioProjects categoryRoutes={ourWorkCategoryRoutes} />
         </PinnedSection>
         {/*
           As on the Industries page: held for an extra 70svh so its stats finish rolling. Capped at
