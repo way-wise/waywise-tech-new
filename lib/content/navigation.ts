@@ -95,13 +95,13 @@ export const industriesMenu: NavMenu = {
  */
 const ourWorkDropdownLinks = [
   { label: "UI/UX Design", slug: "ui-ux-design" },
-  { label: "Custom Software Development", slug: "custom-software" },
-  { label: "Digital Marketing & SEO", slug: "branding" },
-  { label: "DevOps & Automation", slug: "saas-platforms" },
-  { label: "AI & ML Development", slug: "saas-platforms" },
-  { label: "Custom Blockchain Development", slug: "custom-software" },
-  { label: "Mobile App Development", slug: "mobile-apps" },
-  { label: "Web Design & Development", slug: "websites" },
+  { label: "Custom Software Development", slug: "custom-software-development" },
+  { label: "Digital Marketing & SEO", slug: "digital-marketing-seo" },
+  { label: "DevOps & Automation", slug: "devops-automation" },
+  { label: "AI & ML Development", slug: "ai-ml-development" },
+  { label: "Custom Blockchain Development", slug: "custom-blockchain-development" },
+  { label: "Mobile App Development", slug: "mobile-app-development" },
+  { label: "Web Design & Development", slug: "web-design-development" },
 ];
 
 export const ourWorkMenu: NavMenu = {

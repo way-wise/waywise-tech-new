@@ -11,9 +11,8 @@ import { PortfolioProjects } from "@/components/portfolio/PortfolioProjects";
 import { WorkProcess } from "@/components/sections/WorkProcess";
 import { Faq } from "@/components/sections/Faq";
 import {
-  ourWorkCategories,
+  allOurWorkCategories,
   ourWorkCategoryBySlug,
-  ourWorkCategoryRoutes,
 } from "@/lib/content/our-work-categories";
 
 type PageProps = {
@@ -21,7 +20,7 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return ourWorkCategories.map((item) => ({ slug: item.slug }));
+  return allOurWorkCategories.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
@@ -53,11 +52,7 @@ async function OurWorkCategoryContent({ params }: PageProps) {
           <ClientLogos height="compact" />
         </PinnedSection>
         <PinnedSection hold="30svh">
-          <PortfolioProjects
-            content={category.projectsSection}
-            activeCategory={category.category}
-            categoryRoutes={ourWorkCategoryRoutes}
-          />
+          <PortfolioProjects content={category.projectsSection} />
         </PinnedSection>
         <PinnedSection hold="70svh" limitCoverTo={`#${processIdPrefix}`}>
           <IndustriesTrust
