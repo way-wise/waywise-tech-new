@@ -22,7 +22,7 @@ export function HowWeWorkHero() {
   } = howWeWorkHero;
 
   return (
-    <section className="relative flex min-h-[calc(100svh-88px)] flex-col overflow-hidden bg-[#ebe0d8] max-lg:min-h-0 lg:min-h-[calc(100svh-130px)]">
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ebe0d8] max-lg:min-h-0">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage
           src={image.src}
