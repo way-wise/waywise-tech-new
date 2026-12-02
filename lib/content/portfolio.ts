@@ -11,8 +11,8 @@ export const portfolioHero = {
   heading: { first: "Real Projects.", accent: "Real Results." },
   description:
     "We create intuitive, user-focused designs that turn ideas into beautiful digital products and make every interaction simple and engaging.",
-  primaryAction: { label: "Start a Project", href: "#" },
-  secondaryAction: { label: "Let’s Talk", href: "#" },
+  primaryAction: { label: "Start a Project", href: "/contact#contact-form" },
+  secondaryAction: { label: "Let’s Talk", href: "/contact" },
   imageAlt:
     "Laptop and phone on a sunlit desk showing property management, medical clinic, law firm and restaurant website designs",
 };

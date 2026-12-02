@@ -16,22 +16,22 @@ export const homeHero = {
   eyebrow: "USA-BASED TECHNOLOGY | INNOVATION WITHOUT BOUNDARIES",
   /** The first line is ink; the second line ends in the red `accent`. */
   heading: {
-    first: "Technology Built",
-    second: "Around",
-    accent: "Your Business",
+    first: "Technology Built Around",
+    second: "",
+    accent: "Your Business Goals",
   },
   description:
     "We design and develop custom software, high-performance websites, mobile apps and AI-powered digital solutions that accelerate business growth.",
-  primaryAction: { label: "Explore Our Work", href: "#" },
-  secondaryAction: { label: "Discuss Your Project", href: "#" },
+  primaryAction: { label: "Explore Our Work", href: "#our-work" },
+  secondaryAction: { label: "Discuss Your Project", href: "/contact#contact-form" },
   /** In reading order: the first four make the first row, the last two the second (Hero.tsx). */
   features: [
-    "Web Development",
-    "Mobile Apps",
-    "UI/UX Design",
-    "AI & Automation",
-    "Saas Programme",
     "Custom Software Development",
+    "Web Development",
+    "UI/UX Design",
+    "Mobile Apps",
+    "AI-Powered Digital Solutions",
+    "SaaS Development",
   ],
   /** The photo grid, in order: the tall left image, then the top and bottom right images. */
   images: [

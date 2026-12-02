@@ -70,11 +70,11 @@ const solutionLinks = [
 
 const industryLinks = [
   { label: "Plumbing", href: "/plumber" },
-  { label: "Electrical", href: "#" },
-  { label: "HVAC & Heating", href: "#" },
-  { label: "Construction", href: "#" },
-  { label: "Repair & Handyman", href: "#" },
-  { label: "Roofing", href: "#" },
+  { label: "Electrical", href: "/industries" },
+  { label: "HVAC & Heating", href: "/industries" },
+  { label: "Construction", href: "/industries" },
+  { label: "Repair & Handyman", href: "/industries" },
+  { label: "Roofing", href: "/industries" },
 ];
 
 const legalLinks = [
@@ -155,7 +155,7 @@ const PlumberFooter = () => {
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-14">
             <div className="max-w-[560px]">
               <Link
-                href="/plumber"
+                href="/"
                 className="inline-flex shrink-0 items-center"
                 aria-label="Way Wise Tech"
               >

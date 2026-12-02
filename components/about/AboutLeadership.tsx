@@ -28,7 +28,9 @@ const icons: Record<IndustryStatIcon, ReactNode> = {
       <path d="M8.5 8h3M8.5 11.5h3M8.5 15h3M16.5 14h0M16.5 17h0" />
     </>
   ),
-  star: <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" />,
+  star: (
+    <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" />
+  ),
   growth: (
     <>
       <path d="M3.5 3.5v17h17" />
@@ -48,24 +50,38 @@ const statPadding = [
 type Person = (typeof aboutLeadership.people)[number];
 
 /** A leader's card: photo, name, red badge, a quote with a red rule, then the statement. */
-function PersonCard({ person, index, wide }: { person: Person; index: number; wide: boolean }) {
+function PersonCard({
+  person,
+  index,
+  wide,
+}: {
+  person: Person;
+  index: number;
+  wide: boolean;
+}) {
   return (
     <article
       aria-labelledby={`about-leader-${index + 1}`}
       style={revealOrder(3 + index)}
       className={`ww-rise h-full rounded-2xl border border-brand/35 bg-linear-to-br from-white to-[#f1e8e3] p-4 sm:p-6 lg:rounded-[calc(var(--u)*16)] lg:p-[calc(var(--u)*26)] ${
-        wide ? "" : "md:grid md:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] md:items-start md:gap-[max(24px,calc(var(--u)*40))]"
+        wide
+          ? ""
+          : "md:grid md:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] md:items-start md:gap-[max(24px,calc(var(--u)*40))]"
       }`}
     >
       <div
         className={`relative overflow-hidden rounded-xl lg:rounded-[calc(var(--u)*16)] ${
-          wide ? "aspect-[490/577]" : "aspect-[342/419]"
+          wide ? "aspect-490/577" : "aspect-342/419"
         }`}
       >
         <AssetImage
           src={person.image.src}
           alt={person.image.alt}
-          sizes={wide ? "(min-width: 1024px) 26vw, 100vw" : "(min-width: 768px) 18vw, 100vw"}
+          sizes={
+            wide
+              ? "(min-width: 1024px) 26vw, 100vw"
+              : "(min-width: 768px) 18vw, 100vw"
+          }
           className="object-cover object-top"
         />
       </div>
@@ -120,7 +136,7 @@ export function AboutLeadership() {
             </SectionHeading>
             <p
               style={revealOrder(2)}
-              className="ww-rise mx-auto mt-4 max-w-[27.2em] text-[17px] leading-[1.5] text-ink lg:mt-[calc(var(--u)*34)] lg:text-[max(15px,calc(var(--u)*18))]"
+              className="ww-rise mx-auto mt-4 max-w-[27.2em] text-[17px] leading-normal text-ink lg:mt-[calc(var(--u)*34)] lg:text-[max(15px,calc(var(--u)*18))]"
             >
               {description}
             </p>
@@ -130,7 +146,12 @@ export function AboutLeadership() {
             <PersonCard person={lead} index={0} wide />
             <div className="grid gap-6 lg:gap-[calc(var(--u)*42)]">
               {others.map((person, i) => (
-                <PersonCard key={person.name} person={person} index={i + 1} wide={false} />
+                <PersonCard
+                  key={person.name}
+                  person={person}
+                  index={i + 1}
+                  wide={false}
+                />
               ))}
             </div>
           </div>
@@ -142,12 +163,12 @@ export function AboutLeadership() {
           */}
           <ul
             style={revealOrder(4)}
-            className="ww-rise relative mt-14 grid overflow-clip gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0 lg:mt-[calc(var(--u)*60)]"
+            className="ww-rise relative mt-14 grid overflow-clip gap-10 sm:gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0 lg:mt-[calc(var(--u)*60)]"
           >
             {stats.map((stat, index) => (
               <li
                 key={stat.label}
-                className={`flex items-center gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(110px,7.813vw,150px)] ${statPadding[index]} ${
+                className={`flex flex-col items-center text-center sm:flex-row sm:text-left gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(110px,7.813vw,150px)] ${statPadding[index]} ${
                   index > 0
                     ? "lg:relative lg:before:absolute lg:before:top-1/2 lg:before:left-0 lg:before:h-[60%] lg:before:w-0.5 lg:before:-translate-x-1/2 lg:before:-translate-y-1/2 lg:before:bg-[#e7e0d5]"
                     : ""

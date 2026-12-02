@@ -51,7 +51,7 @@ export function AboutHero() {
       */}
       <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#e8d6c0] max-lg:min-h-0">
         <div className="absolute inset-0 hidden lg:block">
-          <AssetImage src={image.src} alt={image.alt} sizes="100vw" priority className="object-cover" />
+          <AssetImage src={image.src} alt={image.alt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
         </div>
 
         {/* Below lg the text starts under the shared floating Navbar card (76px), as on the Homepage Hero. */}

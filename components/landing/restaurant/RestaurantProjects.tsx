@@ -87,21 +87,21 @@ const projects: {
     image: "/images/restaurant/project1.webp",
     badge: "ONLINE ORDERING",
     title: "OrderNest",
-    meta: "UI/UX Design, Web Development, Online Ordering",
+    meta: "UI/UX Design, Web Design & Development, Online Ordering",
     categories: ["Online Ordering", "Restaurant Websites"],
   },
   {
     image: "/images/restaurant/project2.webp",
     badge: "RESTAURANT WEBSITE",
     title: "TableNova",
-    meta: "UI/UX Design, Web Development, Reservation Flow",
+    meta: "UI/UX Design, Web Design & Development, Reservation Flow",
     categories: ["Restaurant Websites"],
   },
   {
     image: "/images/restaurant/project3.webp",
     badge: "BRAND WEBSITE",
     title: "MenuCraft",
-    meta: "UI/UX Design, Web Development, Brand Experience",
+    meta: "UI/UX Design, Web Design & Development, Brand Experience",
     categories: ["Restaurant Websites"],
   },
   {
@@ -150,7 +150,10 @@ const RestaurantProjects = () => {
   };
 
   return (
-    <section id="our-work" className="w-full scroll-mt-[110px] bg-[#17120F] bg-[url('/images/restaurant/work_bg.png')] bg-cover bg-center bg-no-repeat px-4">
+    <section
+      id="our-work"
+      className="w-full scroll-mt-[110px] bg-[#17120F] bg-[url('/images/restaurant/work_bg.png')] bg-cover bg-center bg-no-repeat px-4"
+    >
       <div className="mx-auto w-full max-w-[1320px] py-10 lg:py-[100px]">
         <h2
           className="text-center text-[30px] leading-[1.2] text-white sm:text-[38px] lg:text-[48px] lg:leading-[60px]"
@@ -196,7 +199,8 @@ const RestaurantProjects = () => {
           {visible.map((project) => (
             <li key={project.title}>
               <div className="relative overflow-hidden rounded-[12px]">
-                <Image unoptimized
+                <Image
+                  unoptimized
                   src={project.image}
                   alt={`${project.title} — ${project.meta}`}
                   width={IMAGE_WIDTH}
@@ -240,7 +244,10 @@ const RestaurantProjects = () => {
               >
                 {project.title}
               </h3>
-              <p className="mt-3 text-[#BFB3AB] text-[16px] md:text-[18px]" style={projectMetaTypography}>
+              <p
+                className="mt-3 text-[#BFB3AB] text-[16px] md:text-[18px]"
+                style={projectMetaTypography}
+              >
                 {project.meta}
               </p>
             </li>

@@ -93,10 +93,13 @@ export const industriesMenu: NavMenu = {
  * the owner's external sites (owner, 2026-11-30) and open in a new tab.. The button is
  * "View All Works" and goes to /our-work (owner, 2026-11-30; the design read "View All Industries").
  */
+const serviceHrefByTitle = Object.fromEntries(
+  services.map((service) => [service.title, service.card?.href]),
+);
+
 export const ourWorkMenu: NavMenu = {
   title: "Our Works",
   // Service names, as listed by the owner (2026-11-30; read top to bottom, left column first).
-  // No destinations yet: "#" until the owner supplies them (2026-11-30).
   links: [
     "UI/UX Design",
     "Custom Software Development",
@@ -106,7 +109,11 @@ export const ourWorkMenu: NavMenu = {
     "Custom Blockchain Development",
     "Mobile App Development",
     "Web Design & Development",
-  ].map((label) => ({ label, href: "#" })),
+  ].map((label) => {
+    const href = serviceHrefByTitle[label];
+    const slug = href?.split("/").pop();
+    return { label, href: href && slug ? `${href}#${slug}-our-work` : "#" };
+  }),
   action: { label: "View All Works", href: "/our-work" },
   people: {
     title: "Our Portfolios",

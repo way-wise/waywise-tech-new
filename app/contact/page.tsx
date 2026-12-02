@@ -54,7 +54,7 @@ export default function ContactPage() {
           /about and /faq.
         */}
         <PinnedSection limitCoverTo="main:has(#contact-form) + footer" hold="30svh">
-          <Faq />
+          <Faq showAction={false} />
         </PinnedSection>
       </main>
       {/* The shared Footer (Final CTA + footer), as on the Homepage. */}

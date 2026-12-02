@@ -30,7 +30,7 @@ function ArrowRight({ className = "" }: { className?: string }) {
   links, and "Read More" is a visual part of the same link. Typography and spacing scale with the
   card's own width (container units) in insights-articles.css.
 */
-function ArticleCard({ article }: { article: InsightsArticle }) {
+function ArticleCard({ article, priority = false }: { article: InsightsArticle; priority?: boolean }) {
   const { slug, category, date, dateLabel, title, excerpt, featured, image } = article;
 
   return (
@@ -41,6 +41,7 @@ function ArticleCard({ article }: { article: InsightsArticle }) {
             src={image.src}
             alt={image.alt}
             sizes="(min-width: 1024px) 26vw, (min-width: 768px) 46vw, 100vw"
+            priority={priority}
             className="wi-card__img object-cover"
           />
         </div>
@@ -131,8 +132,8 @@ export function InsightsArticles() {
       </h2>
       <Reveal each className="wi-articles">
         <ArticleTiltGrid>
-          {insightsArticles.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
+          {insightsArticles.map((article, index) => (
+            <ArticleCard key={article.slug} article={article} priority={index === 0} />
           ))}
         </ArticleTiltGrid>
         <Pagination />

@@ -91,21 +91,21 @@ const projects: {
     image: project1,
     badge: "ONLINE ORDERING",
     title: "Jobber",
-    meta: "UI/UX Design, Web Development, Online Booking",
+    meta: "UI/UX Design, Web Design & Development, Online Booking",
     categories: ["Websites", "Client Portals"],
   },
   {
     image: project2,
     badge: "RESTAURANT WEBSITE",
     title: "HousecallPro",
-    meta: "UI/UX Design, Web Development, Reservation Flow",
+    meta: "UI/UX Design, Web Design & Development, Reservation Flow",
     categories: ["Websites"],
   },
   {
     image: project3,
     badge: "BRAND WEBSITE",
     title: "Build OPS",
-    meta: "UI/UX Design, Web Development, Brand Experience",
+    meta: "UI/UX Design, Web Design & Development, Brand Experience",
     categories: ["Websites"],
   },
   {
@@ -154,10 +154,14 @@ const PlumberProjects = () => {
   };
 
   return (
-    <section id="our-work" className="relative isolate w-full scroll-mt-[110px] overflow-hidden px-4">
+    <section
+      id="our-work"
+      className="relative isolate w-full scroll-mt-[110px] overflow-hidden px-4"
+    >
       {/* Background photo (pre-dimmed workshop wall). `-z-10` inside the `isolate`
           section keeps it behind the content without escaping the section. */}
-      <Image unoptimized
+      <Image
+        unoptimized
         src={projectBg}
         alt=""
         aria-hidden="true"
@@ -174,14 +178,18 @@ const PlumberProjects = () => {
         >
           {/* Hard break reproduced from the Figma frame: the colour split falls mid-line
               on row one, so the rows cannot be left to wrap freely. */}
-            <span className="text-white">Built for the Businesses That Keep Communities Running.</span>
+          <span className="text-white">
+            Built for the Businesses That Keep Communities Running.
+          </span>
         </h2>
 
         <p
           className="mx-auto mt-5 max-w-[880px] text-center text-white"
           style={introTypography}
         >
-          Explore digital solutions created for service professionals—from high-converting websites to smarter booking, customer communication, and business-management systems.
+          Explore digital solutions created for service professionals—from
+          high-converting websites to smarter booking, customer communication,
+          and business-management systems.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -216,7 +224,8 @@ const PlumberProjects = () => {
               */}
               <div className="rounded-[10px] bg-gradient-to-b from-[#B6D50033] to-[#B6D500] p-px">
                 <div className="relative overflow-hidden rounded-[10px]">
-                  <Image unoptimized
+                  <Image
+                    unoptimized
                     src={project.image}
                     alt={`${project.title} — ${project.meta}`}
                     className="aspect-[685/408] w-full object-cover"

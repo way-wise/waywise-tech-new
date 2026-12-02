@@ -1,5 +1,4 @@
 import { AssetImage } from "@/components/ui/AssetImage";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { assets } from "@/lib/assets";
@@ -8,7 +7,7 @@ import { contactHero } from "@/lib/content/contact";
 // Entrance animations are CSS only, so content never depends on JavaScript to appear.
 const textEnter = "animate-hero-text motion-reduce:animate-hero-fade";
 
-const { eyebrow, heading, description, primaryAction, secondaryAction, imageAlt: heroImageAlt } =
+const { eyebrow, heading, description, imageAlt: heroImageAlt } =
   contactHero;
 
 /**
@@ -23,7 +22,7 @@ export function ContactHero() {
   return (
     <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#f0ebe4] max-lg:min-h-0">
       <div className="absolute inset-0 hidden lg:block">
-        <AssetImage src={assets.contactHero} alt={heroImageAlt} sizes="100vw" priority className="object-cover" />
+        <AssetImage src={assets.contactHero} alt={heroImageAlt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
         {/*
           The design's gradient layer, measured against the export at 1920: left to right, solid
           sand (#eae2dd) at the left edge, fading linearly to a transparent white at 88%, the same
@@ -63,38 +62,6 @@ export function ContactHero() {
         >
           {description}
         </p>
-
-        <div
-          className={`${textEnter} mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 [animation-delay:340ms] lg:mt-[clamp(16px,1.25vw,24px)] lg:gap-x-[clamp(12px,1.042vw,20px)]`}
-        >
-          {/* No destinations in the design yet. */}
-          <ButtonLink
-            href={primaryAction.href}
-            className="h-[59px] gap-2.5 px-7 text-[20px] lg:h-[clamp(44px,3.073vw,59px)] lg:gap-[clamp(7px,0.521vw,10px)] lg:px-[clamp(18px,1.458vw,28px)] lg:text-[clamp(16px,1.042vw,20px)]"
-          >
-            {primaryAction.label}
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path
-                d="M2 9h14M10.5 3.5 16 9l-5.5 5.5"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </ButtonLink>
-          <ButtonLink
-            href={secondaryAction.href}
-            variant="secondary"
-            // As in the Industries and Our Portfolio Heroes: the outline label is heavier than
-            // semibold in the reference; an inline weight wins over ButtonLink's class.
-            style={{ fontWeight: 650 }}
-            // Its long label would not fit a 320px screen at 20px, so it steps down below 360px.
-            className="h-[59px] px-7 text-[20px] max-[359px]:px-5 max-[359px]:text-[18px] lg:h-[clamp(44px,3.073vw,59px)] lg:px-[clamp(18px,1.458vw,28px)] lg:text-[clamp(16px,1.042vw,20px)]"
-          >
-            {secondaryAction.label}
-          </ButtonLink>
-        </div>
         </div>
 
         {/* The Homepage photo grid's box (760x562 at 1920), left empty: the artwork shows through. */}

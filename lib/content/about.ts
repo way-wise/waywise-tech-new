@@ -10,7 +10,7 @@ export const aboutHero = {
   heading: { first: "A Team Passionate", second: "About", accent: "Technology" },
   description:
     "We are a global technology company helping businesses turn ideas into powerful digital products. From design to development, we build solutions that make work easier and support business growth.",
-  primaryAction: { label: "Get a Free Quote", href: "#" },
+  primaryAction: { label: "Get a Free Quote", href: "/contact#contact-form" },
   secondaryAction: { label: "Our Work", href: "/our-work" },
   highlights: ["Global Team", "Modern Solutions", "Real Business Impact"],
   image: {

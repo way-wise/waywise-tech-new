@@ -145,10 +145,9 @@ export const serviceOurWork: OurWorkContent = {
   action: undefined,
 };
 
-/** The same section on /services (owner, 2026-11-29), with a "View All Projects" button to /our-work. */
+/** The Our Work section on /services only. */
 export const servicesPageOurWork: OurWorkContent = {
-  ...serviceOurWork,
-  action: { label: "View All Projects", href: "/our-work" },
+  ...homeOurWork,
 };
 
 /** Recent Projects, identical on every Service Details page (owner decision). */
@@ -530,7 +529,7 @@ export const customSoftwareDevelopment: ServiceDetails = {
 */
 export const webDevelopment: ServiceDetails = {
   slug: "web-development",
-  title: "Web Development",
+  title: "Web Design & Development",
   metaDescription:
     "We design fast, responsive websites that build trust, improve user experiences, and turn visitors into valuable online business leads.",
   hero: {
@@ -1216,8 +1215,7 @@ export const brandingDigitalGrowth: ServiceDetails = {
       {
         number: "06",
         title: "Campaign Execution & Digital Promotion",
-        description:
-          "Launch SEO, paid ads, social media, and email campaigns.",
+        description: "Launch SEO, paid ads, social media, and email campaigns.",
         icon: "documentation",
       },
       {
