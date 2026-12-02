@@ -27,38 +27,45 @@ const categoryIcons: Record<OurWorkGalleryIcon, ReactNode> = {
   ),
   blockchain: (
     <>
-      <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />
-      <path d="M4.5 7.2 12 11.5l7.5-4.3M12 11.5V21" />
+      <rect x="3.5" y="4" width="6.5" height="4.5" rx="0.8" />
+      <rect x="13.5" y="9.75" width="7" height="4.5" rx="0.8" />
+      <rect x="13.5" y="16" width="7" height="4.5" rx="0.8" />
+      <path d="M6.75 8.5v9.75h6.75M6.75 12h6.75" />
     </>
   ),
   software: (
     <>
-      <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13" />
+      <rect x="3" y="4.5" width="18" height="15" rx="2" />
+      <path d="m9.5 9.5-2.5 2.5 2.5 2.5M14.5 9.5 17 12l-2.5 2.5M13 8.5l-2 7" />
     </>
   ),
   ai: (
     <>
-      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
-      <circle cx="12" cy="12" r="3.5" />
+      <path d="M12 4.5V7M3 11v3M21 11v3" />
+      <circle cx="12" cy="3.75" r="0.9" fill="currentColor" stroke="none" />
+      <rect x="5.5" y="7" width="13" height="11" rx="2.2" />
+      <circle cx="9.75" cy="12.5" r="1.15" fill="currentColor" stroke="none" />
+      <circle cx="14.25" cy="12.5" r="1.15" fill="currentColor" stroke="none" />
     </>
   ),
   devops: (
     <>
-      <rect x="3.5" y="4.5" width="17" height="6" rx="1.5" />
-      <rect x="3.5" y="13.5" width="17" height="6" rx="1.5" />
-      <path d="M7 7.5h.01M7 16.5h.01M14 7.5h3M14 16.5h3" />
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="18" cy="6" r="2.5" />
+      <circle cx="6" cy="18" r="2.5" />
+      <path d="M6 8.5v7M18 8.5a7 7 0 0 1-12 5" />
     </>
   ),
   uiux: (
     <>
-      <path d="M12 3.5 3.5 8l8.5 4.5L20.5 8 12 3.5Z" />
-      <path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5" />
+      <rect x="3.5" y="3.5" width="17" height="17" rx="1.8" />
+      <path d="M12 3.5v17M3.5 12H12" />
     </>
   ),
   marketing: (
     <>
-      <path d="M4 17 9.5 11.5 13.5 15 20 8" />
-      <path d="M15 8h5v5" />
+      <path d="M4 4v16h16" />
+      <path d="m7.5 14 4.5-4.5 3.5 3.5L20 8.5" />
     </>
   ),
 };
@@ -122,7 +129,7 @@ export function OurWorkGallery() {
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          strokeWidth="1.75"
+                          strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           className="size-5 sm:size-6 lg:size-7"
