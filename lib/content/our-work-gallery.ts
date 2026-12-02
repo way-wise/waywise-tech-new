@@ -153,7 +153,7 @@ export const ourWorkGallery = {
     },
     {
       id: "custom-blockchain-development",
-      eyebrow: "03 / WEB3 & LEDGERS",
+      eyebrow: "03 / DECENTRALIZED DIGITAL SYSTEMS",
       title: "Custom Blockchain Development",
       href: "/our-work/custom-blockchain-development",
       background: "#8CBAEE",
@@ -206,7 +206,7 @@ export const ourWorkGallery = {
     },
     {
       id: "custom-software-development",
-      eyebrow: "04 / BESPOKE SYSTEMS",
+      eyebrow: "04 / BESPOKE DIGITAL PRODUCTS",
       title: "Custom Software Development",
       href: "/our-work/custom-software-development",
       background: "#DBB38A",
@@ -259,7 +259,7 @@ export const ourWorkGallery = {
     },
     {
       id: "ai-ml-development",
-      eyebrow: "05 / INTELLIGENT AUTOMATION",
+      eyebrow: "05 / INTELLIGENT DIGITAL SOLUTIONS",
       title: "AI & ML Development",
       href: "/our-work/ai-ml-development",
       background: "#81C6E4",
@@ -312,7 +312,7 @@ export const ourWorkGallery = {
     },
     {
       id: "devops-automation",
-      eyebrow: "06 / CLOUD & INFRASTRUCTURE",
+      eyebrow: "06 / CLOUD & WORKFLOW AUTOMATION",
       title: "DevOps & Automation",
       href: "/our-work/devops-automation",
       background: "#B8B8AC",
@@ -365,7 +365,7 @@ export const ourWorkGallery = {
     },
     {
       id: "ui-ux-design",
-      eyebrow: "07 / PRODUCT & INTERFACE DESIGN",
+      eyebrow: "07 / DIGITAL PRODUCT EXPERIENCES",
       title: "UI/UX Design",
       href: "/our-work/ui-ux-design",
       background: "#C7BADE",
@@ -418,7 +418,7 @@ export const ourWorkGallery = {
     },
     {
       id: "digital-marketing-seo",
-      eyebrow: "08 / GROWTH & VISIBILITY",
+      eyebrow: "08 / ONLINE VISIBILITY & GROWTH",
       title: "Digital Marketing & SEO",
       href: "/our-work/digital-marketing-seo",
       background: "#D0C7AE",
