@@ -95,37 +95,37 @@ const projects: Project[] = [
   {
     image: product1,
     title: "Renovo Law Group APC",
-    meta: "UI/UX Design, Web Development, SEO",
+    meta: "UI/UX Design, Web Design & Development, SEO",
     category: "Attorney Websites",
   },
   {
     image: product2,
     title: "File Wyse",
-    meta: "UI/UX Design, Web Development, Business Formation",
+    meta: "UI/UX Design, Web Design & Development, Business Formation",
     category: "Legal Platforms",
   },
   {
     image: product3,
     title: "Arizona Accident Angel",
-    meta: "UI/UX Design, Web Development, Conversion Optimization",
+    meta: "UI/UX Design, Web Design & Development, Conversion Optimization",
     category: "Attorney Websites",
   },
   {
     image: product4,
     title: "D4A Doctors",
-    meta: "UI/UX Design, Web Development, Lead Generation",
+    meta: "UI/UX Design, Web Design & Development, Lead Generation",
     category: "Legal Platforms",
   },
   {
     image: product5,
     title: "Bespoke Legal",
-    meta: "UI/UX Design, Web Development, AI Integration",
+    meta: "UI/UX Design, Web Design & Development, AI Integration",
     category: "Legal Platforms",
   },
   {
     image: product6,
     title: "Nixtio",
-    meta: "UI/UX Design, Dashboard Design, Web Development",
+    meta: "UI/UX Design, Dashboard Design, Web Design & Development",
     category: "Client Portals",
   },
   {
@@ -146,7 +146,7 @@ const projects: Project[] = [
   {
     image: product9,
     title: "Nexora",
-    meta: "UI/UX Design, Web Development, Branding",
+    meta: "UI/UX Design, Web Design & Development, Branding",
     category: "UI/UX Design",
   },
   {
@@ -237,7 +237,8 @@ const AttorneyWork = () => {
               {/* `relative` anchors the badge; the image keeps its own baked-in
                   rounded corners, so no radius or overflow clipping is applied. */}
               <div className="relative">
-                <Image unoptimized
+                <Image
+                  unoptimized
                   src={project.image}
                   alt={project.title}
                   sizes="(min-width: 768px) 50vw, 100vw"

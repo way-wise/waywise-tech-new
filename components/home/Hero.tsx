@@ -73,7 +73,7 @@ export function Hero() {
               {heading.first}
               <br />
               {/* One text node ("Around "), as before: a separate " " node shifts the red words' sub-pixel rendering. */}
-              {`${heading.second} `}
+              {heading.second ? `${heading.second} ` : null}
               <span className="text-brand">{heading.accent}</span>
             </h1>
 

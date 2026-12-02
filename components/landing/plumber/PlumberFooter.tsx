@@ -70,11 +70,11 @@ const solutionLinks = [
 
 const industryLinks = [
   { label: "Plumbing", href: "/plumber" },
-  { label: "Electrical", href: "#" },
-  { label: "HVAC & Heating", href: "#" },
-  { label: "Construction", href: "#" },
-  { label: "Repair & Handyman", href: "#" },
-  { label: "Roofing", href: "#" },
+  { label: "Electrical", href: "/industries" },
+  { label: "HVAC & Heating", href: "/industries" },
+  { label: "Construction", href: "/industries" },
+  { label: "Repair & Handyman", href: "/industries" },
+  { label: "Roofing", href: "/industries" },
 ];
 
 const legalLinks = [

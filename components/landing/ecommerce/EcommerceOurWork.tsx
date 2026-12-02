@@ -109,21 +109,21 @@ const projects: {
     image: work1,
     badge: "ONLINE ORDERING",
     title: "OrderNest",
-    meta: "UI/UX Design, Web Development, Online Ordering",
+    meta: "UI/UX Design, Web Design & Development, Online Ordering",
     categories: ["eCommerce Stores", "Retail Websites"],
   },
   {
     image: work2,
     badge: "RESTAURANT WEBSITE",
     title: "TableNova",
-    meta: "UI/UX Design, Web Development, Reservation Flow",
+    meta: "UI/UX Design, Web Design & Development, Reservation Flow",
     categories: ["Retail Websites", "eCommerce Stores"],
   },
   {
     image: work3,
     badge: "BRAND WEBSITE",
     title: "MenuCraft",
-    meta: "UI/UX Design, Web Development, Brand Experience",
+    meta: "UI/UX Design, Web Design & Development, Brand Experience",
     categories: ["Dashboards"],
   },
   {
@@ -178,7 +178,8 @@ const EcommerceOurWork = () => {
     >
       {/* Background photo (pre-dimmed store interior). `-z-10` inside the `isolate`
           section keeps it behind the content; #1E130A shows until it paints. */}
-      <Image unoptimized
+      <Image
+        unoptimized
         src={projectBanner}
         alt=""
         aria-hidden="true"
@@ -232,7 +233,8 @@ const EcommerceOurWork = () => {
               {/* `overflow-hidden` on the wrapper is what clips the badge to the 16px
                   corner radius; the radius on the <img> alone would not contain it. */}
               <div className="relative overflow-hidden rounded-[16px]">
-                <Image unoptimized
+                <Image
+                  unoptimized
                   src={project.image}
                   alt={`${project.title} — ${project.meta}`}
                   className="aspect-[685/408] w-full object-cover border border-[#A07B62] rounded-2xl"

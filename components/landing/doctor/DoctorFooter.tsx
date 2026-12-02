@@ -44,7 +44,7 @@ const headingTypography = {
 const serviceLinks = [
   { label: "UI/UX & Product Design", href: "/services" },
   { label: "Custom Software Development", href: "/services" },
-  { label: "Web Development", href: "/services" },
+  { label: "Web Design & Development", href: "/services" },
   { label: "Mobile App Development", href: "/services" },
   { label: "AI, Data & Automation", href: "/services" },
   { label: "Branding & Digital Growth", href: "/services" },
@@ -55,19 +55,19 @@ const serviceLinks = [
 const industryLinks = [
   { label: "Healthcare & Medical", href: "/medical-it-support" },
   { label: "Legal & Professional Services", href: "/attorney" },
-  { label: "Real Estate & Construction", href: "#" },
-  { label: "Finance, Insurance & Accounting", href: "#" },
-  { label: "Retail, E-commerce & Logistics", href: "#" },
+  { label: "Real Estate & Construction", href: "/industries" },
+  { label: "Finance, Insurance & Accounting", href: "/industries" },
+  { label: "Retail, E-commerce & Logistics", href: "/ecommerce" },
 ];
 
 const companyLinks = [
-  { label: "About Us", href: "/about-us" },
-  { label: "How We Work", href: "#" },
-  { label: "Our Team", href: "#" },
-  { label: "Global Delivery", href: "#" },
-  { label: "Careers", href: "#" },
+  { label: "About Us", href: "/about" },
+  { label: "How We Work", href: "/how-we-work" },
+  { label: "Our Team", href: "/about" },
+  { label: "Global Delivery", href: "/about" },
+  { label: "Careers", href: "/contact" },
   { label: "Insights", href: "/insights" },
-  { label: "Our Work", href: "#" },
+  { label: "Our Work", href: "/our-work" },
 ];
 
 const legalLinks = [
@@ -162,7 +162,8 @@ const DoctorFooter = () => {
                 className="inline-flex shrink-0 items-center"
                 aria-label="Way Wise Tech"
               >
-                <Image unoptimized
+                <Image
+                  unoptimized
                   src={logo}
                   alt="Way Wise Tech"
                   // Intrinsic size is 190x40; width/height come from the static
@@ -173,7 +174,8 @@ const DoctorFooter = () => {
 
               <p className="mt-7 text-[#0C2F25]" style={bodyTypography}>
                 A global technology company designing and building digital
-                products for ambitious businesses in the USA, UAE, and worldwide.
+                products for ambitious businesses in the USA, UAE, and
+                worldwide.
               </p>
 
               <ul className="mt-7 flex items-center gap-3">
@@ -188,7 +190,12 @@ const DoctorFooter = () => {
                     >
                       {/* currentColor so the mark follows the link's hover colour —
                           a hardcoded stroke would stay put while the border moved. */}
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                      >
                         <path
                           d={path}
                           stroke="currentColor"

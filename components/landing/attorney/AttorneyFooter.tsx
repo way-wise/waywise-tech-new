@@ -35,7 +35,7 @@ const headingTypography = {
 const serviceLinks = [
   { label: "UI/UX & Product Design", href: "/services" },
   { label: "Custom Software Development", href: "/services" },
-  { label: "Web Development", href: "/services" },
+  { label: "Web Design & Development", href: "/services" },
   { label: "Mobile App Development", href: "/services" },
   { label: "AI, Data & Automation", href: "/services" },
   { label: "Branding & Digital Growth", href: "/services" },
@@ -46,19 +46,19 @@ const serviceLinks = [
 const industryLinks = [
   { label: "Healthcare & Medical", href: "/medical-it-support" },
   { label: "Legal & Professional Services", href: "/attorney" },
-  { label: "Real Estate & Construction", href: "#" },
-  { label: "Finance, Insurance & Accounting", href: "#" },
-  { label: "Retail, E-commerce & Logistics", href: "#" },
+  { label: "Real Estate & Construction", href: "/industries" },
+  { label: "Finance, Insurance & Accounting", href: "/industries" },
+  { label: "Retail, E-commerce & Logistics", href: "/ecommerce" },
 ];
 
 const companyLinks = [
-  { label: "About Us", href: "/about-us" },
-  { label: "How We Work", href: "#" },
-  { label: "Our Team", href: "#" },
-  { label: "Global Delivery", href: "#" },
-  { label: "Careers", href: "#" },
+  { label: "About Us", href: "/about" },
+  { label: "How We Work", href: "/how-we-work" },
+  { label: "Our Team", href: "/about" },
+  { label: "Global Delivery", href: "/about" },
+  { label: "Careers", href: "/contact" },
   { label: "Insights", href: "/insights" },
-  { label: "Our Work", href: "#" },
+  { label: "Our Work", href: "/our-work" },
 ];
 
 const legalLinks = [

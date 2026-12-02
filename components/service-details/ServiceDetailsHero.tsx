@@ -147,9 +147,8 @@ export function ServiceDetailsHero({
                 </svg>
               </Link>
             ) : (
-              /* No video or destination exists yet, so this stays a placeholder link like the rest of the site. */
               <Link
-                href="#"
+                href="/our-work"
                 className="inline-flex h-15 items-center gap-2.5 rounded-lg text-[20px] font-semibold whitespace-nowrap text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink lg:h-[clamp(44px,3.125vw,60px)] lg:gap-[clamp(7px,0.521vw,10px)] lg:text-[clamp(16px,1.042vw,20px)]"
               >
                 <svg

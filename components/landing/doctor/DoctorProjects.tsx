@@ -82,7 +82,7 @@ const projectMetaTypography = {
 const ALL = "All Projects";
 const filters = [
   ALL,
-  "Web Development",
+  "Web Design & Development",
   "UI/UX Design",
   "Mobile Apps Development",
 ] as const;
@@ -99,36 +99,36 @@ const projects: {
     image: project1,
     badge: "PATIENT PORTAL",
     title: "CarePoint",
-    meta: "UI/UX Design, Web Development, Patient Scheduling",
-    categories: ["Web Development", "UI/UX Design"],
+    meta: "UI/UX Design, Web Design & Development, Patient Scheduling",
+    categories: ["Web Design & Development", "UI/UX Design"],
   },
   {
     image: project2,
     badge: "HEALTHCARE WEBSITE",
     title: "Dentivo",
-    meta: "UI/UX Design, Web Development, SEO",
-    categories: ["Web Development", "UI/UX Design"],
+    meta: "UI/UX Design, Web Design & Development, SEO",
+    categories: ["Web Design & Development", "UI/UX Design"],
   },
   {
     image: project3,
     badge: "HEALTHCARE WEBSITE",
     title: "Niyom Care",
-    meta: "UI/UX Design, Web Development, Patient Acquisition",
-    categories: ["Web Development", "UI/UX Design"],
+    meta: "UI/UX Design, Web Design & Development, Patient Acquisition",
+    categories: ["Web Design & Development", "UI/UX Design"],
   },
   {
     image: project4,
     badge: "PRACTICE MANAGEMENT",
     title: "Mycliniq",
-    meta: "UI/UX Design, Care Coordination, Web Development",
-    categories: ["Web Development", "UI/UX Design"],
+    meta: "UI/UX Design, Care Coordination, Web Design & Development",
+    categories: ["Web Design & Development", "UI/UX Design"],
   },
   {
     image: project5,
     badge: "HEALTHCARE WEBSITE",
     title: "Sarah Health",
-    meta: "UI/UX Design, Web Development, AI Integration",
-    categories: ["Web Development", "UI/UX Design"],
+    meta: "UI/UX Design, Web Design & Development, AI Integration",
+    categories: ["Web Design & Development", "UI/UX Design"],
   },
   {
     image: project6,
@@ -162,7 +162,10 @@ const DoctorProjects = () => {
   };
 
   return (
-    <section id="our-work" className="w-full scroll-mt-[130px] bg-[#F5F7FC] px-4">
+    <section
+      id="our-work"
+      className="w-full scroll-mt-[130px] bg-[#F5F7FC] px-4"
+    >
       <div className="mx-auto w-full max-w-[1320px] py-16 lg:py-[100px]">
         <h2
           className="text-center text-[30px] leading-[1.15] sm:text-[40px] lg:text-[52px]"
@@ -201,7 +204,9 @@ const DoctorProjects = () => {
                 aria-pressed={isActive}
                 style={buttonTypography}
                 className={`rounded-[60px] border border-[#3191EA] px-[30px] py-2 whitespace-nowrap transition-colors duration-200 hover:bg-[#3191EA] hover:text-white ${
-                  isActive ? "bg-[#3191EA] text-white" : "bg-transparent text-[#3191EA]"
+                  isActive
+                    ? "bg-[#3191EA] text-white"
+                    : "bg-transparent text-[#3191EA]"
                 }`}
               >
                 {filter}
@@ -220,7 +225,8 @@ const DoctorProjects = () => {
               */}
               <div className="rounded-[16px] bg-gradient-to-b from-[#007AFF]/20 to-[#007AFF] p-px">
                 <div className="relative overflow-hidden rounded-[16px]">
-                  <Image unoptimized
+                  <Image
+                    unoptimized
                     src={project.image}
                     alt={`${project.title} — ${project.meta}`}
                     className="aspect-[660/408] w-full object-cover"
@@ -237,7 +243,10 @@ const DoctorProjects = () => {
               </div>
 
               {/* h3: nested under this section's h2. */}
-              <h3 className="mt-7 text-[#011139]" style={projectTitleTypography}>
+              <h3
+                className="mt-7 text-[#011139]"
+                style={projectTitleTypography}
+              >
                 {project.title}
               </h3>
               <p className="mt-3 text-[#4B5563]" style={projectMetaTypography}>

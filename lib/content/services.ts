@@ -158,12 +158,22 @@ export const servicesSection = {
  * design has no destinations yet.
  */
 export const servicesHero = {
-  eyebrow: "Our Services",
+  eyebrow: "OUR SERVICES",
   /** The first line is ink; the second is the red `accent`. */
-  heading: { first: "Smart Digital Solutions", accent: "for Your Business" },
+  heading: { first: "Technology Built Around", accent: "Your Business Goals" },
   description:
-    "We help businesses design, build, and grow with modern technology. Explore our services and find the right solution for your business.",
-  primaryAction: { label: "Start Your Project", href: "/contact#contact-form" },
-  secondaryAction: { label: "Explore Our Services", href: "#all-services" },
-  features: ["Custom Solutions", "Experienced Team", "Modern Technology"],
+    "Discover how our technology expertise and comprehensive digital solutions help transform your ideas, simplify operations, and accelerate business growth.",
+  primaryAction: { label: "Explore Our Work", href: "#services-our-work" },
+  secondaryAction: {
+    label: "Discuss Your Project",
+    href: "/contact#contact-form",
+  },
+  features: [
+    "Custom Software Development",
+    "Web Design & Development",
+    "UI/UX Design",
+    "Mobile Apps",
+    "AI-Powered Digital Solutions",
+    "SaaS Development",
+  ],
 };

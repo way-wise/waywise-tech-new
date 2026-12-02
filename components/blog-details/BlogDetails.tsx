@@ -287,14 +287,13 @@ export function BlogDetails({ article }: { article?: InsightsArticle }) {
                   <p className="mt-2 text-[17px] leading-[1.6] text-black lg:mt-[9px] lg:text-[24px] lg:leading-[30px]">
                     {post.excerpt}
                   </p>
-                  {/* The posts' own pages do not exist yet. */}
-                  <a
-                    href="#"
+                  <Link
+                    href="/insights"
                     className={`mt-4 inline-flex items-center gap-2 text-[18px] leading-[1.25] font-semibold ${NAVY} lg:mt-[18px] lg:text-[25px]`}
                   >
                     Read More
                     <Arrow className="size-4" />
-                  </a>
+                  </Link>
                 </div>
               </article>
             </li>

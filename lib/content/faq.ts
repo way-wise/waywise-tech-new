@@ -2,15 +2,14 @@ import { assets } from "@/lib/assets";
 
 /**
  * The FAQ page Hero, as written in its reference ("Hero Section (1).png", the FAQ version).
- * "Start Your Project" has no destination yet ("#"); "Contact Our Team" points at the existing
- * Contact Us page.
+ * Both buttons point at the Contact Us form.
  */
 export const faqHero = {
   eyebrow: "Frequently Asked Questions",
   heading: { first: "Have Questions?", accent: "We Have Answers." },
   description:
     "Find answers to common questions about our services, project process, pricing, and support. We're here to make things simple for you.",
-  primaryAction: { label: "Start Your Project", href: "#" },
+  primaryAction: { label: "Start Your Project", href: "/contact#contact-form" },
   secondaryAction: { label: "Contact Our Team", href: "/contact#contact-form" },
   image: {
     src: assets.faqHero,
