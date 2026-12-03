@@ -1,12 +1,11 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
+import { CardStack } from "@/components/motion/CardStack";
+import { stackCard, stackHeader } from "@/components/motion/cardStackClasses";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { Container } from "@/components/ui/Container";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { MaskLine } from "@/components/motion/MaskLine";
-import { Reveal } from "@/components/motion/Reveal";
-import { revealOrder } from "@/components/motion/revealOrder";
 import {
   ourWorkGallery,
   type OurWorkGalleryIcon,
@@ -79,45 +78,40 @@ export function OurWorkGallery() {
       aria-labelledby="portfolio-projects-heading"
       className="bg-sand"
     >
-      <Container className="py-14 md:py-20 lg:py-24">
-        <Reveal each>
-          <div className="flex flex-col items-center text-center">
-            <SectionEyebrow
-              size="title"
-              className="ww-rise justify-center"
-            >
-              {eyebrow}
-            </SectionEyebrow>
-            <SectionHeading
-              id="portfolio-projects-heading"
-              size="subtitle"
-              className="mt-2 lg:mt-2.5"
-            >
-              <MaskLine order={1}>
-                {heading.first}{" "}
-                <span className="text-brand">{heading.accent}</span>
-              </MaskLine>
-            </SectionHeading>
-            <p
-              style={revealOrder(3)}
-              className="ww-rise mt-3 max-w-[38em] text-[16px] leading-normal text-steel sm:text-[17px] lg:text-[18px]"
-            >
-              {description}
-            </p>
-          </div>
+      <Container className="pt-10 pb-14 md:pt-12 md:pb-20 lg:pt-14 lg:pb-24">
+        <div className={`flex flex-col items-center text-center ${stackHeader}`}>
+          <SectionEyebrow
+            size="title"
+            className="justify-center"
+          >
+            {eyebrow}
+          </SectionEyebrow>
+          <SectionHeading
+            id="portfolio-projects-heading"
+            size="subtitle"
+            className="mt-2 lg:mt-2.5"
+          >
+            {heading.first}{" "}
+            <span className="text-brand">{heading.accent}</span>
+          </SectionHeading>
+          <p className="mt-3 max-w-[38em] text-[16px] leading-normal text-steel sm:text-[17px] lg:text-[18px]">
+            {description}
+          </p>
+        </div>
 
-          <div className="mt-8 flex flex-col gap-6 sm:mt-10 sm:gap-7 md:mt-12 lg:gap-8.5">
-            {groups.map((group, groupIndex) => {
-              const isLightText = group.textTone === "light";
-              return (
+        <CardStack className="mt-6 flex flex-col gap-6 sm:mt-8 sm:gap-7 lg:mt-8 lg:gap-8.5">
+          {groups.map((group, groupIndex) => {
+            const isLightText = group.textTone === "light";
+            return (
+              <li
+                key={group.id}
+                className={stackCard}
+                style={{ "--i": groupIndex } as CSSProperties}
+              >
                 <section
-                  key={group.id}
                   aria-labelledby={`${group.id}-heading`}
-                  style={{
-                    backgroundColor: group.background,
-                    ...revealOrder(4 + Math.min(groupIndex, 4)),
-                  }}
-                  className="ww-rise rounded-2xl p-4 sm:p-5 md:p-6 lg:p-7"
+                  style={{ backgroundColor: group.background }}
+                  className="rounded-2xl p-4 sm:p-5 md:p-6 lg:p-7"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                     <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
@@ -207,10 +201,10 @@ export function OurWorkGallery() {
                     ))}
                   </ul>
                 </section>
-              );
-            })}
-          </div>
-        </Reveal>
+              </li>
+            );
+          })}
+        </CardStack>
       </Container>
     </section>
   );

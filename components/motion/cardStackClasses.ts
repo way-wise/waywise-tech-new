@@ -21,6 +21,6 @@ export const stackHeader = "lg:motion-safe:sticky lg:top-(--stack-head)";
  */
 export const stackCard = [
   "motion-safe:sticky",
-  "top-[min(calc(var(--t)+var(--i)*16px),calc(100svh-var(--card-height)-12px))]",
+  "top-[max(var(--t),min(calc(var(--t)+var(--i)*16px),calc(100svh-var(--card-height)-12px)))]",
   "[--t:88px] md:[--t:96px] lg:[--t:var(--stack-top)]",
 ].join(" ");
