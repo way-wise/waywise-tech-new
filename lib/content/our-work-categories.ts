@@ -645,6 +645,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Websites Built to", accent: "Convert" },
       description:
         "Fast, responsive, and search-ready websites designed to turn visitors into qualified leads and loyal customers.",
+      imageSrc: "/images/our%20portfolio/hero-bg/web-design-hero-bg.png",
+      imageAlt: "Web design and development showcase displayed on a laptop in a warm studio workspace",
     },
     projectsSection: {
       eyebrow: "Website Case Studies",
@@ -722,6 +724,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Mobile Apps Users", accent: "Love" },
       description:
         "Native and cross-platform iOS and Android apps engineered for speed, intuitive onboarding, and daily engagement.",
+      imageSrc: "/images/our%20portfolio/hero-bg/mobile-app-hero-bg.png",
+      imageAlt: "Mobile app development showcase featuring banking, food delivery, and beauty apps on smartphones",
     },
     projectsSection: {
       eyebrow: "Mobile App Case Studies",
@@ -799,6 +803,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Scalable SaaS", accent: "Platforms" },
       description:
         "Multi-tenant cloud applications built with clean data visualizations, role-based permissions, and AI automation.",
+      imageSrc: "/images/our%20portfolio/hero-bg/software-hero-bg.png",
+      imageAlt: "SaaS platform and custom software dashboard displayed on a desktop monitor",
     },
     projectsSection: {
       eyebrow: "SaaS Case Studies",
@@ -876,6 +882,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Software Tailored to", accent: "Your Operations" },
       description:
         "Bespoke internal tools, client portals, and workflow engines designed around how your teams actually work.",
+      imageSrc: "/images/our%20portfolio/hero-bg/software-hero-bg.png",
+      imageAlt: "Custom software operations dashboard displayed on a desktop monitor",
     },
     projectsSection: {
       eyebrow: "Custom Software Case Studies",
@@ -953,6 +961,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Interfaces Designed for", accent: "Clarity" },
       description:
         "Research-led wireframes, scalable design systems, and polished web and mobile interfaces built for effortless usability.",
+      imageSrc: "/images/our%20portfolio/hero-bg/uiux-hero-bg.png",
+      imageAlt: "UI/UX design wireframes, tablet interface, and mobile screens in a warm studio setting",
     },
     projectsSection: {
       eyebrow: "UI/UX Design Case Studies",
@@ -1030,6 +1040,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Commerce Experiences That", accent: "Scale" },
       description:
         "High-converting storefronts, mobile shopping apps, and fulfillment-ready checkout systems built for modern retail brands.",
+      imageSrc: "/images/our%20portfolio/hero-bg/web-design-hero-bg.png",
+      imageAlt: "eCommerce storefront and web experience displayed on a laptop in a warm studio workspace",
     },
     projectsSection: {
       eyebrow: "eCommerce Case Studies",
@@ -1097,6 +1109,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Brand Systems Built for", accent: "Digital Growth" },
       description:
         "Distinctive visual identities, typography systems, and digital brand guidelines that stay consistent across every touchpoint.",
+      imageSrc: "/images/our%20portfolio/hero-bg/uiux-hero-bg.png",
+      imageAlt: "Digital branding and product design showcase across tablet and mobile devices",
     },
     projectsSection: {
       eyebrow: "Branding Case Studies",
@@ -1159,6 +1173,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Measurable Visibility &", accent: "Growth" },
       description:
         "Technical SEO, local map-pack optimization, paid search analytics, and lifecycle email campaigns built for ROI.",
+      imageSrc: "/images/our%20portfolio/hero-bg/dm-seo-hero-bg.png",
+      imageAlt: "Digital marketing and SEO analytics dashboard displayed on desktop and tablet screens",
     },
     projectsSection: {
       eyebrow: "Marketing & SEO Case Studies",
@@ -1231,6 +1247,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Reliable Cloud &", accent: "Automation" },
       description:
         "Automated CI/CD pipelines, Kubernetes orchestration, cloud cost governance, and resilient disaster recovery.",
+      imageSrc: "/images/our%20portfolio/hero-bg/devops-hero-bg.png",
+      imageAlt: "DevOps and cloud automation dashboard displayed on a studio monitor",
     },
     projectsSection: {
       eyebrow: "DevOps & Automation Case Studies",
@@ -1293,6 +1311,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Practical AI Built for", accent: "Production" },
       description:
         "Document extraction, grounded RAG assistants, computer vision inspection, and intelligent customer workflows.",
+      imageSrc: "/images/our%20portfolio/hero-bg/aiml-hero-bg.png",
+      imageAlt: "AI and machine learning extraction interface displayed on a desktop monitor",
     },
     projectsSection: {
       eyebrow: "AI & ML Case Studies",
@@ -1355,6 +1375,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       heading: { first: "Trusted Decentralized", accent: "Systems" },
       description:
         "Audit-ready ledgers, automated smart contract workflows, supply chain provenance, and tokenized asset portals.",
+      imageSrc: "/images/our%20portfolio/hero-bg/blockchain-hero-bg.png",
+      imageAlt: "Custom blockchain and decentralized ledger interface displayed on a desktop monitor",
     },
     projectsSection: {
       eyebrow: "Blockchain Case Studies",

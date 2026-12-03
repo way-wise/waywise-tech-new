@@ -82,12 +82,12 @@ export function MissionVision() {
               >
                 <h3
                   id={`mission-vision-${card.title.accent.toLowerCase()}`}
-                  className="text-[32px] leading-[1.15] font-semibold tracking-[-0.015em] text-navy lg:text-[max(30px,calc(var(--u)*47))]"
+                  className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-navy lg:text-[max(24px,calc(var(--u)*32))]"
                 >
                   {`${card.title.first} `}
                   <span className="text-brand">{card.title.accent}</span>
                 </h3>
-                <p className="mt-3 text-[17px] leading-[1.45] text-ink-muted lg:mt-[calc(var(--u)*20)] lg:text-[max(17px,calc(var(--u)*26))] lg:leading-[1.385]">
+                <p className="mt-3 text-[16px] leading-[1.5] text-ink-muted lg:mt-[calc(var(--u)*16)] lg:text-[max(15px,calc(var(--u)*20))] lg:leading-[1.5]">
                   {card.text}
                 </p>
               </article>

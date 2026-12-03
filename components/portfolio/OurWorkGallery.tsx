@@ -185,12 +185,7 @@ export function OurWorkGallery() {
                               ))}
                             </ul>
                             <h4 className="mt-2.5 text-[20px] leading-snug font-semibold text-ink sm:mt-3 sm:text-[22px] lg:text-[28px] lg:leading-7">
-                              <Link
-                                href={project.href}
-                                className="outline-none transition-colors hover:text-brand after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-ink"
-                              >
-                                {project.title}
-                              </Link>
+                              {project.title}
                             </h4>
                             <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted sm:text-[17px] lg:text-[20px] lg:leading-7.5">
                               {project.description}

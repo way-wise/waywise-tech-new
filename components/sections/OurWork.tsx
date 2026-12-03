@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import { CardStack } from "@/components/motion/CardStack";
 import { stackCard, stackHeader } from "@/components/motion/cardStackClasses";
 import { AssetImage } from "@/components/ui/AssetImage";
@@ -109,12 +108,7 @@ export function OurWork({
                     {`  /  ${project.industryLabel ?? industryLabel}`}
                   </p>
                   <h3 className="mt-1.5 text-[24px] leading-tight font-semibold text-navy lg:text-[clamp(22px,1.667vw,32px)]">
-                    <Link
-                      href="/case-study"
-                      className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-navy"
-                    >
-                      {project.title}
-                    </Link>
+                    {project.title}
                   </h3>
                   <p className="mt-1.5 max-w-[21.5em] text-[17px] leading-[1.364] text-steel max-[1599px]:text-pretty lg:text-[clamp(16px,1.146vw,22px)]">
                     {project.summary ?? summary}

@@ -142,12 +142,7 @@ export function PortfolioProjects({
                       ))}
                     </ul>
                     <h3 className="mt-3 text-[24px] leading-tight font-semibold text-ink lg:mt-[calc(var(--u)*14)] lg:text-[max(20px,calc(var(--u)*28))]">
-                      <Link
-                        href={("href" in project && project.href) || "/case-study"}
-                        className="outline-none transition-colors hover:text-brand after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-ink"
-                      >
-                        {project.title}
-                      </Link>
+                      {project.title}
                     </h3>
                     <p className="mt-2 text-[16px] leading-normal text-ink-muted lg:mt-[calc(var(--u)*10)] lg:text-[max(15px,calc(var(--u)*20))]">
                       {project.description}
