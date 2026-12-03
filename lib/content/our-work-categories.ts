@@ -1,8 +1,7 @@
-import { assets } from "@/lib/assets";
 import type { WorkProcessContent } from "@/lib/content/home";
 import type { servicesFaq } from "@/lib/content/faq";
 import type { industriesTrustSection, industryStats } from "@/lib/content/industries";
-import { portfolioHero, portfolioProjects, type PortfolioProject } from "@/lib/content/portfolio";
+import { portfolioHero, type PortfolioProject } from "@/lib/content/portfolio";
 
 export type PortfolioHeroContent = {
   eyebrow: string;
@@ -59,6 +58,578 @@ function makeCategoryProjects(
   }));
 }
 
+type CatalogEntry = Omit<PortfolioProjectItem, "id" | "categories" | "href">;
+
+const catalog = {
+  // Mobile Apps
+  lexySkinAi: {
+    title: "Lexy AI Skin Analysis App",
+    description:
+      "AI-powered skincare mobile app with guided facial scanning, personalized routines, and daily progress tracking.",
+    tags: ["AI Beauty", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/mobile-app/mobile-app1.png",
+      width: 2691,
+      height: 1922,
+      alt: "Lexy AI skin analysis mobile app displaying facial scan and skincare recommendations on a smartphone",
+    },
+  },
+  ibankingApp: {
+    title: "iBanking Digital Banking App",
+    description:
+      "Mobile banking experience with instant balance visibility, fund transfers, bill payments, and fixed deposit management.",
+    tags: ["FinTech", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/mobile-app/mobile-app2.png",
+      width: 2150,
+      height: 1373,
+      alt: "iBanking mobile app showing account balance, quick transfer, and bill payment screens",
+    },
+  },
+  realEstateMobile: {
+    title: "Property Finder Mobile App",
+    description:
+      "Real estate search app featuring interactive map discovery, curated property galleries, and instant agent inquiries.",
+    tags: ["PropTech", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/mobile-app/mobile-app3.png",
+      width: 1672,
+      height: 1193,
+      alt: "Real estate mobile app showing property listings, detail view, and interactive map search",
+    },
+  },
+  foodDeliveryApp: {
+    title: "Food Delivery Ordering App",
+    description:
+      "Consumer food ordering app with category browsing, custom meal builders, cart management, and live delivery tracking.",
+    tags: ["FoodTech", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/mobile-app/mobile-app4.png",
+      width: 2016,
+      height: 1440,
+      alt: "Food delivery mobile app displaying menu categories, meal customization, and cart checkout",
+    },
+  },
+  shoplineApp: {
+    title: "Shopline eCommerce Mobile App",
+    description:
+      "Modern retail shopping app featuring curated product discovery, instant cart management, and streamlined mobile checkout.",
+    tags: ["eCommerce", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/mobile-app/mobile-app5.png",
+      width: 2016,
+      height: 1440,
+      alt: "Shopline eCommerce mobile app displaying product catalog, shopping cart, and checkout screens",
+    },
+  },
+  fitnessTrackerApp: {
+    title: "Fitness & Activity Tracker App",
+    description:
+      "Health and workout companion tracking daily step goals, HIIT workout summaries, calories burned, and heart rate zones.",
+    tags: ["Health & Fitness", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/mobile-app/mobile-app6.png",
+      width: 2016,
+      height: 1440,
+      alt: "Fitness tracker mobile app showing daily step goals, HIIT workout summary, and heart rate metrics",
+    },
+  },
+
+  // Websites
+  zealousLaw: {
+    title: "Zealous Personal Injury Law Website",
+    description:
+      "High-converting legal website with attorney credentials, case evaluation intake forms, and responsive mobile navigation.",
+    tags: ["Law & Legal", "Web Design"],
+    image: {
+      src: "/images/our%20portfolio/websites/website1.png",
+      width: 2016,
+      height: 1440,
+      alt: "Zealous Law Firm responsive website displayed across desktop and mobile devices",
+    },
+  },
+  mitchellRileyLaw: {
+    title: "Mitchell & Riley Law Firm Website",
+    description:
+      "Practice-area website for family, personal injury, estate, and criminal defense attorneys built for trust and clarity.",
+    tags: ["Law & Legal", "Web Design"],
+    image: {
+      src: "/images/our%20portfolio/websites/website2.png",
+      width: 2016,
+      height: 1440,
+      alt: "Mitchell & Riley Law Firm website showcasing practice areas and consultation booking",
+    },
+  },
+  captivateInfluence: {
+    title: "Captivate Influence Agency Platform",
+    description:
+      "Executive coaching and media authority website built to showcase expert credentials, client impact, and booking funnels.",
+    tags: ["Brand Website", "Lead Gen"],
+    image: {
+      src: "/images/our%20portfolio/websites/website3.png",
+      width: 2016,
+      height: 1440,
+      alt: "Captivate Influence website showcasing executive coaching and media placement services",
+    },
+  },
+  arizonaAccidentAngel: {
+    title: "Arizona Accident Angel Portal",
+    description:
+      "Rapid-intake accident assistance website with structured claim qualification forms and mobile-first consultation flows.",
+    tags: ["Lead Gen", "Law & Legal"],
+    image: {
+      src: "/images/our%20portfolio/websites/website4.png",
+      width: 2016,
+      height: 1440,
+      alt: "Arizona Accident Angel website displaying emergency legal help and consultation intake form",
+    },
+  },
+  akSignWraps: {
+    title: "AK Sign Custom Car Wraps Website",
+    description:
+      "Local service showcase highlighting 1,500+ wrapped vehicles, 4.9-star Google reviews, and fast quote requests.",
+    tags: ["Automotive", "Web Design"],
+    image: {
+      src: "/images/our%20portfolio/websites/website5.png",
+      width: 2016,
+      height: 1440,
+      alt: "AK Sign Car Wraps website featuring vehicle wrap showcase, Google rating, and quote request CTA",
+    },
+  },
+  recycleEbikes: {
+    title: "ReCycle E-Bikes Storefront",
+    description:
+      "Electric bike eCommerce website combining product storytelling, sustainability metrics, and an integrated online cart.",
+    tags: ["eCommerce", "Web Design"],
+    image: {
+      src: "/images/our%20portfolio/websites/website6.png",
+      width: 2016,
+      height: 1440,
+      alt: "ReCycle E-Bikes eCommerce website with electric bicycle hero showcase and shopping cart",
+    },
+  },
+
+  // Blockchain
+  sharedAuditLedger: {
+    title: "Shared Audit Records Ledger",
+    description:
+      "Multi-organization immutable audit trail tracking record creation, reviews, and approvals with cryptographic verification.",
+    tags: ["Audit Trail", "Blockchain"],
+    image: {
+      src: "/images/our%20portfolio/blockchain/blockchain1.png",
+      width: 2016,
+      height: 1440,
+      alt: "Shared Audit Records blockchain ledger showing verified multi-organization approval logs",
+    },
+  },
+  smartContractWorkflows: {
+    title: "Smart Contract Workflows Portal",
+    description:
+      "Automated vendor payment and escrow workflow tracking milestones from submission and approval through fund release.",
+    tags: ["Smart Contracts", "FinTech"],
+    image: {
+      src: "/images/our%20portfolio/blockchain/blockchain2.png",
+      width: 2016,
+      height: 1440,
+      alt: "Smart Contract Workflows dashboard showing automated vendor payment approval and release stages",
+    },
+  },
+  coffeeSupplyChain: {
+    title: "Coffee Supply Chain Traceability",
+    description:
+      "End-to-end provenance dashboard verifying coffee shipment lots from origin farm and processing through warehouse delivery.",
+    tags: ["Supply Chain", "Blockchain"],
+    image: {
+      src: "/images/our%20portfolio/blockchain/blockchain3.png",
+      width: 2016,
+      height: 1440,
+      alt: "Supply chain traceability portal tracking verified coffee shipment stages from origin to delivery",
+    },
+  },
+  digitalProductPassport: {
+    title: "Digital Product Passport App",
+    description:
+      "QR-verified mobile passport revealing product origin, recycled materials breakdown, and full manufacturing journey.",
+    tags: ["Product Passport", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/blockchain/blockchain4.png",
+      width: 2016,
+      height: 1440,
+      alt: "Digital Product Passport mobile app displaying QR verification, origin, and material breakdown",
+    },
+  },
+  tokenizedProperties: {
+    title: "Tokenized Real Estate Portal",
+    description:
+      "Fractional property ownership platform managing tokenized commercial assets, unit allocations, and verified ownership records.",
+    tags: ["Tokenization", "PropTech"],
+    image: {
+      src: "/images/our%20portfolio/blockchain/blockchain5.png",
+      width: 1672,
+      height: 1193,
+      alt: "Tokenized Properties web portal displaying commercial real estate units and ownership records",
+    },
+  },
+  rewardsWalletApp: {
+    title: "Rewards Wallet & Loyalty App",
+    description:
+      "Tokenized customer loyalty mobile wallet for earning points and redeeming retail vouchers and partner perks.",
+    tags: ["Loyalty", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/blockchain/blockchain6.png",
+      width: 2016,
+      height: 1440,
+      alt: "Rewards Wallet mobile app showing loyalty point balance and redeemable retail vouchers",
+    },
+  },
+
+  // Custom Software
+  fieldServiceApp: {
+    title: "Field Service Dispatch & Work Orders",
+    description:
+      "Tablet and mobile operations suite for scheduling technicians, managing HVAC work orders, and tracking on-site completion.",
+    tags: ["Field Service", "Custom Software"],
+    image: {
+      src: "/images/our%20portfolio/software/software1.png",
+      width: 2016,
+      height: 1440,
+      alt: "Field service management application showing dispatch calendar and HVAC work order details",
+    },
+  },
+  inventoryOrderSystem: {
+    title: "Inventory & Order Management System",
+    description:
+      "Centralized warehouse platform monitoring 12,000+ SKUs, open purchase orders, stock alerts, and outbound shipments.",
+    tags: ["Operations", "Custom Software"],
+    image: {
+      src: "/images/our%20portfolio/software/software2.png",
+      width: 2016,
+      height: 1440,
+      alt: "Inventory and order management dashboard tracking SKU levels, open orders, and shipments",
+    },
+  },
+  purchaseApprovalsPortal: {
+    title: "Purchase Request Approvals Portal",
+    description:
+      "Internal procurement workflow routing purchase requests through manager review, budget checks, and final approval.",
+    tags: ["Procurement", "Workflow"],
+    image: {
+      src: "/images/our%20portfolio/software/software3.png",
+      width: 2016,
+      height: 1440,
+      alt: "Purchase request approvals portal showing multi-step review status and pending requests",
+    },
+  },
+  crmSalesPipeline: {
+    title: "Enterprise CRM & Sales Pipeline",
+    description:
+      "Custom Kanban sales pipeline unifying New, Qualified, Proposal, and Won deal stages with team activity tracking.",
+    tags: ["CRM", "Custom Software"],
+    image: {
+      src: "/images/our%20portfolio/software/software4.png",
+      width: 2016,
+      height: 1440,
+      alt: "Custom CRM Kanban board displaying New, Qualified, Proposal, and Won deal stages",
+    },
+  },
+  clientDocumentPortal: {
+    title: "Secure Client Document Portal",
+    description:
+      "Guided onboarding and document-request portal keeping clients aligned across multi-step verification checklists.",
+    tags: ["Client Portal", "Custom Software"],
+    image: {
+      src: "/images/our%20portfolio/software/software5.png",
+      width: 2016,
+      height: 1440,
+      alt: "Client portal interface showing document request checklist and three-step onboarding progress",
+    },
+  },
+  hrLeaveManagementApp: {
+    title: "HR & Leave Management Mobile App",
+    description:
+      "Workforce mobile app with attendance analytics, leave balance visibility, and one-tap manager approval workflows.",
+    tags: ["HR Tech", "Mobile App"],
+    image: {
+      src: "/images/our%20portfolio/software/software6.png",
+      width: 2016,
+      height: 1440,
+      alt: "HR and leave management mobile app showing attendance summary and manager leave approvals",
+    },
+  },
+
+  // AI & ML + Property SaaS
+  aiInvoiceExtraction: {
+    title: "AI Invoice & Document Extraction",
+    description:
+      "Automated OCR and NLP pipeline that parses incoming PDF invoices into structured vendor, line-item, and total fields.",
+    tags: ["Document AI", "Automation"],
+    image: {
+      src: "/images/our%20portfolio/ai-ml/ai-ml1.png",
+      width: 2016,
+      height: 1440,
+      alt: "AI document extraction interface converting a scanned invoice into structured fields",
+    },
+  },
+  enterpriseRagAssistant: {
+    title: "Enterprise RAG Knowledge Assistant",
+    description:
+      "Internal AI assistant answering employee policy questions with grounded citations from verified company PDFs.",
+    tags: ["RAG Chatbot", "GenAI"],
+    image: {
+      src: "/images/our%20portfolio/ai-ml/ai-ml3.png",
+      width: 2016,
+      height: 1440,
+      alt: "Enterprise AI knowledge assistant answering a remote work policy question with source PDFs",
+    },
+  },
+  propertyManagementSaas: {
+    title: "Property Management SaaS Platform",
+    description:
+      "Multi-property operations dashboard tracking occupancy rates, monthly rent collection, unit mix, and maintenance requests.",
+    tags: ["PropTech", "SaaS"],
+    image: {
+      src: "/images/our%20portfolio/ai-ml/ai-ml5.png",
+      width: 2016,
+      height: 1440,
+      alt: "Property management SaaS dashboard showing 48 properties, 95% occupancy, and rent collection analytics",
+    },
+  },
+  computerVisionInspection: {
+    title: "Computer Vision Defect Inspection",
+    description:
+      "Real-time manufacturing vision system detecting surface scratches and component anomalies on high-precision metal parts.",
+    tags: ["Computer Vision", "AI/ML"],
+    image: {
+      src: "/images/our%20portfolio/ai-ml/ai-ml6.png",
+      width: 2016,
+      height: 1440,
+      alt: "Computer vision quality inspection rig highlighting a surface scratch defect on a metal component",
+    },
+  },
+
+  // DevOps & Cloud (including ai-ml2 & ai-ml4 which are DevOps dashboards)
+  backupDisasterRecovery: {
+    title: "Backup & Disaster Recovery Portal",
+    description:
+      "Automated cloud backup and point-in-time recovery console monitoring snapshot health, schedules, and restore readiness.",
+    tags: ["Disaster Recovery", "Cloud"],
+    image: {
+      src: "/images/our%20portfolio/ai-ml/ai-ml2.png",
+      width: 2016,
+      height: 1440,
+      alt: "Backup and disaster recovery console showing healthy backup history and point-in-time restore options",
+    },
+  },
+  kubernetesManagement: {
+    title: "Kubernetes Deployment Management",
+    description:
+      "Cluster control plane tracking rolling pod updates, readiness checks, service replicas, and zero-downtime releases.",
+    tags: ["Kubernetes", "DevOps"],
+    image: {
+      src: "/images/our%20portfolio/ai-ml/ai-ml4.png",
+      width: 2016,
+      height: 1440,
+      alt: "Kubernetes deployment management dashboard showing 12 healthy deployments and rollout status",
+    },
+  },
+  aiSupportInbox: {
+    title: "Omnichannel AI Customer Support",
+    description:
+      "Unified support inbox and AI chatbot resolving order tracking, address updates, and return requests across web and mobile.",
+    tags: ["AI Support", "SaaS"],
+    image: {
+      src: "/images/our%20portfolio/devops/devops1.png",
+      width: 2016,
+      height: 1440,
+      alt: "Omnichannel customer support inbox and mobile AI chatbot resolving order tracking queries",
+    },
+  },
+  cloudIaC: {
+    title: "Cloud Infrastructure as Code",
+    description:
+      "Visual Terraform and IaC review console for previewing VPC, compute, network, and storage changes before production apply.",
+    tags: ["Cloud IaC", "Automation"],
+    image: {
+      src: "/images/our%20portfolio/devops/devops2.png",
+      width: 2016,
+      height: 1440,
+      alt: "Cloud Infrastructure as Code console displaying VPC topology and pending compute and storage changes",
+    },
+  },
+  monitoringAlerting: {
+    title: "Service Monitoring & Alerting",
+    description:
+      "Dual-screen observability suite tracking service latency trends, 99.95% uptime SLAs, and prioritized alert triage.",
+    tags: ["Observability", "DevOps"],
+    image: {
+      src: "/images/our%20portfolio/devops/devops3.png",
+      width: 2016,
+      height: 1440,
+      alt: "Service monitoring and alerting dashboards showing latency trend, uptime metrics, and alert inbox",
+    },
+  },
+  cloudCostOptimization: {
+    title: "Cloud Cost Optimization Dashboard",
+    description:
+      "FinOps analytics platform surfacing idle instances, service-level cloud spend breakdowns, and 17% monthly savings.",
+    tags: ["FinOps", "Cloud"],
+    image: {
+      src: "/images/our%20portfolio/devops/devops4.png",
+      width: 2016,
+      height: 1440,
+      alt: "Cloud cost optimization dashboard highlighting monthly spend trends and idle resource savings",
+    },
+  },
+  cicdPipeline: {
+    title: "CI/CD Pipeline Automation",
+    description:
+      "Automated build, test, and production deployment dashboard providing instant run visibility and rollback confidence.",
+    tags: ["CI/CD", "Release Ops"],
+    image: {
+      src: "/images/our%20portfolio/devops/devops5.png",
+      width: 2016,
+      height: 1440,
+      alt: "CI/CD pipeline automation dashboard showing build, test, and deploy stages and recent runs",
+    },
+  },
+
+  // Digital Marketing & SEO
+  paidSearchAnalytics: {
+    title: "Paid Search & PPC Analytics",
+    description:
+      "Multi-campaign performance dashboard monitoring budget pacing, conversion volume, and ROAS across search channels.",
+    tags: ["Paid Search", "Analytics"],
+    image: {
+      src: "/images/our%20portfolio/dm-seo/dmseo1.png",
+      width: 2016,
+      height: 1440,
+      alt: "Paid search analytics dashboard displaying conversions, budget pacing, and campaign conversion rates",
+    },
+  },
+  teamScheduleCalendar: {
+    title: "Team Schedule & Booking Calendar",
+    description:
+      "Collaborative weekly scheduling SaaS for coordinating client reviews, team syncs, and resource bookings.",
+    tags: ["Scheduling", "SaaS"],
+    image: {
+      src: "/images/our%20portfolio/dm-seo/dmseo2.png",
+      width: 2016,
+      height: 1440,
+      alt: "Team schedule and booking calendar interface showing weekly meetings and booking controls",
+    },
+  },
+  localSeoDental: {
+    title: "Local SEO & Map Pack Growth",
+    description:
+      "Google Business Profile and local search optimization driving high-intent calls and directions for Riverside Dental Clinic.",
+    tags: ["Local SEO", "Healthcare"],
+    image: {
+      src: "/images/our%20portfolio/dm-seo/dmseo3.png",
+      width: 2016,
+      height: 1440,
+      alt: "Local SEO map pack and mobile Google Business listing for Riverside Dental Clinic",
+    },
+  },
+  technicalSeoAudit: {
+    title: "Technical SEO Site Health Audit",
+    description:
+      "Ongoing crawlability, Core Web Vitals, and indexability monitoring keeping technical site health above 92%.",
+    tags: ["Technical SEO", "Growth"],
+    image: {
+      src: "/images/our%20portfolio/dm-seo/dmseo4.png",
+      width: 2016,
+      height: 1440,
+      alt: "Technical SEO site health audit dashboard showing 92% health, 98% indexability, and 1.8s load speed",
+    },
+  },
+  wellnessBookingUi: {
+    title: "Wellness & Spa Booking Experience",
+    description:
+      "Three-step service, time-slot, and guest-details booking flow designed for effortless tablet and mobile reservations.",
+    tags: ["Booking UX", "Wellness"],
+    image: {
+      src: "/images/our%20portfolio/dm-seo/dmseo5.png",
+      width: 2016,
+      height: 1440,
+      alt: "Wellness appointment booking flow across tablet and smartphone showing service and time selection",
+    },
+  },
+  keywordClustersSeo: {
+    title: "SEO Keyword Clusters & Editorial Plan",
+    description:
+      "Search-intent clustering and editorial calendar platform aligning informational and transactional SEO content.",
+    tags: ["Content SEO", "Strategy"],
+    image: {
+      src: "/images/our%20portfolio/dm-seo/dmseo6.png",
+      width: 2016,
+      height: 1440,
+      alt: "SEO keyword clusters table and editorial calendar across desktop and tablet screens",
+    },
+  },
+
+  // UI/UX & Branding
+  ecommerceCheckoutUx: {
+    title: "eCommerce Checkout & Order Review",
+    description:
+      "Frictionless desktop and mobile checkout flow with step indicators, shipping entry, payment selection, and order summary.",
+    tags: ["Checkout UX", "eCommerce"],
+    image: {
+      src: "/images/our%20portfolio/uiux/uiux1.png",
+      width: 2016,
+      height: 1440,
+      alt: "Responsive eCommerce checkout and mobile order review flow on laptop and smartphone",
+    },
+  },
+  mobileBankingOnboarding: {
+    title: "Mobile Banking Onboarding UX",
+    description:
+      "Three-step account setup flow crafted to simplify KYC entry, password creation, and first-time mobile banking activation.",
+    tags: ["Mobile UX", "FinTech"],
+    image: {
+      src: "/images/our%20portfolio/uiux/uiux2.png",
+      width: 2016,
+      height: 1440,
+      alt: "Three iPhone screens illustrating a clean mobile banking onboarding and account setup flow",
+    },
+  },
+  welcomeEmailAutomation: {
+    title: "Welcome Email Automation & Brand",
+    description:
+      "Lifecycle email sequence builder paired with a calm, editorial mobile campaign for a home fragrance retail brand.",
+    tags: ["Lifecycle Email", "Branding"],
+    image: {
+      src: "/images/our%20portfolio/uiux/uiux3.png",
+      width: 2016,
+      height: 1440,
+      alt: "Welcome email automation workflow beside a mobile home fragrance brand email campaign",
+    },
+  },
+  enterpriseDesignSystem: {
+    title: "Enterprise Design System Library",
+    description:
+      "Foundational UI kit defining color tokens, typography scale, interactive buttons, and accessible form validation states.",
+    tags: ["Design System", "UI/UX"],
+    image: {
+      src: "/images/our%20portfolio/uiux/uiux5.png",
+      width: 2016,
+      height: 1440,
+      alt: "Design system documentation showing color swatches, type scale, buttons, and form states",
+    },
+  },
+  travelBookingUx: {
+    title: "Travel Discovery & Booking Experience",
+    description:
+      "From paper wireframes to tablet UI, a destination search experience for comparing dates, travelers, and European getaways.",
+    tags: ["Product Design", "Travel"],
+    image: {
+      src: "/images/our%20portfolio/uiux/uiux6.png",
+      width: 2016,
+      height: 1440,
+      alt: "Wireframe sketches beside a tablet travel booking interface featuring Rome, Barcelona, and Lisbon",
+    },
+  },
+} satisfies Record<string, CatalogEntry>;
+
 export const ourWorkCategories: OurWorkCategoryContent[] = [
   {
     slug: "websites",
@@ -66,60 +637,73 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "Websites Portfolio | Way-Wise Tech",
       description:
-        "Explore high-performing, conversion-focused websites built by Way-Wise Tech across legal, healthcare, real estate, and service industries.",
+        "Explore custom marketing websites, law firm platforms, and high-converting eCommerce storefronts designed and built by Way-Wise Tech.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — Websites",
-      heading: { first: "Modern Websites.", accent: "Measurable Growth." },
+      heading: { first: "Websites Built to", accent: "Convert" },
       description:
-        "We design and build fast, responsive, SEO-ready websites tailored to turn visitors into qualified leads and loyal customers.",
+        "Fast, responsive, and search-ready websites designed to turn visitors into qualified leads and loyal customers.",
     },
     projectsSection: {
       eyebrow: "Website Case Studies",
-      heading: { first: "Websites Built", accent: "for Real Impact" },
+      heading: { first: "Selected Website", accent: "Launches" },
       description:
-        "Browse our custom website builds engineered for speed, clarity, and conversion.",
+        "Every website combines clear messaging, modern UI architecture, and measurable conversion performance.",
       categories: [
         "All",
         "Corporate Websites",
         "Law & Legal",
-        "Healthcare",
-        "Real Estate",
+        "eCommerce",
+        "Lead Generation",
       ],
       filterLabel: "Filter website projects by type",
-      projects: makeCategoryProjects("Websites", [
+      projects: makeCategoryProjects("websites", [
         {
-          title: "Real Estate & Property Showcase",
-          description:
-            "A modern property website with interactive listings, neighborhood guides, and streamlined inquiry capture.",
-          tags: ["Real Estate", "Websites"],
-          categories: ["Corporate Websites", "Real Estate"],
+          ...catalog.zealousLaw,
+          categories: ["Corporate Websites", "Law & Legal", "Lead Generation"],
           href: "/case-study",
-          image: {
-            src: assets.projectRealEstate,
-            width: 1008,
-            height: 1232,
-            alt: "Laptop and phone on a desk showing a real estate website with featured properties",
-          },
         },
         {
-          title: "Personal Injury Law Firm Website",
-          description:
-            "A high-trust legal website built to showcase case results, practice areas, and streamline client consultations.",
-          tags: ["Law & Legal", "SEO"],
+          ...catalog.mitchellRileyLaw,
           categories: ["Corporate Websites", "Law & Legal"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Healthcare Clinic & Booking Portal",
-          description:
-            "A patient-friendly medical website with provider profiles, service pages, and simplified online scheduling.",
-          tags: ["Healthcare", "Websites"],
-          categories: ["Healthcare"],
+          ...catalog.captivateInfluence,
+          categories: ["Corporate Websites", "Lead Generation"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.arizonaAccidentAngel,
+          categories: ["Law & Legal", "Lead Generation"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.akSignWraps,
+          categories: ["Corporate Websites", "Lead Generation"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.recycleEbikes,
+          categories: ["eCommerce", "Corporate Websites"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.travelBookingUx,
+          categories: ["Corporate Websites", "eCommerce"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.ecommerceCheckoutUx,
+          categories: ["eCommerce"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.realEstateMobile,
+          categories: ["Corporate Websites", "Lead Generation"],
+          href: "/case-study",
         },
       ]),
     },
@@ -130,55 +714,73 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "Mobile Apps Portfolio | Way-Wise Tech",
       description:
-        "Discover iOS and Android mobile applications engineered by Way-Wise Tech for seamless user experiences and reliable performance.",
+        "Explore iOS and Android mobile applications across AI beauty, FinTech banking, eCommerce, real estate, and fitness.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — Mobile Apps",
-      heading: { first: "Mobile Apps.", accent: "Built to Scale." },
+      heading: { first: "Mobile Apps Users", accent: "Love" },
       description:
-        "From consumer apps to field-service tools, we build intuitive iOS and Android experiences that users rely on every day.",
+        "Native and cross-platform iOS and Android apps engineered for speed, intuitive onboarding, and daily engagement.",
     },
     projectsSection: {
       eyebrow: "Mobile App Case Studies",
-      heading: { first: "Apps Designed", accent: "for Everyday Use" },
+      heading: { first: "Selected Mobile", accent: "Applications" },
       description:
-        "Explore cross-platform and native mobile applications crafted for speed and usability.",
+        "Consumer and enterprise mobile products spanning FinTech, AI personalization, retail commerce, and loyalty.",
       categories: [
         "All",
         "iOS & Android",
-        "Field Service Apps",
-        "Healthcare Apps",
-        "Companion Apps",
+        "FinTech",
+        "eCommerce & Food",
+        "UI/UX & Companion",
       ],
       filterLabel: "Filter mobile app projects by type",
-      projects: makeCategoryProjects("Mobile Apps", [
+      projects: makeCategoryProjects("mobile-apps", [
         {
-          title: "Field Technician Dispatch App",
-          description:
-            "Mobile job scheduling, route updates, and digital invoicing for home service and repair teams.",
-          tags: ["Field Service", "iOS & Android"],
-          categories: ["iOS & Android", "Field Service Apps"],
+          ...catalog.lexySkinAi,
+          categories: ["iOS & Android", "UI/UX & Companion"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Patient Care & Appointment App",
-          description:
-            "Secure mobile access to upcoming visits, care reminders, and direct clinic messaging.",
-          tags: ["Healthcare", "Mobile App"],
-          categories: ["iOS & Android", "Healthcare Apps"],
+          ...catalog.ibankingApp,
+          categories: ["iOS & Android", "FinTech"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "Property Management Mobile Companion",
-          description:
-            "On-the-go maintenance tracking, tenant requests, and rent collection insights for property managers.",
-          tags: ["Companion App", "Real Estate"],
-          categories: ["Companion Apps"],
+          ...catalog.realEstateMobile,
+          categories: ["iOS & Android"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.foodDeliveryApp,
+          categories: ["iOS & Android", "eCommerce & Food"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.shoplineApp,
+          categories: ["iOS & Android", "eCommerce & Food"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.fitnessTrackerApp,
+          categories: ["iOS & Android", "UI/UX & Companion"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.mobileBankingOnboarding,
+          categories: ["FinTech", "UI/UX & Companion"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.digitalProductPassport,
+          categories: ["iOS & Android", "eCommerce & Food"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.rewardsWalletApp,
+          categories: ["iOS & Android", "FinTech"],
+          href: "/case-study",
         },
       ]),
     },
@@ -189,55 +791,73 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "SaaS Platforms Portfolio | Way-Wise Tech",
       description:
-        "See how Way-Wise Tech architects multi-tenant SaaS platforms with billing, role-based access, and AI-assisted workflows.",
+        "Explore scalable B2B and B2C SaaS platforms, PropTech dashboards, CRM pipelines, and AI-assisted customer workspaces.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — SaaS Platforms",
-      heading: { first: "SaaS Platforms.", accent: "Engineered to Last." },
+      heading: { first: "Scalable SaaS", accent: "Platforms" },
       description:
-        "We partner with founders and enterprises to build scalable, multi-tenant SaaS products from MVP to full production.",
+        "Multi-tenant cloud applications built with clean data visualizations, role-based permissions, and AI automation.",
     },
     projectsSection: {
       eyebrow: "SaaS Case Studies",
-      heading: { first: "Scalable SaaS", accent: "Products We Built" },
+      heading: { first: "Selected SaaS", accent: "Products" },
       description:
-        "Multi-tenant cloud platforms built for recurring revenue, automation, and smooth onboarding.",
+        "Subscription software products engineered for operational clarity, customer self-service, and recurring growth.",
       categories: [
         "All",
-        "Multi-Tenant SaaS",
-        "AI-Powered Tools",
-        "LegalTech SaaS",
-        "Operations Dashboards",
+        "Operations & CRM",
+        "PropTech & Real Estate",
+        "AI-Powered SaaS",
+        "Cloud & Analytics",
       ],
       filterLabel: "Filter SaaS projects by type",
-      projects: makeCategoryProjects("SaaS Platforms", [
+      projects: makeCategoryProjects("saas-platforms", [
         {
-          title: "Heavy Equipment Rental SaaS",
-          description:
-            "Custom rental management SaaS with booking, scheduling, inventory tracking, and AI-assisted operations.",
-          tags: ["Multi-Tenant", "AI Tools"],
-          categories: ["Multi-Tenant SaaS", "AI-Powered Tools"],
+          ...catalog.propertyManagementSaas,
+          categories: ["PropTech & Real Estate", "Operations & CRM"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Legal Case Management SaaS",
-          description:
-            "Unified client intake, case tracking, document workflows, and team collaboration in one cloud platform.",
-          tags: ["LegalTech", "SaaS"],
-          categories: ["Multi-Tenant SaaS", "LegalTech SaaS"],
+          ...catalog.crmSalesPipeline,
+          categories: ["Operations & CRM"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "Property Management Platform",
-          description:
-            "End-to-end SaaS dashboard covering occupancy, rent collection, and tenant communication.",
-          tags: ["Dashboards", "SaaS"],
-          categories: ["Operations Dashboards"],
+          ...catalog.clientDocumentPortal,
+          categories: ["Operations & CRM"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.inventoryOrderSystem,
+          categories: ["Operations & CRM"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.teamScheduleCalendar,
+          categories: ["Operations & CRM"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.aiSupportInbox,
+          categories: ["AI-Powered SaaS", "Operations & CRM"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.enterpriseRagAssistant,
+          categories: ["AI-Powered SaaS"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.tokenizedProperties,
+          categories: ["PropTech & Real Estate"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.paidSearchAnalytics,
+          categories: ["Cloud & Analytics"],
+          href: "/case-study",
         },
       ]),
     },
@@ -248,55 +868,73 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "Custom Software Portfolio | Way-Wise Tech",
       description:
-        "Explore custom software systems built by Way-Wise Tech to replace legacy tools, automate operations, and unify business data.",
+        "Explore bespoke software solutions for field service dispatch, inventory control, procurement approvals, CRM, and HR operations.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — Custom Software",
-      heading: { first: "Custom Software.", accent: "Tailored Operations." },
+      heading: { first: "Software Tailored to", accent: "Your Operations" },
       description:
-        "We build bespoke software systems around your exact workflows, replacing manual spreadsheets and outdated legacy tools.",
+        "Bespoke internal tools, client portals, and workflow engines designed around how your teams actually work.",
     },
     projectsSection: {
       eyebrow: "Custom Software Case Studies",
-      heading: { first: "Software Built", accent: "Around Your Workflow" },
+      heading: { first: "Selected Custom", accent: "Systems" },
       description:
-        "Purpose-built internal systems, portals, and integrations that simplify complex daily operations.",
+        "Purpose-built software replacing spreadsheets and disconnected tools with unified, auditable workflows.",
       categories: [
         "All",
-        "Inventory & Claims",
-        "Case Management",
-        "Coordination Portals",
-        "Legacy Modernization",
+        "Operations & ERP",
+        "CRM & Portals",
+        "Workflow Approvals",
+        "AI & Compliance",
       ],
       filterLabel: "Filter custom software projects by type",
-      projects: makeCategoryProjects("Custom Software", [
+      projects: makeCategoryProjects("custom-software", [
         {
-          title: "Medical Inventory & Claims System",
-          description:
-            "Custom software for managing medical equipment inventory and claims, simplifying daily operations.",
-          tags: ["Inventory & Claims", "Healthcare"],
-          categories: ["Inventory & Claims"],
+          ...catalog.fieldServiceApp,
+          categories: ["Operations & ERP"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Bankruptcy Case & Office System",
-          description:
-            "Replaced legacy desktop software with a custom web-based case and client management platform.",
-          tags: ["Case Management", "Modernization"],
-          categories: ["Case Management", "Legacy Modernization"],
+          ...catalog.inventoryOrderSystem,
+          categories: ["Operations & ERP"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "Provider & Case Coordination Portal",
-          description:
-            "A digital platform connecting doctors, attorneys, and patients to coordinate personal injury care.",
-          tags: ["Coordination Portal", "Custom Software"],
-          categories: ["Coordination Portals", "Case Management"],
+          ...catalog.purchaseApprovalsPortal,
+          categories: ["Workflow Approvals", "CRM & Portals"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.crmSalesPipeline,
+          categories: ["CRM & Portals"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.clientDocumentPortal,
+          categories: ["CRM & Portals", "Workflow Approvals"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.hrLeaveManagementApp,
+          categories: ["Operations & ERP", "Workflow Approvals"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.aiInvoiceExtraction,
+          categories: ["AI & Compliance", "Workflow Approvals"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.sharedAuditLedger,
+          categories: ["AI & Compliance"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.smartContractWorkflows,
+          categories: ["Workflow Approvals", "AI & Compliance"],
+          href: "/case-study",
         },
       ]),
     },
@@ -307,55 +945,73 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "UI/UX Design Portfolio | Way-Wise Tech",
       description:
-        "View UI/UX product design work by Way-Wise Tech — intuitive interfaces, design systems, and conversion-focused user flows.",
+        "Explore product design systems, mobile onboarding flows, checkout experiences, and SaaS dashboards crafted by Way-Wise Tech.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — UI/UX Design",
-      heading: { first: "Intuitive Design.", accent: "Seamless Experiences." },
+      heading: { first: "Interfaces Designed for", accent: "Clarity" },
       description:
-        "We craft clean, user-centered interfaces and scalable design systems that make complex products effortless to use.",
+        "Research-led wireframes, scalable design systems, and polished web and mobile interfaces built for effortless usability.",
     },
     projectsSection: {
       eyebrow: "UI/UX Design Case Studies",
-      heading: { first: "Interfaces Crafted", accent: "for Clarity" },
+      heading: { first: "Selected Design", accent: "Systems & Flows" },
       description:
-        "From wireframes and prototypes to pixel-perfect production interfaces across web and mobile.",
+        "From early wireframe exploration to reusable component libraries, every interface is crafted for speed and trust.",
       categories: [
         "All",
-        "Website UI/UX Design",
-        "Mobile App UI/UX",
-        "SaaS Dashboards",
         "Design Systems",
+        "Mobile App UI/UX",
+        "Web & Booking UX",
+        "SaaS Dashboards",
       ],
       filterLabel: "Filter UI/UX design projects by type",
-      projects: makeCategoryProjects("UI/UX Design", [
+      projects: makeCategoryProjects("ui-ux-design", [
         {
-          title: "Property Management Dashboard UI",
-          description:
-            "A calm, structured dashboard redesign simplifying occupancy, rent tracking, and tenant details.",
-          tags: ["SaaS Dashboards", "Design Systems"],
+          ...catalog.enterpriseDesignSystem,
+          categories: ["Design Systems"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.mobileBankingOnboarding,
+          categories: ["Mobile App UI/UX"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.ecommerceCheckoutUx,
+          categories: ["Web & Booking UX"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.travelBookingUx,
+          categories: ["Web & Booking UX"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.wellnessBookingUi,
+          categories: ["Web & Booking UX", "Mobile App UI/UX"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.propertyManagementSaas,
           categories: ["SaaS Dashboards", "Design Systems"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Real Estate Discovery Experience",
-          description:
-            "Responsive web and mobile property search flows focused on visual hierarchy and lead conversion.",
-          tags: ["Website UI/UX", "Mobile App UI/UX"],
-          categories: ["Website UI/UX Design", "Mobile App UI/UX"],
+          ...catalog.lexySkinAi,
+          categories: ["Mobile App UI/UX"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "Client Portal Experience Design",
-          description:
-            "Streamlined onboarding and case status tracking designed to reduce support requests.",
-          tags: ["Website UI/UX", "SaaS Dashboards"],
-          categories: ["Website UI/UX Design", "SaaS Dashboards"],
+          ...catalog.foodDeliveryApp,
+          categories: ["Mobile App UI/UX"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.clientDocumentPortal,
+          categories: ["SaaS Dashboards"],
+          href: "/case-study",
         },
       ]),
     },
@@ -366,55 +1022,63 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "eCommerce Portfolio | Way-Wise Tech",
       description:
-        "Explore eCommerce storefronts and digital commerce solutions built by Way-Wise Tech to increase conversions and simplify operations.",
+        "Explore online storefronts, mobile shopping apps, custom checkout flows, and inventory-connected commerce platforms.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — eCommerce",
-      heading: { first: "Smart Storefronts.", accent: "Higher Conversions." },
+      heading: { first: "Commerce Experiences That", accent: "Scale" },
       description:
-        "We build fast, reliable eCommerce experiences with intuitive product discovery, smooth checkout, and inventory integration.",
+        "High-converting storefronts, mobile shopping apps, and fulfillment-ready checkout systems built for modern retail brands.",
     },
     projectsSection: {
       eyebrow: "eCommerce Case Studies",
-      heading: { first: "Commerce Experiences", accent: "Built to Sell" },
+      heading: { first: "Selected Commerce", accent: "Launches" },
       description:
-        "Online stores and B2B ordering portals designed to simplify purchasing and boost revenue.",
+        "Digital storefronts and mobile commerce products engineered to lift conversion rates and streamline fulfillment.",
       categories: [
         "All",
         "Retail Storefronts",
-        "B2B Ordering Portals",
-        "Subscriptions",
+        "Mobile Commerce",
         "Custom Checkout",
+        "Loyalty & Supply Chain",
       ],
       filterLabel: "Filter eCommerce projects by type",
-      projects: makeCategoryProjects("eCommerce", [
+      projects: makeCategoryProjects("ecommerce", [
         {
-          title: "Multi-Category Retail Storefront",
-          description:
-            "High-speed storefront with faceted filtering, mobile-first product pages, and streamlined checkout.",
-          tags: ["Retail Storefront", "Custom Checkout"],
-          categories: ["Retail Storefronts", "Custom Checkout"],
+          ...catalog.recycleEbikes,
+          categories: ["Retail Storefronts"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "B2B Equipment & Parts Portal",
-          description:
-            "Custom ordering portal with account pricing, bulk reorders, and real-time stock visibility.",
-          tags: ["B2B Portal", "eCommerce"],
-          categories: ["B2B Ordering Portals"],
+          ...catalog.shoplineApp,
+          categories: ["Mobile Commerce", "Custom Checkout"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Subscription & Digital Checkout Flow",
-          description:
-            "Conversion-focused checkout and customer portal built for recurring orders and retention.",
-          tags: ["Subscriptions", "Custom Checkout"],
-          categories: ["Subscriptions", "Custom Checkout"],
+          ...catalog.foodDeliveryApp,
+          categories: ["Mobile Commerce", "Custom Checkout"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.ecommerceCheckoutUx,
+          categories: ["Custom Checkout", "Retail Storefronts"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.inventoryOrderSystem,
+          categories: ["Retail Storefronts", "Loyalty & Supply Chain"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.digitalProductPassport,
+          categories: ["Loyalty & Supply Chain", "Mobile Commerce"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.rewardsWalletApp,
+          categories: ["Loyalty & Supply Chain", "Mobile Commerce"],
+          href: "/case-study",
         },
       ]),
     },
@@ -425,55 +1089,58 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "Branding Portfolio | Way-Wise Tech",
       description:
-        "Discover brand identity, visual systems, and digital positioning work created by Way-Wise Tech for growing businesses.",
+        "Explore digital brand systems, visual identities, web rebrands, and cohesive campaign creative built by Way-Wise Tech.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — Branding",
-      heading: { first: "Distinct Brands.", accent: "Lasting Trust." },
+      heading: { first: "Brand Systems Built for", accent: "Digital Growth" },
       description:
-        "We help businesses define a cohesive visual identity, clear messaging, and a confident presence across every digital touchpoint.",
+        "Distinctive visual identities, typography systems, and digital brand guidelines that stay consistent across every touchpoint.",
     },
     projectsSection: {
       eyebrow: "Branding Case Studies",
-      heading: { first: "Brand Systems", accent: "Built to Stand Out" },
+      heading: { first: "Selected Brand", accent: "Identities" },
       description:
-        "Visual identities, typography, and digital brand guidelines that elevate how customers perceive you.",
+        "Visual identity and digital design systems crafted to position growing companies with authority and warmth.",
       categories: [
         "All",
-        "Visual Identity",
         "Digital Brand Systems",
-        "Rebrands",
-        "Brand Guidelines",
+        "Web Identity",
+        "Product & Packaging",
+        "Campaigns",
       ],
       filterLabel: "Filter branding projects by type",
-      projects: makeCategoryProjects("Branding", [
+      projects: makeCategoryProjects("branding", [
         {
-          title: "Law Firm Brand & Digital Refresh",
-          description:
-            "Cohesive visual identity, color system, and authoritative web presence for a growing practice.",
-          tags: ["Visual Identity", "Rebrands"],
-          categories: ["Visual Identity", "Rebrands"],
+          ...catalog.enterpriseDesignSystem,
+          categories: ["Digital Brand Systems"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "PropTech Brand & Product Identity",
-          description:
-            "Unified brand language bridging marketing pages, product UI, and investor materials.",
-          tags: ["Digital Brand Systems", "Brand Guidelines"],
-          categories: ["Digital Brand Systems", "Brand Guidelines"],
+          ...catalog.captivateInfluence,
+          categories: ["Web Identity"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Healthcare Network Visual System",
-          description:
-            "Accessible, trustworthy brand guidelines applied across web, print, and patient portals.",
-          tags: ["Visual Identity", "Brand Guidelines"],
-          categories: ["Visual Identity", "Brand Guidelines"],
+          ...catalog.mitchellRileyLaw,
+          categories: ["Web Identity"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.akSignWraps,
+          categories: ["Web Identity", "Campaigns"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.recycleEbikes,
+          categories: ["Web Identity", "Product & Packaging"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.welcomeEmailAutomation,
+          categories: ["Campaigns", "Digital Brand Systems"],
+          href: "/case-study",
         },
       ]),
     },
@@ -484,55 +1151,68 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "Digital Marketing & SEO Portfolio | Way-Wise Tech",
       description:
-        "Explore SEO, search visibility, and digital growth campaigns delivered by Way-Wise Tech.",
+        "Explore paid search campaigns, local SEO map-pack growth, technical SEO audits, content clusters, and conversion websites.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — Digital Marketing & SEO",
-      heading: { first: "Higher Visibility.", accent: "Measurable Growth." },
+      heading: { first: "Measurable Visibility &", accent: "Growth" },
       description:
-        "We help businesses attract targeted traffic, improve search rankings, and convert visitors into qualified leads.",
+        "Technical SEO, local map-pack optimization, paid search analytics, and lifecycle email campaigns built for ROI.",
     },
     projectsSection: {
       eyebrow: "Marketing & SEO Case Studies",
-      heading: { first: "Growth Campaigns", accent: "That Deliver" },
+      heading: { first: "Selected Growth", accent: "Campaigns" },
       description:
-        "Search optimization, content strategy, and conversion-focused campaigns built for measurable ROI.",
+        "Data-driven search, content, and conversion programs turning organic and paid traffic into qualified pipeline.",
       categories: [
         "All",
-        "Technical SEO",
-        "Local Search",
-        "Content & Funnel",
-        "Conversion Optimization",
+        "Paid Search & PPC",
+        "Local & Technical SEO",
+        "Content & Email",
+        "Conversion Websites",
       ],
       filterLabel: "Filter marketing and SEO projects by type",
-      projects: makeCategoryProjects("Digital Marketing & SEO", [
+      projects: makeCategoryProjects("digital-marketing-seo", [
         {
-          title: "Law Firm SEO & Lead Generation",
-          description:
-            "Full-site technical SEO, practice-area content, and local search growth for a personal injury firm.",
-          tags: ["Technical SEO", "Local Search"],
-          categories: ["Technical SEO", "Local Search"],
+          ...catalog.paidSearchAnalytics,
+          categories: ["Paid Search & PPC"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "Healthcare Clinic Search Growth",
-          description:
-            "Structured service pages and local SEO improvements driving higher patient appointment bookings.",
-          tags: ["Local Search", "Conversion"],
-          categories: ["Local Search", "Conversion Optimization"],
+          ...catalog.localSeoDental,
+          categories: ["Local & Technical SEO"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "B2B SaaS Content & Funnel Strategy",
-          description:
-            "Organic acquisition funnel and landing page optimization built to lower customer acquisition costs.",
-          tags: ["Content & Funnel", "Technical SEO"],
-          categories: ["Content & Funnel", "Technical SEO"],
+          ...catalog.technicalSeoAudit,
+          categories: ["Local & Technical SEO"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.keywordClustersSeo,
+          categories: ["Content & Email", "Local & Technical SEO"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.welcomeEmailAutomation,
+          categories: ["Content & Email"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.zealousLaw,
+          categories: ["Conversion Websites"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.arizonaAccidentAngel,
+          categories: ["Conversion Websites", "Paid Search & PPC"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.akSignWraps,
+          categories: ["Conversion Websites", "Local & Technical SEO"],
+          href: "/case-study",
         },
       ]),
     },
@@ -543,55 +1223,58 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "DevOps & Automation Portfolio | Way-Wise Tech",
       description:
-        "See how Way-Wise Tech automates cloud infrastructure, CI/CD pipelines, and scalable deployments.",
+        "Explore Kubernetes cluster management, Infrastructure as Code, CI/CD pipelines, monitoring, FinOps, and disaster recovery.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — DevOps & Automation",
-      heading: { first: "Automated Cloud.", accent: "Reliable Scale." },
+      heading: { first: "Reliable Cloud &", accent: "Automation" },
       description:
-        "We engineer CI/CD pipelines, containerized infrastructure, and automated monitoring for zero-downtime releases.",
+        "Automated CI/CD pipelines, Kubernetes orchestration, cloud cost governance, and resilient disaster recovery.",
     },
     projectsSection: {
       eyebrow: "DevOps & Automation Case Studies",
-      heading: { first: "Infrastructure Built", accent: "for Reliability" },
+      heading: { first: "Selected Cloud", accent: "Platforms" },
       description:
-        "Automated deployment pipelines, cloud migrations, and resilient production environments.",
+        "Production infrastructure and release automation systems engineered for uptime, observability, and speed.",
       categories: [
         "All",
-        "CI/CD Pipelines",
-        "Cloud Infrastructure",
-        "Workflow Automation",
-        "Monitoring & Security",
+        "Cloud & IaC",
+        "CI/CD & Kubernetes",
+        "Monitoring & FinOps",
+        "Backup & Support",
       ],
       filterLabel: "Filter DevOps projects by type",
-      projects: makeCategoryProjects("DevOps & Automation", [
+      projects: makeCategoryProjects("devops-automation", [
         {
-          title: "Multi-Region Cloud SaaS Infrastructure",
-          description:
-            "Automated provisioning, blue-green deployments, and observability for a high-traffic SaaS platform.",
-          tags: ["Cloud Infrastructure", "CI/CD Pipelines"],
-          categories: ["Cloud Infrastructure", "CI/CD Pipelines"],
+          ...catalog.kubernetesManagement,
+          categories: ["CI/CD & Kubernetes"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Healthcare Compliance Deployment Pipeline",
-          description:
-            "Hardened CI/CD workflows with automated security checks, backups, and audit logging.",
-          tags: ["Monitoring & Security", "CI/CD Pipelines"],
-          categories: ["Monitoring & Security", "CI/CD Pipelines"],
+          ...catalog.cloudIaC,
+          categories: ["Cloud & IaC"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "Enterprise Operations Automation",
-          description:
-            "Automated data syncs, scheduled jobs, and release pipelines eliminating manual ops bottlenecks.",
-          tags: ["Workflow Automation", "Cloud"],
-          categories: ["Workflow Automation"],
+          ...catalog.cicdPipeline,
+          categories: ["CI/CD & Kubernetes"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.monitoringAlerting,
+          categories: ["Monitoring & FinOps"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.cloudCostOptimization,
+          categories: ["Monitoring & FinOps", "Cloud & IaC"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.backupDisasterRecovery,
+          categories: ["Backup & Support", "Cloud & IaC"],
+          href: "/case-study",
         },
       ]),
     },
@@ -602,55 +1285,58 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "AI & ML Development Portfolio | Way-Wise Tech",
       description:
-        "Explore intelligent AI solutions, workflow automation, and data-driven systems built by Way-Wise Tech.",
+        "Explore practical AI systems including invoice OCR extraction, enterprise RAG assistants, computer vision inspection, and AI support.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — AI & ML Development",
-      heading: { first: "Intelligent AI.", accent: "Smarter Decisions." },
+      heading: { first: "Practical AI Built for", accent: "Production" },
       description:
-        "We build practical AI assistants, document automation, and predictive analytics tailored to your business data.",
+        "Document extraction, grounded RAG assistants, computer vision inspection, and intelligent customer workflows.",
     },
     projectsSection: {
       eyebrow: "AI & ML Case Studies",
-      heading: { first: "AI Systems", accent: "in Production" },
+      heading: { first: "Selected Intelligent", accent: "Solutions" },
       description:
-        "Applied machine learning and LLM-powered workflows built for accuracy, speed, and real business value.",
+        "Applied machine learning and generative AI systems delivering measurable accuracy and time savings.",
       categories: [
         "All",
-        "AI Assistants",
-        "Document Automation",
-        "Predictive Analytics",
-        "Workflow AI",
+        "Document & Vision AI",
+        "GenAI & RAG",
+        "Conversational Support",
+        "Applied AI Apps",
       ],
       filterLabel: "Filter AI and ML projects by type",
-      projects: makeCategoryProjects("AI & ML Development", [
+      projects: makeCategoryProjects("ai-ml-development", [
         {
-          title: "Equipment Rental AI Scheduling Assistant",
-          description:
-            "AI-assisted quoting, availability forecasting, and dispatch optimization for heavy equipment rentals.",
-          tags: ["AI Assistants", "Workflow AI"],
-          categories: ["AI Assistants", "Workflow AI"],
+          ...catalog.aiInvoiceExtraction,
+          categories: ["Document & Vision AI"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Legal Document Intake & Summarization",
-          description:
-            "Automated extraction and case-file summarization reducing attorney review time across client records.",
-          tags: ["Document Automation", "AI"],
-          categories: ["Document Automation", "Workflow AI"],
+          ...catalog.enterpriseRagAssistant,
+          categories: ["GenAI & RAG"],
           href: "/case-study",
-          image: portfolioProjects.projects[0].image,
         },
         {
-          title: "Medical Claims & Inventory Forecasting",
-          description:
-            "Predictive demand insights and anomaly detection for medical equipment inventory management.",
-          tags: ["Predictive Analytics", "Healthcare"],
-          categories: ["Predictive Analytics"],
+          ...catalog.computerVisionInspection,
+          categories: ["Document & Vision AI"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.aiSupportInbox,
+          categories: ["Conversational Support", "GenAI & RAG"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.lexySkinAi,
+          categories: ["Applied AI Apps", "Document & Vision AI"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.keywordClustersSeo,
+          categories: ["Applied AI Apps"],
+          href: "/case-study",
         },
       ]),
     },
@@ -661,55 +1347,58 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     metadata: {
       title: "Custom Blockchain Development Portfolio | Way-Wise Tech",
       description:
-        "Discover secure smart contracts, decentralized apps, and custom blockchain platforms engineered by Way-Wise Tech.",
+        "Explore verifiable audit ledgers, smart contract workflows, supply chain traceability, digital product passports, and tokenization.",
     },
     hero: {
       ...portfolioHero,
       eyebrow: "Our Portfolio — Blockchain",
-      heading: { first: "Trusted Systems.", accent: "Transparent Logic." },
+      heading: { first: "Trusted Decentralized", accent: "Systems" },
       description:
-        "We design and build secure smart contracts, audit-ready ledgers, and custom Web3 applications.",
+        "Audit-ready ledgers, automated smart contract workflows, supply chain provenance, and tokenized asset portals.",
     },
     projectsSection: {
       eyebrow: "Blockchain Case Studies",
-      heading: { first: "Blockchain Solutions", accent: "Built Securely" },
+      heading: { first: "Selected Web3 &", accent: "Ledger Systems" },
       description:
-        "Smart contracts, verification ledgers, and decentralized integrations built with security first.",
+        "Transparent, tamper-evident software architectures built for multi-party verification and digital ownership.",
       categories: [
         "All",
+        "Audit & Compliance",
         "Smart Contracts",
-        "Web3 Portals",
-        "Audit & Verification",
-        "Tokenization",
+        "Supply Chain",
+        "Tokenization & Loyalty",
       ],
       filterLabel: "Filter blockchain projects by type",
-      projects: makeCategoryProjects("Custom Blockchain Development", [
+      projects: makeCategoryProjects("custom-blockchain-development", [
         {
-          title: "Verifiable Document & Audit Ledger",
-          description:
-            "Tamper-evident record verification system providing cryptographic proof for enterprise compliance.",
-          tags: ["Audit & Verification", "Smart Contracts"],
-          categories: ["Audit & Verification", "Smart Contracts"],
+          ...catalog.sharedAuditLedger,
+          categories: ["Audit & Compliance"],
           href: "/case-study",
-          image: portfolioProjects.projects[1].image,
         },
         {
-          title: "Web3 Asset & Wallet Portal",
-          description:
-            "Clean, user-friendly web portal connecting wallet authentication with real-time on-chain activity.",
-          tags: ["Web3 Portals", "Tokenization"],
-          categories: ["Web3 Portals", "Tokenization"],
-          href: "/case-study",
-          image: portfolioProjects.projects[0].image,
-        },
-        {
-          title: "Automated Escrow Smart Contracts",
-          description:
-            "Milestone-based smart contract workflows with multi-signature approvals and transparent settlement.",
-          tags: ["Smart Contracts", "Web3 Portals"],
+          ...catalog.smartContractWorkflows,
           categories: ["Smart Contracts"],
           href: "/case-study",
-          image: portfolioProjects.projects[2].image,
+        },
+        {
+          ...catalog.coffeeSupplyChain,
+          categories: ["Supply Chain"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.digitalProductPassport,
+          categories: ["Supply Chain", "Tokenization & Loyalty"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.tokenizedProperties,
+          categories: ["Tokenization & Loyalty", "Smart Contracts"],
+          href: "/case-study",
+        },
+        {
+          ...catalog.rewardsWalletApp,
+          categories: ["Tokenization & Loyalty"],
+          href: "/case-study",
         },
       ]),
     },
