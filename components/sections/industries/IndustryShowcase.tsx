@@ -108,7 +108,7 @@ type Theme = (typeof themes)[IndustryShowcaseTheme];
 */
 
 /** Autoplay: the next industry after this long on screen (owner: 6s on 2026-11-29, 3s on 2026-11-30). */
-const AUTOPLAY_MS = 3000;
+const AUTOPLAY_MS = 4000;
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (

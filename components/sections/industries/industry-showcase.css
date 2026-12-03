@@ -7,23 +7,23 @@
   .is-list[data-is-dir="next"]:not([data-is-out]) {
     position: relative;
     z-index: 1;
-    animation: is-slide-in-next 650ms ease-in both;
+    animation: is-slide-in-next 1200ms linear both;
   }
 
   .is-list[data-is-dir="next"][data-is-out] {
     z-index: 0;
-    animation: is-slide-out-next 650ms ease-in both;
+    animation: is-slide-out-next 1200ms linear both;
   }
 
   .is-list[data-is-dir="prev"]:not([data-is-out]) {
     position: relative;
     z-index: 1;
-    animation: is-slide-in-prev 650ms ease-in both;
+    animation: is-slide-in-prev 1200ms linear both;
   }
 
   .is-list[data-is-dir="prev"][data-is-out] {
     z-index: 0;
-    animation: is-slide-out-prev 650ms ease-in both;
+    animation: is-slide-out-prev 1200ms linear both;
   }
 }
 
