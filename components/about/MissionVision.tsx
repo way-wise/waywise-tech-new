@@ -78,7 +78,7 @@ export function MissionVision() {
                 key={card.title.accent}
                 aria-labelledby={`mission-vision-${card.title.accent.toLowerCase()}`}
                 style={revealOrder(index + 1)}
-                className="ww-rise rounded-[max(12px,calc(var(--u)*16))] bg-white px-6 py-7 md:px-8 lg:px-[calc(var(--u)*24)] lg:pt-[calc(var(--u)*27)] lg:pb-[calc(var(--u)*41.95)]"
+                className="ww-rise flex flex-col justify-center rounded-[max(12px,calc(var(--u)*16))] bg-white px-6 py-8 md:px-8 lg:px-[calc(var(--u)*32)] lg:py-[calc(var(--u)*36)]"
               >
                 <h3
                   id={`mission-vision-${card.title.accent.toLowerCase()}`}
@@ -87,7 +87,7 @@ export function MissionVision() {
                   {`${card.title.first} `}
                   <span className="text-brand">{card.title.accent}</span>
                 </h3>
-                <p className="mt-3 text-[16px] leading-[1.5] text-ink-muted lg:mt-[calc(var(--u)*16)] lg:text-[max(15px,calc(var(--u)*20))] lg:leading-[1.5]">
+                <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.6] text-ink-muted lg:mt-[calc(var(--u)*22)] lg:text-[max(15px,calc(var(--u)*20))] lg:leading-[1.75]">
                   {card.text}
                 </p>
               </article>
