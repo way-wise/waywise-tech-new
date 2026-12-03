@@ -229,7 +229,7 @@ export function ContactForm() {
             {/* Phone numbers and emails, two columns from sm (the emails right of the numbers). */}
             <div
               style={revealOrder(offices.offices.length)}
-              className="ww-rise mt-5 flex flex-col gap-6 border-t border-[#e1e1e1] pt-5 sm:flex-row sm:justify-between xl:mt-[calc(var(--u)*24)] xl:pt-[calc(var(--u)*24)]"
+              className="ww-rise mt-5 flex flex-col gap-6 border-t border-[#e1e1e1] pt-5 sm:flex-row sm:justify-start sm:gap-14 md:gap-20 xl:mt-[calc(var(--u)*24)] xl:justify-between xl:gap-6 xl:pt-[calc(var(--u)*24)]"
             >
               <div className="min-w-0">
                 <h3 className="flex items-center gap-[0.55em] text-[max(18px,calc(var(--u)*22))] leading-[1.25] font-semibold text-[#043461]">
