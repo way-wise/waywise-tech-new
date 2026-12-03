@@ -49,7 +49,7 @@ export function AboutHero() {
         Hero's height (842px at 1920) and the text is centred against it. The About artwork covers the
         whole area behind the content, as the Homepage background does.
       */}
-      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#e8d6c0] max-lg:min-h-0">
+      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#e8d6c0] max-lg:min-h-0 portrait:min-h-0">
         <div className="absolute inset-0 hidden lg:block">
           <AssetImage src={image.src} alt={image.alt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
         </div>

@@ -44,7 +44,7 @@ const photoFrame = "relative overflow-hidden rounded-[clamp(6px,0.417vw,8px)]";
  */
 export function IndustriesHero() {
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#e8d5c0]">
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#e8d5c0] max-lg:min-h-0 portrait:min-h-0">
       <AssetImage
         src={assets.industryHeroBackground}
         alt={imageAlts.background}

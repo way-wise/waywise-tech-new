@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { clientLogos } from "@/lib/assets";
 import { ClientLogosTiming } from "./ClientLogosTiming";
 import "./client-logos.css";
@@ -41,18 +43,16 @@ const stripVars = Object.fromEntries(
   ]),
 ) as CSSProperties;
 
-/**
- * The strip's height from lg up. "default" is 132px (the original design, every inner page).
- * "compact" is 100px: the 2026-11-16 Homepage redesign, where the Hero and this strip fill one
- * 1920x942 frame (logos centred at y 875-908). Below lg the strip is 88px (100px from md).
- */
-const heights = {
-  default: "lg:h-[142px]",
-  compact: "lg:h-[130px]",
+const paddings = {
+  default: "py-10 md:py-12 lg:py-14",
+  compact: "py-8 md:py-10 lg:py-12",
 };
 
 type ClientLogosProps = {
-  height?: keyof typeof heights;
+  height?: keyof typeof paddings;
+  eyebrow?: string;
+  headingFirst?: string;
+  headingAccent?: string;
 };
 
 type LogoSetProps = {
@@ -87,18 +87,36 @@ function LogoSet({ duplicate = false }: LogoSetProps) {
  * The shared Client Logo Strip: a continuous, seamless marquee of every client logo (motion and
  * reduced-motion behaviour in client-logos.css). Within the usual 1560px content frame.
  */
-export function ClientLogos({ height = "default" }: ClientLogosProps) {
+export function ClientLogos({
+  height = "default",
+  eyebrow = "Our Popular Clients",
+  headingFirst = "Trusted by Businesses",
+  headingAccent = "Across Industries",
+}: ClientLogosProps) {
   return (
-    <section aria-label="Our clients" className="bg-white">
+    <section aria-labelledby="client-logos-heading" className="bg-white">
       <div
-        className={`cl-strip mx-auto flex h-22 w-full max-w-[1600px] items-center px-5 md:h-25 md:px-8 ${heights[height]} xl:px-5`}
+        className={`cl-strip mx-auto flex w-full max-w-[1600px] flex-col items-center gap-5 px-5 md:px-8 xl:px-5 ${paddings[height]}`}
         style={stripVars}
       >
+        <div className="text-center">
+          <SectionEyebrow size="title" className="justify-center">
+            {eyebrow}
+          </SectionEyebrow>
+          <SectionHeading
+            id="client-logos-heading"
+            size="subtitle"
+            className="mt-2 lg:mt-2.5"
+          >
+            {headingFirst} <span className="text-brand">{headingAccent}</span>
+          </SectionHeading>
+        </div>
+
         <ClientLogosTiming />
         <noscript>
           <style>{".cl-track{animation-play-state:running!important}"}</style>
         </noscript>
-        <div className="cl-viewport w-full overflow-hidden">
+        <div className="cl-viewport mt-6 w-full overflow-hidden md:mt-8 lg:mt-9">
           <div className="cl-track flex w-max">
             <LogoSet />
             <LogoSet duplicate />

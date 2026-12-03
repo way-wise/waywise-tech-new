@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import { CardStack } from "@/components/motion/CardStack";
 import { stackCard, stackHeader } from "@/components/motion/cardStackClasses";
 import { AssetImage } from "@/components/ui/AssetImage";
@@ -52,21 +51,20 @@ export function OurWork({
           className={`grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:gap-0 ${stackHeader}`}
         >
           <div>
-            <p className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[clamp(16px,1.042vw,20px)]">
+            <p className="flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]">
               <span
-                className="h-0.75 w-5.5 shrink-0 -translate-y-px bg-brand"
+                className="h-1 w-6 shrink-0 bg-brand sm:w-8"
                 aria-hidden="true"
               />
               {eyebrow}
             </p>
             <h2
               id={`${idPrefix}-heading`}
-              className="mt-1 text-[clamp(26px,7vw,36px)] leading-[1.365] font-semibold tracking-[-0.015em] text-navy lg:text-[clamp(32px,2.1875vw,42px)]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               {/* One text node ("Real Projects. "), as before: a separate " " node shifts the red words' sub-pixel rendering. */}
               {`${heading.first} `}
-              <span className="text-brand">{heading.accent}</span>
-              <br />
+              <span className="text-brand">{heading.accent}</span>{" "}
               <span className="text-brand">{heading.second}</span>
             </h2>
           </div>
@@ -110,12 +108,7 @@ export function OurWork({
                     {`  /  ${project.industryLabel ?? industryLabel}`}
                   </p>
                   <h3 className="mt-1.5 text-[24px] leading-tight font-semibold text-navy lg:text-[clamp(22px,1.667vw,32px)]">
-                    <Link
-                      href="/case-study"
-                      className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-navy"
-                    >
-                      {project.title}
-                    </Link>
+                    {project.title}
                   </h3>
                   <p className="mt-1.5 max-w-[21.5em] text-[17px] leading-[1.364] text-steel max-[1599px]:text-pretty lg:text-[clamp(16px,1.146vw,22px)]">
                     {project.summary ?? summary}

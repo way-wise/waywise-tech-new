@@ -6,10 +6,18 @@ type AssetImageProps = {
   sizes: string;
   className?: string;
   priority?: boolean;
+  loading?: "eager" | "lazy";
 };
 
 /** Fills its positioned parent. */
-export function AssetImage({ src, alt, sizes, className = "", priority = false }: AssetImageProps) {
+export function AssetImage({
+  src,
+  alt,
+  sizes,
+  className = "",
+  priority = false,
+  loading,
+}: AssetImageProps) {
   return (
     <Image
       src={src}
@@ -17,7 +25,7 @@ export function AssetImage({ src, alt, sizes, className = "", priority = false }
       fill
       sizes={sizes}
       className={className}
-      loading={priority ? "eager" : undefined}
+      loading={loading ?? (priority ? "eager" : undefined)}
       fetchPriority={priority ? "high" : undefined}
     />
   );

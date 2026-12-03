@@ -162,17 +162,17 @@ export function OurProcess({
         <Reveal className={l.header}>
           <div>
             <p
-              className={`ww-rise flex items-center gap-2 text-[16px] leading-5 font-bold tracking-[0.09em] text-brand uppercase ${l.eyebrow}`}
+              className="ww-rise flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]"
             >
               <span
-                className="h-0.75 w-5.5 shrink-0 -translate-y-px bg-brand"
+                className="h-1 w-6 shrink-0 bg-brand sm:w-8"
                 aria-hidden="true"
               />
               {content.eyebrow}
             </p>
             <h2
               id="our-process-heading"
-              className={`mt-1 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-navy ${l.heading}`}
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>{content.heading.first}</MaskLine>{" "}
               <MaskLine order={2} className="text-brand">

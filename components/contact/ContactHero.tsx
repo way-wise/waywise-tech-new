@@ -20,7 +20,7 @@ const { eyebrow, heading, description, imageAlt: heroImageAlt } =
  */
 export function ContactHero() {
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#f0ebe4] max-lg:min-h-0">
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#f0ebe4] max-lg:min-h-0 portrait:min-h-0">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage src={assets.contactHero} alt={heroImageAlt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
         {/*

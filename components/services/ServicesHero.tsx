@@ -12,7 +12,7 @@ const textEnter = "animate-hero-text motion-reduce:animate-hero-fade";
 
 export function ServicesHero() {
   return (
-    <section id="services-hero" className="relative flex min-h-svh flex-col overflow-hidden bg-[#eedac2] max-lg:min-h-0">
+    <section id="services-hero" className="relative flex min-h-svh flex-col overflow-hidden bg-[#eedac2] max-lg:min-h-0 portrait:min-h-0">
       {/*
         Homepage Hero standard (owner, 2026-11-18): the frame of components/home/Hero.tsx, as on the
         other inner pages. From lg the content sits in the Homepage's two-column grid with its top

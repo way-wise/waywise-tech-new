@@ -229,16 +229,16 @@ export function ClientTestimonials() {
         <Container className="py-16 md:py-20 lg:py-24">
           <div className="ww-rise text-center">
             <SectionEyebrow
-              size="lg"
+              size="title"
               className="justify-center"
-              tracking="0.078em"
             >
               {eyebrow}
             </SectionEyebrow>
             <SectionHeading
               id="client-testimonials-heading"
               tone="navy"
-              className="mt-3"
+              size="subtitle"
+              className="mt-2 lg:mt-2.5"
             >
               {heading.first}{" "}
               <span className="text-brand">{heading.accent}</span>
@@ -248,10 +248,10 @@ export function ClientTestimonials() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-center lg:gap-12 xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-14">
+          <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-center lg:gap-12 portrait:grid-cols-1 portrait:gap-8 xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-14">
             <div
               style={revealOrder(1)}
-              className="ww-rise flex flex-col items-center text-center lg:items-start lg:text-left"
+              className="ww-rise flex flex-col items-center text-center lg:items-start lg:text-left portrait:items-center portrait:text-center"
             >
               <QuoteMark />
               <h3 className="mt-5 text-[24px] leading-tight font-semibold tracking-[-0.015em] text-navy lg:text-[clamp(22px,1.667vw,32px)]">
@@ -260,12 +260,12 @@ export function ClientTestimonials() {
               <p className="mt-3 text-[16px] leading-[1.45] text-ink-muted lg:text-[clamp(16px,1.042vw,20px)]">
                 {intro.subtext}
               </p>
-              <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start">
+              <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start portrait:justify-center">
                 <button
                   type="button"
                   aria-label="Previous testimonial"
                   onClick={() => step(-1)}
-                  className="flex size-10 items-center justify-center rounded-lg border border-black/10 bg-white text-ink transition hover:border-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-lg border border-black/10 bg-white text-ink transition hover:border-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   <ArrowIcon direction="prev" />
                 </button>
@@ -273,7 +273,7 @@ export function ClientTestimonials() {
                   type="button"
                   aria-label="Next testimonial"
                   onClick={() => step(1)}
-                  className="flex size-10 items-center justify-center rounded-lg bg-brand text-white transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-brand text-white transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   <ArrowIcon direction="next" />
                 </button>
@@ -297,7 +297,7 @@ export function ClientTestimonials() {
             >
               <div
                 style={trackStyle}
-                className={`flex [--cols:1] [--gap:20px] md:[--cols:2] lg:[--cols:3] lg:[--gap:24px] gap-(--gap) ${
+                className={`flex [--cols:1] [--gap:20px] md:[--cols:2] md:portrait:[--cols:2] lg:[--cols:3] lg:[--gap:24px] gap-(--gap) ${
                   isDragging
                     ? "transition-none"
                     : "transition-transform duration-500 ease-out"

@@ -74,8 +74,7 @@ export function IndustriesTrust({
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
             <div className="min-w-0">
               <SectionEyebrow
-                weight="bold"
-                tracking="0.069em"
+                size="title"
                 className="ww-rise"
               >
                 {eyebrow}
@@ -83,7 +82,8 @@ export function IndustriesTrust({
               <SectionHeading
                 id="industries-trust-heading"
                 tone="navy"
-                className="mt-2 lg:mt-1.5"
+                size="subtitle"
+                className="mt-2 lg:mt-2.5"
               >
                 <MaskLine order={1}>{heading.first}</MaskLine>{" "}
                 <MaskLine order={2} className="text-brand">

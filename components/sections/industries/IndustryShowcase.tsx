@@ -108,7 +108,7 @@ type Theme = (typeof themes)[IndustryShowcaseTheme];
 */
 
 /** Autoplay: the next industry after this long on screen (owner: 6s on 2026-11-29, 3s on 2026-11-30). */
-const AUTOPLAY_MS = 3000;
+const AUTOPLAY_MS = 4000;
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (
@@ -607,7 +607,7 @@ export function IndustryShowcase({
   }, [industry]);
 
   const arrowClass =
-    "flex size-11 items-center justify-center rounded-lg text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-default disabled:opacity-35 disabled:hover:text-ink";
+    "flex size-11 cursor-pointer items-center justify-center rounded-lg text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-default disabled:opacity-35 disabled:hover:text-ink";
 
   return (
     <div
@@ -629,16 +629,15 @@ export function IndustryShowcase({
     >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,868fr)_minmax(0,692fr)] lg:gap-0">
         <div>
-          <p className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[18px]">
+          <p className="flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]">
             <span
-              className="h-0.75 w-5.5 shrink-0 -translate-y-0.5 bg-brand"
+              className="h-1 w-6 shrink-0 bg-brand sm:w-8"
               aria-hidden="true"
             />
             {eyebrow}
           </p>
           <h2 id="industries-heading" className={headingClassName}>
-            {heading.first}
-            <br />
+            {heading.first}{" "}
             <span className="text-brand">{heading.accent}</span>
           </h2>
         </div>
@@ -681,7 +680,7 @@ export function IndustryShowcase({
         (industry-showcase.css). The incoming row is keyed by industry, which replays its fade and resets the open accordion rows; the leaving row is laid
         over it (absolute, same top) and removed when its fade ends. Nothing moves on load.
       */}
-      <div className="relative mt-10 xl:mt-[clamp(40px,3.125vw,60px)]">
+      <div className="relative mt-10 overflow-x-clip xl:mt-[clamp(40px,3.125vw,60px)]">
         {leaving && dir && (
           <ul
             key={`${leaving.industry.title}-${leaving.turn}`}

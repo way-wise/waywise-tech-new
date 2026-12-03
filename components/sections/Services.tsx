@@ -25,9 +25,9 @@ const s = {
   header:
     "grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0",
   heading:
-    "mt-1 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-ink lg:mt-[9px] lg:text-[clamp(32px,2.1875vw,42px)]",
+    "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
   button: "mt-4 h-12 px-6 text-[18px]",
-  list: "mt-8 grid gap-5 md:grid-cols-2 lg:mt-[39.5px] lg:grid-cols-4 lg:gap-y-[25px] xl:gap-x-10",
+  list: "mt-8 grid gap-5 md:grid-cols-2 md:portrait:grid-cols-2 lg:mt-[39.5px] lg:grid-cols-4 lg:gap-y-[25px] xl:gap-x-10",
   // 8px, measured from the reference's anti-aliased corners. The card clips the image (overflow-hidden),
   // so the photo's top corners take this radius and its bottom edge stays square against the body,
   // whatever corners the image file has.
@@ -63,16 +63,15 @@ export function Services({
         <div className={`${s.frame} ${roomy ? s.padRoomy : s.pad}`}>
           <div className={s.header}>
             <div className="ww-rise">
-              <p className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[18px]">
+              <p className="flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]">
                 <span
-                  className="h-0.75 w-5.5 shrink-0 bg-brand"
+                  className="h-1 w-6 shrink-0 bg-brand sm:w-8"
                   aria-hidden="true"
                 />
                 {eyebrow}
               </p>
               <h2 id="services-heading" className={s.heading}>
-                {heading.first}
-                <br />
+                {heading.first}{" "}
                 {/* One text node ("Scalable "), as before: a separate " " node shifts the red words' sub-pixel rendering. */}
                 {`${heading.second} `}
                 <span className="text-brand">{heading.accent}</span>

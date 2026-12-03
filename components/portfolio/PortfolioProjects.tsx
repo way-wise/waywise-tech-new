@@ -49,19 +49,19 @@ export function PortfolioProjects({
         <Reveal each>
           <div className="flex flex-col items-center text-center">
             <SectionEyebrow
-              weight="bold"
-              tracking="0.069em"
-              className="ww-rise"
+              size="title"
+              className="ww-rise justify-center"
             >
               {eyebrow}
             </SectionEyebrow>
             <SectionHeading
               id="portfolio-projects-heading"
-              className="mt-2 lg:mt-[calc(var(--u)*10)]"
+              size="subtitle"
+              className="mt-2 lg:mt-2.5"
             >
-              <MaskLine order={1}>{heading.first}</MaskLine>
-              <MaskLine order={2} className="text-brand">
-                {heading.accent}
+              <MaskLine order={1}>
+                {heading.first}{" "}
+                <span className="text-brand">{heading.accent}</span>
               </MaskLine>
             </SectionHeading>
             <p
@@ -142,12 +142,7 @@ export function PortfolioProjects({
                       ))}
                     </ul>
                     <h3 className="mt-3 text-[24px] leading-tight font-semibold text-ink lg:mt-[calc(var(--u)*14)] lg:text-[max(20px,calc(var(--u)*28))]">
-                      <Link
-                        href={("href" in project && project.href) || "/case-study"}
-                        className="outline-none transition-colors hover:text-brand after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-ink"
-                      >
-                        {project.title}
-                      </Link>
+                      {project.title}
                     </h3>
                     <p className="mt-2 text-[16px] leading-normal text-ink-muted lg:mt-[calc(var(--u)*10)] lg:text-[max(15px,calc(var(--u)*20))]">
                       {project.description}

@@ -33,7 +33,7 @@ export function PortfolioHero({
   } = content;
 
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecdac4] max-lg:min-h-0">
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecdac4] max-lg:min-h-0 portrait:min-h-0">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage
           src={imageSrc}

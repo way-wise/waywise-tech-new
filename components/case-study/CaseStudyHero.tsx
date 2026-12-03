@@ -53,7 +53,7 @@ export function CaseStudyHero() {
 
   return (
     <section aria-labelledby="case-study-hero-heading" className="relative">
-      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#f9e9d0] max-lg:min-h-0">
+      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#f9e9d0] max-lg:min-h-0 portrait:min-h-0">
         <div className="absolute inset-0 hidden lg:block">
           <AssetImage src={image.src} alt={image.alt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
           <div aria-hidden="true" className={`absolute inset-0 ${leftWash}`} />

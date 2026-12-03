@@ -33,10 +33,10 @@ export default function OurPortfolioPage() {
           {/* The Homepage's 100px strip: Hero (842) + strip fill the 1920x942 frame. */}
           <ClientLogos height="compact" />
         </PinnedSection>
-        {/* The grouped project gallery by service category. */}
-        <PinnedSection hold="30svh">
+        {/* The grouped project gallery by service category (stacks on scroll like OurWork). */}
+        <div className="relative">
           <OurWorkGallery />
-        </PinnedSection>
+        </div>
         {/*
           As on the Industries page: held for an extra 70svh so its stats finish rolling. Capped at
           the next section's height, so the pin never adds empty scrolling at the end on tall

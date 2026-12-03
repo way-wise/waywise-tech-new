@@ -31,12 +31,12 @@ export function CaseStudyTech() {
           className="grid gap-6 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-start lg:gap-0"
         >
           <div className="min-w-0">
-            <SectionEyebrow weight="bold" tracking="0.078em" className="ww-rise">
+            <SectionEyebrow size="title" className="ww-rise">
               {eyebrow}
             </SectionEyebrow>
             <h2
               id="case-study-tech-heading"
-              className="mt-2 text-[clamp(26px,7vw,36px)] leading-[1.09] font-semibold tracking-[-0.007em] text-navy lg:mt-[calc(var(--u)*10)] lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.181]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>{heading.first} </MaskLine>
               <MaskLine order={2} className="text-brand">

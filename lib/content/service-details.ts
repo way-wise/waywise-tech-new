@@ -282,7 +282,7 @@ export const uiUxProductDesign: ServiceDetails = {
     ],
   },
   workProcess: {
-    eyebrow: "Our Step-by-Step Process",
+    eyebrow: "How We Bring Ideas to Life",
     heading: {
       first: "From Ideas to",
       accent: "Exceptional User Experiences",
@@ -828,7 +828,7 @@ export const mobileAppDevelopment: ServiceDetails = {
     ...homeOurWork,
   },
   workProcess: {
-    eyebrow: "Our Step-by-Step Process",
+    eyebrow: "How We Bring Ideas to Life",
     heading: {
       first: "Our Mobile App Development",
       accent: "Work Process",

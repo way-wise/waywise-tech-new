@@ -79,10 +79,10 @@ export function AboutPresence() {
         <Reveal each>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
             <div className="min-w-0">
-              <SectionEyebrow weight="bold" tracking="0.069em" className="ww-rise">
+              <SectionEyebrow size="title" className="ww-rise">
                 {eyebrow}
               </SectionEyebrow>
-              <SectionHeading id="about-presence-heading" tone="navy" className="mt-2 lg:mt-[calc(var(--u)*10)]">
+              <SectionHeading id="about-presence-heading" tone="navy" size="subtitle" className="mt-2 lg:mt-2.5">
                 {/* One line, as drawn: both parts in one mask (MaskLine is a block). */}
                 <MaskLine order={1}>
                   {`${heading.first} `}

@@ -90,25 +90,18 @@ export function WhyChooseUs({
           className="grid gap-8 lg:grid-cols-[minmax(0,901fr)_minmax(0,659fr)] lg:items-start lg:gap-0"
         >
           <div className="min-w-0">
-            <SectionEyebrow
-              size="md"
-              weight="bold"
-              tracking="0.078em"
-              barClassName="max-h-[2px]"
-              className="ww-rise"
-            >
+            <SectionEyebrow size="title" className="ww-rise">
               {eyebrow}
             </SectionEyebrow>
             <h2
               id="why-choose-us-heading"
-              className="mt-2.25 text-[clamp(26px,7vw,36px)] leading-[1.09375] font-bold tracking-[-0.006em] text-navy lg:font-semibold lg:tracking-[-0.014em] lg:mt-[clamp(6px,0.469vw,9px)] lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.159]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>
                 {`${heading.first} `}
-                <span className="text-brand">{accentFirst}</span>
-              </MaskLine>{" "}
-              <MaskLine order={2} className="text-brand">
-                {accentRest.join(" ")}
+                <span className="text-brand">
+                  {accentFirst} {accentRest.join(" ")}
+                </span>
               </MaskLine>
             </h2>
             <p
@@ -130,6 +123,7 @@ export function WhyChooseUs({
               src={image.src}
               alt={image.alt}
               sizes="(min-width: 1600px) 659px, (min-width: 1024px) 42vw, 100vw"
+              loading="eager"
               className="object-contain lg:object-cover"
             />
           </div>

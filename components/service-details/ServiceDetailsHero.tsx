@@ -31,7 +31,7 @@ export function ServiceDetailsHero({
   image,
 }: ServiceDetailsHeroProps) {
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ebe0d8] max-lg:min-h-0">
+    <section className="relative flex min-h-svh flex-col overflow-hidden bg-[#ebe0d8] max-lg:min-h-0 portrait:min-h-0">
       <div className="absolute inset-0 hidden lg:block">
         <AssetImage
           src={image.src}

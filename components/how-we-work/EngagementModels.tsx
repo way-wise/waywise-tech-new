@@ -55,16 +55,16 @@ export function EngagementModels() {
         <Container className="pt-4 pb-16 md:pt-4 md:pb-20 lg:py-24">
           <div className="ww-rise text-center">
             <SectionEyebrow
-              size="lg"
+              size="title"
               className="justify-center"
-              tracking="0.078em"
             >
               {eyebrow}
             </SectionEyebrow>
             <SectionHeading
               id="engagement-models-heading"
               tone="navy"
-              className="mt-3"
+              size="subtitle"
+              className="mt-2 lg:mt-2.5"
             >
               {heading.first}{" "}
               <span className="text-brand">{heading.accent}</span>

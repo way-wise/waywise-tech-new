@@ -50,15 +50,16 @@ export function SecurityProtection() {
       <Reveal each>
         <div className="relative">
           <Container className="relative z-10 py-16 md:py-20 lg:py-20 xl:py-24">
-            <div className="lg:max-w-[54%] xl:max-w-220">
+            <div className="lg:max-w-[54%] portrait:max-w-none xl:max-w-220">
               <div className="ww-rise">
-                <SectionEyebrow size="lg" tracking="0.078em">
+                <SectionEyebrow size="title">
                   {eyebrow}
                 </SectionEyebrow>
                 <SectionHeading
                   id="security-protection-heading"
                   tone="navy"
-                  className="mt-2"
+                  size="subtitle"
+                  className="mt-2 lg:mt-2.5"
                 >
                   {heading.first}{" "}
                   <span className="text-brand">{heading.accent}</span>
@@ -109,7 +110,7 @@ export function SecurityProtection() {
 
           <div
             style={revealOrder(2)}
-            className="ww-rise px-5 pb-16 md:px-8 md:pb-20 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:flex lg:w-[44%] lg:items-center lg:justify-end lg:p-0 xl:w-[45%]"
+            className="ww-rise px-5 pb-16 md:px-8 md:pb-20 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:flex lg:w-[44%] lg:items-center lg:justify-end lg:p-0 portrait:hidden xl:w-[45%]"
           >
             <div className="relative mx-auto w-full max-w-160 lg:flex lg:h-full lg:max-w-none lg:justify-end">
               <Image

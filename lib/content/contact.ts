@@ -203,17 +203,17 @@ export const contactOffices = {
         alt: "Downtown Los Angeles skyscrapers and freeways",
       },
     },
-    {
-      name: "South Asia Office",
-      address:
-        "Arzoo Building, 3rd floor (306-14), 171 Al Nahda Street, Al Qusais 2, Devika Business Center, Dubai",
-      image: {
-        src: assets.contactOfficeDubai,
-        width: 300,
-        height: 300,
-        alt: "Dubai skyline with the Burj Khalifa",
-      },
-    },
+    // {
+    //   name: "South Asia Office",
+    //   address:
+    //     "Arzoo Building, 3rd floor (306-14), 171 Al Nahda Street, Al Qusais 2, Devika Business Center, Dubai",
+    //   image: {
+    //     src: assets.contactOfficeDubai,
+    //     width: 300,
+    //     height: 300,
+    //     alt: "Dubai skyline with the Burj Khalifa",
+    //   },
+    // },
   ],
   contacts: {
     phoneLabel: "Phone No:",

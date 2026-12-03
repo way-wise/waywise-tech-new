@@ -34,12 +34,12 @@ export function MissionVision() {
         */}
         <Container className="grid gap-10 pt-14 pb-8 md:pt-16 md:pb-10 lg:py-[calc(var(--u)*100)] xl:grid-cols-2 xl:gap-x-[calc(var(--u)*60)]">
           <div className="flex min-w-0 flex-col">
-            <SectionEyebrow className="ww-rise lg:-mt-px" tracking="0.068em">
+            <SectionEyebrow size="title" className="ww-rise lg:-mt-px">
               {eyebrow}
             </SectionEyebrow>
             <h2
               id="mission-vision-heading"
-              className="mt-2 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-ink lg:mt-[calc(var(--u)*8)] lg:text-[clamp(32px,2.1875vw,42px)]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>
                 {`${heading.first} `}
@@ -78,16 +78,16 @@ export function MissionVision() {
                 key={card.title.accent}
                 aria-labelledby={`mission-vision-${card.title.accent.toLowerCase()}`}
                 style={revealOrder(index + 1)}
-                className="ww-rise rounded-[max(12px,calc(var(--u)*16))] bg-white px-6 py-7 md:px-8 lg:px-[calc(var(--u)*24)] lg:pt-[calc(var(--u)*27)] lg:pb-[calc(var(--u)*41.95)]"
+                className="ww-rise flex flex-col justify-center rounded-[max(12px,calc(var(--u)*16))] bg-white px-6 py-8 md:px-8 lg:px-[calc(var(--u)*32)] lg:py-[calc(var(--u)*36)]"
               >
                 <h3
                   id={`mission-vision-${card.title.accent.toLowerCase()}`}
-                  className="text-[32px] leading-[1.15] font-semibold tracking-[-0.015em] text-navy lg:text-[max(30px,calc(var(--u)*47))]"
+                  className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-navy lg:text-[max(24px,calc(var(--u)*32))]"
                 >
                   {`${card.title.first} `}
                   <span className="text-brand">{card.title.accent}</span>
                 </h3>
-                <p className="mt-3 text-[17px] leading-[1.45] text-ink-muted lg:mt-[calc(var(--u)*20)] lg:text-[max(17px,calc(var(--u)*26))] lg:leading-[1.385]">
+                <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.6] text-ink-muted lg:mt-[calc(var(--u)*22)] lg:text-[max(15px,calc(var(--u)*20))] lg:leading-[1.75]">
                   {card.text}
                 </p>
               </article>

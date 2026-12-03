@@ -45,11 +45,11 @@ export function AboutStory() {
         >
           {/* The 942 reference (2026-11-17): 11px more between eyebrow and heading than before, with the eyebrow where it was; the smaller bottom padding keeps it there. */}
           <div className="min-w-0 lg:pr-[clamp(24px,3.125vw,60px)] lg:pb-[clamp(7px,0.677vw,13px)]">
-            <SectionEyebrow weight="bold" tracking="0.095em" className="ww-rise">
+            <SectionEyebrow size="title" className="ww-rise">
               {eyebrow}
             </SectionEyebrow>
 
-            <SectionHeading id="about-story-heading" className="mt-3 lg:mt-[clamp(8px,1.198vw,23px)]">
+            <SectionHeading id="about-story-heading" size="subtitle" className="mt-2 lg:mt-2.5">
               <MaskLine order={1}>{heading.first}</MaskLine>{" "}
               <MaskLine order={2}>
                 {heading.second}{" "}

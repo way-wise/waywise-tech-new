@@ -110,7 +110,7 @@ export function Footer() {
               <ButtonLink
                 href={cta.href}
                 style={revealOrder(3)}
-                className="ww-rise mt-6 w-fit h-[max(56px,calc(var(--u)*72))] rounded-[max(10px,calc(var(--u)*12))] px-[max(20px,calc(var(--u)*24))] text-[max(16px,calc(var(--u)*20))] leading-none xl:mt-[calc(var(--u)*15)]"
+                className="ww-rise mt-6 h-[max(52px,calc(var(--u)*72))] w-fit max-w-full rounded-[max(10px,calc(var(--u)*12))] px-[max(16px,calc(var(--u)*24))] text-center text-[max(14px,calc(var(--u)*20))] leading-none max-sm:w-full max-sm:whitespace-normal xl:mt-[calc(var(--u)*15)]"
               >
                 {cta.label}
               </ButtonLink>
@@ -148,7 +148,7 @@ export function Footer() {
 
       {/* The footer band. */}
       <div className="bg-[#57432d] text-white">
-        <Container className="pt-12 pb-10 xl:pt-[calc(var(--u)*60.5)] xl:pb-[calc(var(--u)*43.15)]">
+        <Container className="pt-8 pb-6 md:pt-10 md:pb-8 xl:pt-[calc(var(--u)*40)] xl:pb-[calc(var(--u)*28)]">
           <div className="grid gap-10 xl:grid-cols-[minmax(0,889fr)_minmax(0,671fr)] xl:gap-0">
             <div>
               <Link
@@ -203,7 +203,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-white/95 pt-5 xl:mt-[calc(var(--u)*40.5)] xl:pt-[calc(var(--u)*19.5)]">
+          <div className="mt-8 border-t border-white/95 pt-4 xl:mt-[calc(var(--u)*28)] xl:pt-[calc(var(--u)*16)]">
             <div className="flex flex-col gap-4 text-[16px] leading-5.5 text-[#f3f3f3] md:flex-row md:items-center md:justify-between xl:text-[max(15px,calc(var(--u)*17.6))] xl:leading-[calc(var(--u)*22)]">
               <p>{copyright}</p>
               {/*

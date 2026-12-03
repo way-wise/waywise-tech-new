@@ -24,17 +24,14 @@ export function RecentProjects({ eyebrow, heading, intro, projects }: RecentProj
         heading={
           <Reveal>
             <SectionEyebrow
-              size="md"
-              weight="bold"
-              tracking="0.07em"
-              barClassName="max-h-[2px] -translate-y-0.5"
+              size="title"
               className="ww-rise"
             >
               {eyebrow}
             </SectionEyebrow>
             <h2
               id="recent-projects-heading"
-              className="mt-[10px] text-[clamp(26px,7vw,36px)] leading-[1.09375] font-semibold tracking-[-0.013em] text-ink lg:mt-[clamp(6px,0.365vw,7px)] lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.178]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>
                 {`${heading.first} `}
