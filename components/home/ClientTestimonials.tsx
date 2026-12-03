@@ -265,7 +265,7 @@ export function ClientTestimonials() {
                   type="button"
                   aria-label="Previous testimonial"
                   onClick={() => step(-1)}
-                  className="flex size-10 items-center justify-center rounded-lg border border-black/10 bg-white text-ink transition hover:border-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-lg border border-black/10 bg-white text-ink transition hover:border-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   <ArrowIcon direction="prev" />
                 </button>
@@ -273,7 +273,7 @@ export function ClientTestimonials() {
                   type="button"
                   aria-label="Next testimonial"
                   onClick={() => step(1)}
-                  className="flex size-10 items-center justify-center rounded-lg bg-brand text-white transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-brand text-white transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   <ArrowIcon direction="next" />
                 </button>

@@ -50,7 +50,7 @@ const layouts = {
     heading:
       "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-black lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
     intro:
-      "text-[18px] leading-[1.45] text-ink max-w-[28em] max-[1599px]:text-pretty lg:pt-[5px] lg:text-[clamp(17px,1.146vw,22px)]",
+      "text-[18px] leading-[1.45] text-ink max-[1599px]:text-pretty lg:pt-[5px]",
   },
   compact: {
     section:
@@ -58,7 +58,7 @@ const layouts = {
     heading:
       "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-black lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
     intro:
-      "text-[18px] leading-[1.45] text-ink max-w-[28em] max-[1599px]:text-pretty lg:max-w-[25.5em] lg:pt-[7px] lg:text-[clamp(17px,1.146vw,22px)]",
+      "text-[18px] leading-[1.45] text-ink max-[1599px]:text-pretty lg:pt-[7px]",
   },
 };
 
@@ -76,18 +76,12 @@ export function Industries({
   const layout = layouts[variant];
   const headingBlock = (
     <div className="contents">
-      <p
-        className="flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]"
-      >
-        <span
-          className="h-1 w-6 shrink-0 bg-brand sm:w-8"
-          aria-hidden="true"
-        />
+      <p className="flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]">
+        <span className="h-1 w-6 shrink-0 bg-brand sm:w-8" aria-hidden="true" />
         {eyebrow}
       </p>
       <h2 id="industries-heading" className={layout.heading}>
-        {heading.first}{" "}
-        <span className="text-brand">{heading.accent}</span>
+        {heading.first} <span className="text-brand">{heading.accent}</span>
       </h2>
     </div>
   );

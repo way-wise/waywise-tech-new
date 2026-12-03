@@ -607,7 +607,7 @@ export function IndustryShowcase({
   }, [industry]);
 
   const arrowClass =
-    "flex size-11 items-center justify-center rounded-lg text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-default disabled:opacity-35 disabled:hover:text-ink";
+    "flex size-11 cursor-pointer items-center justify-center rounded-lg text-ink transition-colors duration-200 hover:text-brand focus-visible:outline-2 focus-visible:outline-ink disabled:cursor-default disabled:opacity-35 disabled:hover:text-ink";
 
   return (
     <div
@@ -680,7 +680,7 @@ export function IndustryShowcase({
         (industry-showcase.css). The incoming row is keyed by industry, which replays its fade and resets the open accordion rows; the leaving row is laid
         over it (absolute, same top) and removed when its fade ends. Nothing moves on load.
       */}
-      <div className="relative mt-10 xl:mt-[clamp(40px,3.125vw,60px)]">
+      <div className="relative mt-10 overflow-x-clip xl:mt-[clamp(40px,3.125vw,60px)]">
         {leaving && dir && (
           <ul
             key={`${leaving.industry.title}-${leaving.turn}`}

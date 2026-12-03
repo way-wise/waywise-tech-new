@@ -50,7 +50,7 @@ export function PortfolioProjects({
           <div className="flex flex-col items-center text-center">
             <SectionEyebrow
               size="title"
-              className="ww-rise"
+              className="ww-rise justify-center"
             >
               {eyebrow}
             </SectionEyebrow>

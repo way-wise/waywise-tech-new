@@ -47,27 +47,24 @@ export function SectionEyebrow({
 }: SectionEyebrowProps) {
   const isTitle = size === "title";
   const isCentered = className.includes("justify-center");
+  const showBar = bar && !isCentered;
 
   return (
     <p
       style={{ letterSpacing: isTitle ? "-0.015em" : tracking }}
       className={`${
-        bar
-          ? isCentered
+        showBar
+          ? `flex items-center ${isTitle ? "gap-2.5 sm:gap-3" : "gap-2"}`
+          : isCentered
             ? "text-center"
-            : `flex items-center ${isTitle ? "gap-2.5 sm:gap-3" : "gap-2"}`
-          : ""
+            : ""
       } ${isTitle ? "" : "text-[16px] leading-5"} ${weights[weight]} text-brand uppercase ${sizes[size]} ${className}`}
     >
-      {bar && (
+      {showBar && (
         <span
           className={`${
             isTitle ? "h-1 w-5.5 sm:w-8" : "h-0.75 w-5.5"
-          } shrink-0 bg-brand ${
-            isCentered
-              ? "mr-2.5 inline-block -translate-y-0.5 align-middle sm:mr-3"
-              : ""
-          } ${barClassName}`}
+          } shrink-0 bg-brand ${barClassName}`}
           aria-hidden="true"
         />
       )}
