@@ -301,9 +301,11 @@ function fitSections() {
     document.head.appendChild(sheet);
   }
   const main = [...document.querySelectorAll("main")].find((m) => m.getClientRects().length > 0);
+  const desktopLandscapeQuery = "(min-width: 1280px) and (min-aspect-ratio: 1/1)";
   const on =
     !!main &&
-    window.matchMedia("(min-width: 1024px)").matches &&
+    window.innerWidth > window.innerHeight &&
+    window.matchMedia(desktopLandscapeQuery).matches &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
     !main.closest(".landing-root");
   const boxes: string[] = [];
@@ -325,7 +327,7 @@ function fitSections() {
     });
   }
   const css = boxes.length
-    ? `@media (min-width: 1024px) { ${boxes.join(", ")} { min-height: 100svh; align-content: center; }` +
+    ? `@media ${desktopLandscapeQuery} { ${boxes.join(", ")} { min-height: 100svh; align-content: center; }` +
       (columns.length ? ` ${columns.join(", ")} { justify-content: center; }` : "") +
       " }"
     : "";

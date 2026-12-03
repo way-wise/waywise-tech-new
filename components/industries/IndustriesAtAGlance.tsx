@@ -67,9 +67,7 @@ export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolea
           <div className="grid gap-6 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0">
             <div className="min-w-0">
               <SectionEyebrow
-                size="lg"
-                weight="bold"
-                tracking="0.078em"
+                size="title"
                 className="ww-rise"
               >
                 {eyebrow}
@@ -77,7 +75,8 @@ export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolea
               <SectionHeading
                 id="industries-glance-heading"
                 tone="ink"
-                className="mt-2"
+                size="subtitle"
+                className="mt-2 lg:mt-2.5"
               >
                 <MaskLine order={1}>{heading.first}</MaskLine>{" "}
                 <MaskLine order={2} className="text-brand">

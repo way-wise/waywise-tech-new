@@ -94,12 +94,12 @@ export function CaseStudyOverview() {
         >
           {/* Sits 1px above the image's top edge in the 942 reference. */}
           <div className="min-w-0 lg:-mt-[calc(var(--u)*1)]">
-            <SectionEyebrow weight="bold" tracking="0.078em" className="ww-rise">
+            <SectionEyebrow size="title" className="ww-rise">
               {eyebrow}
             </SectionEyebrow>
             <h2
               id="case-study-overview-heading"
-              className="mt-2 text-[clamp(26px,7vw,36px)] leading-[1.111] font-semibold tracking-[-0.015em] text-navy lg:mt-[calc(var(--u)*7)] lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.1667]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               {/* Two lines at every width, as in the design: each MaskLine is its own line. */}
               <MaskLine order={1}>{heading.first} </MaskLine>

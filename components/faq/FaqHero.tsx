@@ -47,7 +47,7 @@ export function FaqHero() {
         column, so the Hero is 842px at 1920 and the compact strip completes the 942 frame. The
         artwork covers the whole area behind the content.
       */}
-      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecd9c9] max-lg:min-h-0">
+      <div className="relative flex min-h-svh flex-col overflow-hidden bg-[#ecd9c9] max-lg:min-h-0 portrait:min-h-0">
         <div className="absolute inset-0 hidden lg:block">
           <AssetImage src={image.src} alt={image.alt} sizes="(min-width: 1024px) 100vw, 1px" priority className="object-cover" />
         </div>

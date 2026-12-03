@@ -66,16 +66,12 @@ export function ContactOverview() {
           className="grid gap-8 lg:grid-cols-[minmax(0,810fr)_minmax(0,750fr)] lg:items-start lg:gap-0"
         >
           <div className="min-w-0">
-            <SectionEyebrow weight="bold" tracking="0.078em" className="ww-rise">
+            <SectionEyebrow size="title" className="ww-rise">
               {eyebrow}
             </SectionEyebrow>
-            {/*
-              54px at 1920, a little larger than SectionHeading's 52px: the reference's lines measured
-              4% wider and taller than SectionHeading's at the same weight.
-            */}
             <h2
               id="contact-overview-heading"
-              className="mt-2 text-[clamp(26px,7vw,36px)] leading-[1.13] font-semibold tracking-[-0.015em] text-navy lg:mt-[clamp(4px,0.365vw,7px)] lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.1667]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               {/* Two lines at every width, as in the design: each MaskLine is its own line. */}
               <MaskLine order={1}>{heading.first} </MaskLine>

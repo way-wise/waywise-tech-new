@@ -34,9 +34,6 @@ function Marker({ kind }: { kind: Kind }) {
 */
 const unit = "[--u:0.8px] md:[--u:0.9px] xl:[--u:clamp(0.6667px,0.05208vw,1px)]";
 
-// Section heading: 53.5px semibold with 62px line spacing (942 frame, 2026-11-17, Frame 2147239210.png).
-const heading =
-  "text-[clamp(26px,7vw,36px)] leading-[1.1538] font-semibold tracking-[-0.015em] lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.159]";
 // Card headings: 45px on 54px lines, as drawn.
 const cardHeading =
   "text-[clamp(26px,7.4vw,44px)] leading-[1.2] font-semibold tracking-[-0.015em] lg:text-[max(24px,calc(var(--u)*32))]"; // 32px at 1920 (owner, 2026-11-30; was 45)
@@ -125,12 +122,12 @@ export function CaseStudyChallenges() {
           className="grid gap-8 xl:grid-cols-[minmax(0,510fr)_minmax(0,1050fr)] xl:items-center xl:gap-0"
         >
           <div className="min-w-0">
-            <SectionEyebrow weight="bold" tracking="0.07em" className="ww-rise">
+            <SectionEyebrow size="title" className="ww-rise">
               {eyebrow}
             </SectionEyebrow>
             <h2
               id="case-study-challenges-heading"
-              className={`mt-2 text-ink lg:mt-[calc(var(--u)*9.5)] ${heading}`}
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>{title.first} </MaskLine>
               <MaskLine order={2} className="text-brand">

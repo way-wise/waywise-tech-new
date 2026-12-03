@@ -54,7 +54,7 @@ export default function NotFound() {
         <PinnedSection>
           <section
             aria-labelledby="not-found-heading"
-            className="flex min-h-[calc(100svh-72px)] items-center bg-sand py-16 md:py-24 xl:min-h-[calc(100svh-90px)]"
+            className="flex min-h-[calc(100svh-72px)] items-center bg-sand py-16 md:py-24 portrait:min-h-0 xl:min-h-[calc(100svh-90px)]"
           >
             <Container className="flex flex-col items-center text-center">
               <SectionEyebrow weight="bold" className={textEnter}>

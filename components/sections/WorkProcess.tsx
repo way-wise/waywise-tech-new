@@ -124,7 +124,7 @@ function VennDiagram({
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block portrait:hidden!"
       >
         <g
           fill="none"
@@ -176,14 +176,14 @@ function VennDiagram({
         <span
           key={`left-${topClass}`}
           aria-hidden="true"
-          className={`pointer-events-none absolute left-0 z-20 hidden size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand lg:block ${topClass}`}
+          className={`pointer-events-none absolute left-0 z-20 hidden size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand lg:block portrait:hidden! ${topClass}`}
         />
       ))}
       {CONNECTOR_ANCHORS.map((topClass) => (
         <span
           key={`right-${topClass}`}
           aria-hidden="true"
-          className={`pointer-events-none absolute right-0 z-20 hidden size-2.25 translate-x-1/2 -translate-y-1/2 rounded-full bg-brand lg:block ${topClass}`}
+          className={`pointer-events-none absolute right-0 z-20 hidden size-2.25 translate-x-1/2 -translate-y-1/2 rounded-full bg-brand lg:block portrait:hidden! ${topClass}`}
         />
       ))}
 
@@ -192,7 +192,7 @@ function VennDiagram({
         Styled as in the owner's reference (2026-12-01): uppercase, extra bold, two lines, the first
         word brand red, the second ink, the rest red on the second line ("OUR WORK" / "PROCESS").
       */}
-      <p className="pointer-events-none absolute inset-x-0 top-[clamp(16px,1.5vw,28px)] z-20 hidden text-center text-[clamp(30px,2.5vw,48px)] leading-[1.05] font-extrabold tracking-[0.01em] text-brand uppercase lg:block">
+      <p className="pointer-events-none absolute inset-x-0 top-[clamp(16px,1.5vw,28px)] z-20 hidden text-center text-[clamp(30px,2.5vw,48px)] leading-[1.05] font-extrabold tracking-[0.01em] text-brand uppercase lg:block portrait:hidden!">
         {titleWords[0]} <span className="text-ink">{titleWords[1]}</span>
         <br />
         {titleWords.slice(2).join(" ")}
@@ -314,13 +314,14 @@ export function WorkProcess({
         <Container className="py-16 md:py-20 lg:py-24">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0">
             <div className="ww-rise">
-              <SectionEyebrow size="lg" tracking="0.078em">
+              <SectionEyebrow size="title">
                 {eyebrow}
               </SectionEyebrow>
               <SectionHeading
                 id={`${idPrefix}-heading`}
                 tone="navy"
-                className="mt-2"
+                size="subtitle"
+                className="mt-2 lg:mt-2.5"
               >
                 {heading.first}{" "}
                 <span className="text-brand">{heading.accent}</span>
@@ -334,8 +335,8 @@ export function WorkProcess({
             </p>
           </div>
 
-          <div className="mt-10 grid items-stretch gap-4 lg:mt-14 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)_minmax(0,320px)] lg:gap-0 xl:grid-cols-[minmax(0,440px)_minmax(0,1fr)_minmax(0,440px)]">
-            <div className="order-2 grid gap-4 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-5">
+          <div className="mt-10 grid items-stretch gap-4 lg:mt-14 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)_minmax(0,320px)] lg:gap-0 portrait:grid-cols-1 portrait:gap-4 xl:grid-cols-[minmax(0,440px)_minmax(0,1fr)_minmax(0,440px)]">
+            <div className="order-2 grid gap-4 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-5 portrait:order-2 md:portrait:grid-cols-2 portrait:gap-4">
               {leftSteps.map((step, index) => (
                 <StepCard key={step.number} step={step} order={index} />
               ))}
@@ -343,12 +344,12 @@ export function WorkProcess({
 
             <div
               style={revealOrder(1)}
-              className="ww-rise order-1 mb-4 lg:order-2 lg:mb-0"
+              className="ww-rise order-1 mb-4 lg:order-2 lg:mb-0 portrait:order-1 portrait:mb-4"
             >
               <VennDiagram clipId={`${idPrefix}-venn-left`} center={center} />
             </div>
 
-            <div className="order-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">
+            <div className="order-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5 portrait:order-3 md:portrait:grid-cols-2 portrait:gap-4">
               {rightSteps.map((step, index) => (
                 <StepCard key={step.number} step={step} order={index} />
               ))}

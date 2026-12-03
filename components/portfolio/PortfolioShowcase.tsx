@@ -121,12 +121,12 @@ export function PortfolioShowcase() {
           each
           className="min-w-0 px-(--g) xl:col-start-2 xl:mt-[calc(-16*var(--u))] xl:px-0"
         >
-          <SectionEyebrow weight="bold" tracking="0.1em" className="ww-rise">
+          <SectionEyebrow size="title" className="ww-rise">
             {eyebrow}
           </SectionEyebrow>
           <h2
             id="portfolio-showcase-heading"
-            className="mt-2 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-ink lg:mt-[calc(var(--u)*8)] lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.153]"
+            className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
           >
             <MaskLine order={1}>{heading.first} </MaskLine>
             <MaskLine order={2}>

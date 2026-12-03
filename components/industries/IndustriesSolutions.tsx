@@ -31,10 +31,10 @@ export function IndustriesSolutions() {
         <Reveal each className={stackHeader}>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
             <div className="min-w-0">
-              <SectionEyebrow weight="semibold" tracking="0.094em" className="ww-rise">
+              <SectionEyebrow size="title" className="ww-rise">
                 {eyebrow}
               </SectionEyebrow>
-              <SectionHeading id="industries-solutions-heading" tone="navy" className="mt-2 lg:mt-1.5">
+              <SectionHeading id="industries-solutions-heading" tone="navy" size="subtitle" className="mt-2 lg:mt-2.5">
                 <MaskLine order={1}>{heading.first}</MaskLine>{" "}
                 <MaskLine order={2}>
                   {/* One string, so "for " stays a single text node before the red span. */}

@@ -34,12 +34,12 @@ export function MissionVision() {
         */}
         <Container className="grid gap-10 pt-14 pb-8 md:pt-16 md:pb-10 lg:py-[calc(var(--u)*100)] xl:grid-cols-2 xl:gap-x-[calc(var(--u)*60)]">
           <div className="flex min-w-0 flex-col">
-            <SectionEyebrow className="ww-rise lg:-mt-px" tracking="0.068em">
+            <SectionEyebrow size="title" className="ww-rise lg:-mt-px">
               {eyebrow}
             </SectionEyebrow>
             <h2
               id="mission-vision-heading"
-              className="mt-2 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-ink lg:mt-[calc(var(--u)*8)] lg:text-[clamp(32px,2.1875vw,42px)]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>
                 {`${heading.first} `}

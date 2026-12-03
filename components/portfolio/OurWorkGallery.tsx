@@ -83,15 +83,15 @@ export function OurWorkGallery() {
         <Reveal each>
           <div className="flex flex-col items-center text-center">
             <SectionEyebrow
-              weight="bold"
-              tracking="0.069em"
-              className="ww-rise text-[15px]! sm:text-[16px]! lg:text-[18px]!"
+              size="title"
+              className="ww-rise"
             >
               {eyebrow}
             </SectionEyebrow>
             <SectionHeading
               id="portfolio-projects-heading"
-              className="mt-2 text-[clamp(28px,8vw,42px)]! lg:text-[42px]!"
+              size="subtitle"
+              className="mt-2 lg:mt-2.5"
             >
               <MaskLine order={1}>
                 {heading.first}{" "}

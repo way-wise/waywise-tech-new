@@ -126,12 +126,12 @@ export function ContactForm() {
             each
             className="rounded-2xl bg-white p-5 sm:p-8 xl:rounded-[calc(var(--u)*16)] xl:px-[calc(var(--u)*40)] xl:pt-[calc(var(--u)*27.5)] xl:pb-[calc(var(--u)*29)]"
           >
-            <SectionEyebrow weight="bold" tracking="0.06em" className="ww-rise">
+            <SectionEyebrow size="title" className="ww-rise">
               {eyebrow}
             </SectionEyebrow>
             <h2
               id="contact-message-heading"
-              className="mt-3 text-[clamp(26px,7vw,36px)] lg:text-[clamp(30px,1.979vw,38px)] leading-[1.2083] font-semibold tracking-[-0.02em] text-navy xl:mt-[calc(var(--u)*9.25)]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>
                 {heading.first} <span className="text-brand">{heading.second}</span>
@@ -165,12 +165,12 @@ export function ContactForm() {
             each
             className="rounded-2xl border border-[#d0d8e0] bg-white p-5 sm:p-8 xl:rounded-[calc(var(--u)*16)] xl:px-[calc(var(--u)*40)] xl:pt-[calc(var(--u)*37.5)] xl:pb-[calc(var(--u)*40)]"
           >
-            <SectionEyebrow weight="bold" tracking="0.06em" className="ww-rise">
+            <SectionEyebrow size="title" className="ww-rise">
               {offices.eyebrow}
             </SectionEyebrow>
             <h2
               id="contact-offices-heading"
-              className="mt-3 text-[clamp(26px,7vw,36px)] lg:text-[clamp(30px,1.979vw,38px)] leading-[1.2083] font-semibold tracking-[-0.02em] text-navy xl:mt-[calc(var(--u)*13.25)] min-[1516px]:whitespace-nowrap"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)] min-[1516px]:whitespace-nowrap"
             >
               {/* One line from 1516px (38px at 1920, scaling with the card; below that its 30px minimum would not fit), wrapping naturally on narrower cards. */}
               <MaskLine order={1}>

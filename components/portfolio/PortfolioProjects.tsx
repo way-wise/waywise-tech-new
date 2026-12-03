@@ -49,19 +49,19 @@ export function PortfolioProjects({
         <Reveal each>
           <div className="flex flex-col items-center text-center">
             <SectionEyebrow
-              weight="bold"
-              tracking="0.069em"
+              size="title"
               className="ww-rise"
             >
               {eyebrow}
             </SectionEyebrow>
             <SectionHeading
               id="portfolio-projects-heading"
-              className="mt-2 lg:mt-[calc(var(--u)*10)]"
+              size="subtitle"
+              className="mt-2 lg:mt-2.5"
             >
-              <MaskLine order={1}>{heading.first}</MaskLine>
-              <MaskLine order={2} className="text-brand">
-                {heading.accent}
+              <MaskLine order={1}>
+                {heading.first}{" "}
+                <span className="text-brand">{heading.accent}</span>
               </MaskLine>
             </SectionHeading>
             <p

@@ -54,7 +54,7 @@ const textShadow = "[text-shadow:0_1px_2px_rgb(0_10_30/0.75)]";
 export function SiteFooter() {
   return (
     // Fills the screen when motion is allowed, so it fully covers the pinned Final CTA as it rises.
-    <footer className="relative overflow-hidden bg-[linear-gradient(to_bottom,#011530_50%,#00122b_50%)] text-white motion-safe:flex motion-safe:min-h-svh motion-safe:flex-col motion-safe:justify-center">
+    <footer className="relative overflow-hidden bg-[linear-gradient(to_bottom,#011530_50%,#00122b_50%)] text-white motion-safe:flex motion-safe:min-h-svh motion-safe:flex-col motion-safe:justify-center portrait:min-h-0">
       <FooterBackground />
 
       <Reveal

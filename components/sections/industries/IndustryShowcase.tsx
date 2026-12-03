@@ -629,16 +629,15 @@ export function IndustryShowcase({
     >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,868fr)_minmax(0,692fr)] lg:gap-0">
         <div>
-          <p className="flex items-center gap-2 text-[16px] leading-5 font-semibold tracking-[0.078em] text-brand uppercase lg:text-[18px]">
+          <p className="flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]">
             <span
-              className="h-0.75 w-5.5 shrink-0 -translate-y-0.5 bg-brand"
+              className="h-1 w-6 shrink-0 bg-brand sm:w-8"
               aria-hidden="true"
             />
             {eyebrow}
           </p>
           <h2 id="industries-heading" className={headingClassName}>
-            {heading.first}
-            <br />
+            {heading.first}{" "}
             <span className="text-brand">{heading.accent}</span>
           </h2>
         </div>

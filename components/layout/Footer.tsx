@@ -110,7 +110,7 @@ export function Footer() {
               <ButtonLink
                 href={cta.href}
                 style={revealOrder(3)}
-                className="ww-rise mt-6 w-fit h-[max(56px,calc(var(--u)*72))] rounded-[max(10px,calc(var(--u)*12))] px-[max(20px,calc(var(--u)*24))] text-[max(16px,calc(var(--u)*20))] leading-none xl:mt-[calc(var(--u)*15)]"
+                className="ww-rise mt-6 h-[max(52px,calc(var(--u)*72))] w-fit max-w-full rounded-[max(10px,calc(var(--u)*12))] px-[max(16px,calc(var(--u)*24))] text-center text-[max(14px,calc(var(--u)*20))] leading-none max-sm:w-full max-sm:whitespace-normal xl:mt-[calc(var(--u)*15)]"
               >
                 {cta.label}
               </ButtonLink>

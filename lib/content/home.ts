@@ -97,7 +97,7 @@ export type OurWorkContent = {
 };
 
 export const homeOurWork: OurWorkContent = {
-  eyebrow: "OUR WORK",
+  eyebrow: "Success Stories",
   /** `accent` ends the first line in red; the whole `second` line is red. */
   heading: {
     first: "Engineered for Scale",
@@ -601,7 +601,7 @@ export type WorkProcessContent = {
  * The Our Work Process section (components/sections/WorkProcess.tsx): on the Homepage after Our Work, and on /our-work since 2026-11-29.
  */
 export const homeWorkProcess: WorkProcessContent = {
-  eyebrow: "Our Step-by-Step Process",
+  eyebrow: "How We Bring Ideas to Life",
   heading: {
     first: "From First Idea to",
     accent: "Successful Launch",

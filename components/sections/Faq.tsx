@@ -90,16 +90,16 @@ export function Faq({
       <div className={`mx-auto w-full max-w-[1600px] px-5 py-12 md:px-8 md:py-16 xl:px-5 lg:pt-[clamp(48px,3.906vw,75px)] lg:pb-[clamp(48px,3.958vw,76px)]`}>
         <Reveal className="grid gap-5 lg:grid-cols-[minmax(0,1002fr)_minmax(0,558fr)] lg:gap-0">
           <div>
-            <p className="ww-rise flex items-center gap-2 text-[16px] leading-5 font-bold tracking-[0.078em] text-brand uppercase lg:text-[clamp(16px,0.9375vw,18px)]">
+            <p className="ww-rise flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]">
               <span
-                className="h-[3px] w-[22px] shrink-0 -translate-y-px bg-brand"
+                className="h-1 w-6 shrink-0 bg-brand sm:w-8"
                 aria-hidden="true"
               />
               {content.eyebrow}
             </p>
             <h2
               id="faq-heading"
-              className="mt-1 text-[clamp(26px,7vw,36px)] leading-[1.154] font-semibold tracking-[-0.015em] text-[#0d1d44] lg:mt-2 lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.159]"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-[#0d1d44] lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>{content.heading.first}</MaskLine>{" "}
               <MaskLine order={2} className="text-brand">
