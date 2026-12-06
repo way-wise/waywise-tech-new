@@ -86,8 +86,8 @@ export const aboutLeadership = {
       text: "At Way Wise, we believe in creating opportunities that go beyond business. Our mission is to help people discover their strengths, develop new skills, and build a brighter future. We believe everyone deserves an opportunity to grow and succeed. We value talent, encourage second chances, and support individuals at every stage of their personal and professional journey. Together, we aim to create a positive environment where people can learn, grow, achieve their goals, and build a better future.",
       image: {
         src: assets.aboutChairman,
-        width: 3355,
-        height: 4119,
+        width: 1796,
+        height: 1152,
         alt: "Firoz Bari, CEO and Co-Founder, standing beside a Way-Wise Global sign",
       },
     },
