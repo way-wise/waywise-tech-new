@@ -1,5 +1,5 @@
 import { assets } from "@/lib/assets";
-import { industryStats } from "@/lib/content/industries";
+import type { IndustryStatIcon } from "@/lib/content/industries";
 
 /**
  * The About Us page Hero, as written in its reference ("Hero Section (1).png"). "Get a Free Quote"
@@ -82,8 +82,8 @@ export const aboutLeadership = {
     {
       name: "Firoz Bari",
       badge: { strong: "CEO", rest: " (Co-Founder)" },
-      quote: "Vision That Moves Businesses Forward.",
-      text: "At Way Wise Global, we turn bold visions into successful businesses. Driven by strong values and the right people, we create lasting value, solve real market needs, and unlock new opportunities across industries, while fostering innovation, collaboration, and sustainable global growth.",
+      quote: "A Vision Beyond Business",
+      text: "At Way Wise, we believe in creating opportunities that go beyond business. Our mission is to help people discover their strengths, develop new skills, and build a brighter future. We believe everyone deserves an opportunity to grow and succeed. We value talent, encourage second chances, and support individuals at every stage of their personal and professional journey. Together, we aim to create a positive environment where people can learn, grow, achieve their goals, and build a better future.",
       image: {
         src: assets.aboutChairman,
         width: 3355,
@@ -94,8 +94,8 @@ export const aboutLeadership = {
     {
       name: "Seung Lee",
       badge: { strong: "CTO", rest: " (Co-Founder)" },
-      quote: "CEO’s Statement",
-      text: "Through technology, creativity, and teamwork, we develop smart solutions that drive innovation, empower people, and create lasting opportunities. Together, we bring positive change to businesses and communities worldwide, building a brighter, more connected, and sustainable future.",
+      quote: "Innovation with Purpose",
+      text: "In today's ever-changing world, we use technology and fresh ideas to create smart solutions that make a real difference. With creativity, teamwork, and strong values guiding us, we turn new opportunities into positive change and work together to build a smarter, brighter, and more sustainable future.",
       image: {
         src: assets.aboutCeo,
         width: 480,
@@ -105,9 +105,9 @@ export const aboutLeadership = {
     },
     {
       name: "Fiona Bari",
-      badge: { strong: "CFO & Head Of Design", rest: "" },
-      quote: "Vision That Moves Businesses Forward.",
-      text: "At Way Wise, we believe strong financial management is essential for long-term growth. We focus on using resources wisely, working with honesty and making smart decisions that create long-lasting value. We also believe in the potential of every individual. We value talent, support second chances, and encourage everyone to grow, achieve their goals, and build a sustainable financial future.",
+      badge: { strong: "CFO & Head of Design", rest: "" },
+      quote: "Building a Strong Financial Future",
+      text: "At Way Wise, we believe strong financial management is essential for long-term growth. We focus on using resources wisely, acting with integrity, and making smart decisions that create long-lasting value. We reinvest what we earn into our people, our tools, and the results we deliver for every client.",
       image: {
         src: assets.ctaCfo,
         width: 682,
@@ -116,7 +116,12 @@ export const aboutLeadership = {
       },
     },
   ],
-  stats: industryStats,
+  stats: [
+    { value: "253+", label: "Projects Handover", icon: "users" as IndustryStatIcon },
+    { value: "7+", label: "Industries Served", icon: "building" as IndustryStatIcon },
+    { value: "99%", label: "Client Satisfaction", icon: "star" as IndustryStatIcon },
+    { value: "3x", label: "Avg. Online Growth", icon: "growth" as IndustryStatIcon },
+  ],
 };
 
 /** Icons drawn in AboutPresence.tsx for the office cards. */
