@@ -958,17 +958,21 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     hero: {
       ...portfolioHero,
       eyebrow: "Our Work • UI/UX Design",
-      heading: { first: "Interfaces Designed for", accent: "Clarity" },
+      heading: { first: "Inside Our UI/UX", accent: "Design Work" },
       description:
-        "Research-led wireframes, scalable design systems, and polished web and mobile interfaces built for effortless usability.",
+        "Discover how we transform user needs into intuitive interfaces and meaningful digital experiences.",
+      primaryAction: {
+        label: "Discuss Your Project",
+        href: "/contact#contact-form",
+      },
+      secondaryAction: { label: "View All Services", href: "/services" },
       imageSrc: "/images/our%20portfolio/hero-bg/uiux-hero-bg.png",
       imageAlt: "UI/UX design wireframes, tablet interface, and mobile screens in a warm studio setting",
     },
     projectsSection: {
       eyebrow: "UI/UX Design Works",
-      heading: { first: "Selected Design", accent: "Systems & Flows" },
-      description:
-        "From early wireframe exploration to reusable component libraries, every interface is crafted for speed and trust.",
+      heading: { first: "Selected Design Projects", accent: "& Experiences" },
+      description: "Explore our creative UI/UX projects designed for seamless digital experiences.",
       categories: [
         "All",
         "Design Systems",
