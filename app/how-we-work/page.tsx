@@ -9,6 +9,7 @@ import { WorkProcess } from "@/components/sections/WorkProcess";
 import { WhyChooseUs } from "@/components/service-details/WhyChooseUs";
 import {
   howWeWorkMetadata,
+  howWeWorkProcess,
   howWeWorkWhyItWorks,
 } from "@/lib/content/how-we-work";
 
@@ -24,7 +25,7 @@ export default function HowWeWorkPage() {
           <ClientLogos height="compact" />
         </PinnedSection>
         <PinnedSection hold="30svh">
-          <WorkProcess />
+          <WorkProcess content={howWeWorkProcess} />
         </PinnedSection>
         <PinnedSection hold="30svh">
           <WhyChooseUs {...howWeWorkWhyItWorks} />
