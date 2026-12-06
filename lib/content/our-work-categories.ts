@@ -1,4 +1,4 @@
-import type { WorkProcessContent } from "@/lib/content/home";
+import { homeWorkProcess, type WorkProcessContent } from "@/lib/content/home";
 import type { servicesFaq } from "@/lib/content/faq";
 import type { industriesTrustSection, industryStats } from "@/lib/content/industries";
 import { portfolioHero, type PortfolioProject } from "@/lib/content/portfolio";
@@ -1312,17 +1312,22 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     hero: {
       ...portfolioHero,
       eyebrow: "Our Work • AI & ML Development",
-      heading: { first: "Practical AI Built for", accent: "Production" },
+      heading: { first: "Real-World AI & ML", accent: "Case Studies" },
       description:
-        "Document extraction, grounded RAG assistants, computer vision inspection, and intelligent customer workflows.",
+        "Explore our AI & ML projects that drive growth, reduce costs, manage risk, and turn data into actionable business insights.",
+      primaryAction: {
+        label: "Discuss Your Project",
+        href: "/contact#contact-form",
+      },
+      secondaryAction: { label: "View All Services", href: "/services" },
       imageSrc: "/images/our%20portfolio/hero-bg/aiml-hero-bg.png",
       imageAlt: "AI and machine learning extraction interface displayed on a desktop monitor",
     },
     projectsSection: {
-      eyebrow: "AI & ML Projects",
-      heading: { first: "Selected Intelligent", accent: "Solutions" },
+      eyebrow: "Our AI & ML Development Works",
+      heading: { first: "Selected Projects", accent: "& Experiences" },
       description:
-        "Applied machine learning and generative AI systems delivering measurable accuracy and time savings.",
+        "Explore selected AI and ML projects showcasing practical innovation and smarter business solutions.",
       categories: [
         "All",
         "Document & Vision AI",
@@ -1363,6 +1368,74 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
           href: "/case-study",
         },
       ]),
+    },
+    workProcess: {
+      eyebrow: "OUR AI & ML DEVELOPMENT PROCESS",
+      heading: {
+        first: "From Business Vision to",
+        accent: "Intelligent AI Solutions",
+      },
+      description:
+        "A collaborative, end-to-end AI journey from business discovery and data readiness to model engineering, responsible deployment, and continuous improvement.",
+      center: homeWorkProcess.center,
+      steps: [
+        {
+          number: "01",
+          title: "AI Discovery & Business Consultation",
+          description:
+            "Align business goals, users, use cases, success metrics, and feasibility.",
+          icon: "onboarding",
+        },
+        {
+          number: "02",
+          title: "Data Assessment & Engineering",
+          description:
+            "Assess, clean, secure, and prepare data for reliable AI development.",
+          icon: "brief",
+        },
+        {
+          number: "03",
+          title: "AI Solution Architecture & Planning",
+          description:
+            "Design scalable AI architecture, technology choices, integrations, and roadmap.",
+          icon: "roadmap",
+        },
+        {
+          number: "04",
+          title: "Project Proposal & Delivery Strategy",
+          description:
+            "Define scope, milestones, deliverables, budget, risks, and delivery plan.",
+          icon: "contract",
+        },
+        {
+          number: "05",
+          title: "AI Model Development & Training",
+          description:
+            "Build, train, fine-tune, and engineer ML, deep learning, or GenAI models.",
+          icon: "communication",
+        },
+        {
+          number: "06",
+          title: "AI Validation, Testing & Responsible AI",
+          description:
+            "Test accuracy, robustness, bias, security, explainability, and real-world fit.",
+          icon: "documentation",
+        },
+        {
+          number: "07",
+          title: "AI Deployment & System Integration",
+          description:
+            "Integrate models, APIs, and applications; release into production securely.",
+          icon: "reviews",
+        },
+        {
+          number: "08",
+          title: "Monitoring & Continuous Optimization",
+          description:
+            "Monitor quality, drift, cost, and uptime; retrain and improve continuously.",
+          icon: "support",
+        },
+      ],
     },
   },
   {
