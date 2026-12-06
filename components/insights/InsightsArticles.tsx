@@ -57,7 +57,6 @@ function ArticleCard({ article, priority = false }: { article: InsightsArticle; 
 
         <div className="wi-card__text">
           <h3 className="wi-card__title wi-card__stagger">
-            {/* Article pages are not built yet; prefetching them would only fetch a 404. */}
             <Link href={insightsArticleHref(slug)} prefetch={false} className="wi-card__link">
               {title}
             </Link>

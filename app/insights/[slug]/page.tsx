@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { BlogDetails } from "@/components/blog-details/BlogDetails";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { blogDetails } from "@/lib/content/blog-details";
 import { insightsArticles } from "@/lib/content/insights";
 
 type PageProps = {
@@ -12,9 +11,7 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return insightsArticles
-    .filter((article) => article.slug !== blogDetails.slug)
-    .map((article) => ({ slug: article.slug }));
+  return insightsArticles.map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

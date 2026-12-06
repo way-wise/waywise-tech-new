@@ -112,8 +112,7 @@ Preparation only. No CMS, database, backend, API route, Server Action, package o
   - **`metadataBase`, canonical URLs, `robots.ts`, `sitemap.ts`:** need the confirmed production domain.
   - **`title.template` in `app/layout.tsx`:** every page already writes its own " | Way-Wise Tech" suffix, and a template applies to child pages, so adding one would double every title unless all page metadata changes. Needs the owner's decision.
   - **Brand spelling:** "Way-Wise Tech" (titles), "Way Wise Tech" (Footer copyright) and "WayWise" (Service Details copy).
-  - **Insights links:** 8 of the 9 article cards link to routes that do not exist (only `the-insiders-guide-to-credit-reports` is built). They now land on the branded 404. Left unchanged until the owner decides on the content.
-  - **Article date:** the Insights card dates the first article 2026-07-15, the article page shows "21 Sep, 2020". No ISO publication date was added; both dates are unchanged.
+  - **Insights content (owner, 2026-12-06):** all nine posts now cover software-agency topics, with relevant categories, excerpts and per-article detail content. Their article routes are generated from `insightsArticles`; the old credit-report URL permanently redirects to the renamed first article. The first article's author and date are shown consistently as Way-Wise Tech Team / Jul 15, 2026. Template comments were removed, and related cards link to their own articles.
   - **Content shapes:** not migrated. String-only images (`services.ts`, `industries.ts`) and colours stored in data (`tone`, `fade`) still feed frozen or protected components.
 - **Convention for new content (unchanged from "Frontend phase guidelines"):** images as `{ src, width, height, alt }` (the `SeoImage` type in `lib/seo.ts` has the same shape), icons as stable names, no CSS classes or colours in data.
 - **Verified 2026-11-14:**
@@ -883,9 +882,9 @@ Applies to the whole project: Homepage, `/services`, all Service Details pages, 
 | `/insights` | `app/insights/page.tsx` | "Insights" (the Blog List design). Started 2026-11-11, one section at a time: the combined Hero + Client Logo section and the article grid (with the approved "3D Stacked Editorial" motion), both **awaiting the owner's visual review**. Linked from the Navbar Company dropdown and the mobile menu (Insights). See "Insights page" |
 
 | `/case-study` | `app/case-study/page.tsx` | "Case Study". Started 2026-11-12, one section at a time: the combined Hero + Client Logo section and Client Overview (both **awaiting the owner's visual review**), then The Challenge & Our Solution (**complete and approved** 2026-11-12), then Technologies We Used (12-card grid and Rank Math framing approved), then the trust section "A Trusted Partner Across Industries" (**complete and approved** 2026-11-12, with its result animations). Then the shared Our Process, Recent Projects and Footer (added 2026-11-12, reused unchanged): the page is **complete**. Not linked from anywhere yet. See "Case Study page" |
-| `/insights/the-insiders-guide-to-credit-reports` | `app/insights/the-insiders-guide-to-credit-reports/page.tsx` | "Blog Details" (the first Insights article). Built 2026-11-12 from `Blog Details.png` as one complete page with **normal document scrolling** (no `PinnedSection`, sticky stacking or scroll-driven effects, owner's instruction), no red banner. **Awaiting the owner's visual review**. Reached from the first Insights article card. See "Blog Details page" |
+| `/insights/[slug]` | `app/insights/[slug]/page.tsx` | Nine software-agency articles, each with matching detail copy and metadata, using **normal document scrolling** (no `PinnedSection`, sticky stacking or scroll-driven effects), no red banner. The former credit-report URL permanently redirects to the renamed first article. See "Blog Details page" |
 
-These 15 are the only routes. Nothing links to `/case-study` yet. The Blog Details route is linked only from the first Insights article card (its existing `insightsArticleHref`). Nothing links to `/faq` yet; the Navbar's Company → Insights links to `/insights` (2026-11-11), and so does the Footer's Insights (2026-11-11). **How they are reached today:** the six Services cards (Homepage and `/services`) link to the six Details pages (approved, see "Approved decisions"); the Navbar's Services item links to `/services` and its Contact item to `/contact` (approved 2026-11-10); the logo and the Details breadcrumb link to `/`. Nothing links to `/industries` or `/our-work` yet: the Navbar's Industries, Our Work and Company items are still `#`, and every Footer link except the logo and About Us is `#`. Since 2026-11-11 every existing About Us link goes to `/about` (see "About Us links").
+Known routes include nine generated Insights article pages and the legacy credit-report URL that redirects to the renamed first article. Nothing links to `/case-study` yet. Insights listing and related-post cards link directly to the article pages. Nothing links to `/faq` yet; the Navbar's Company → Insights links to `/insights` (2026-11-11), and so does the Footer's Insights (2026-11-11). **How they are reached today:** the six Services cards (Homepage and `/services`) link to the six Details pages (approved, see "Approved decisions"); the Navbar's Services item links to `/services` and its Contact item to `/contact` (approved 2026-11-10); the logo and the Details breadcrumb link to `/`. Nothing links to `/industries` or `/our-work` yet: the Navbar's Industries, Our Work and Company items are still `#`, and every Footer link except the logo and About Us is `#`. Since 2026-11-11 every existing About Us link goes to `/about` (see "About Us links").
 
 ## Company profile booklet (`/book`, built 2026-11-25, awaiting the owner's review)
 
@@ -2045,9 +2044,9 @@ Started 2026-11-12, one section at a time; the owner reviews each before the nex
     - **Checks:** `tsc` and `eslint .` pass; no console errors.
   - **Known effect:** the shared `our-process-heading` and `recent-projects-heading` ids now also exist on `/case-study`, so they can appear twice in the DOM once another page using them has been visited (see "Visited pages stay mounted").
 
-## Blog Details page (`/insights/the-insiders-guide-to-credit-reports`)
+## Blog Details page (`/insights/[slug]`)
 
-Built 2026-11-12 from `Blog Details.png` (project root, 2543×7063; the page is drawn at x 325–2244, 1:1 at 1920, red banner at y 438). **Awaiting the owner's visual review**; not approved or frozen.
+Initially built 2026-11-12 from `Blog Details.png` (project root, 2543×7063; the page is drawn at x 325–2244, 1:1 at 1920, red banner at y 438). The former credit-report route permanently redirects to `/insights/planning-a-successful-software-project`. On 2026-12-06, the nine Insights articles and their matching details were rewritten for software-agency topics; the article hero now uses each article's image and live text, category, byline and date instead of text baked into the old image. Template comments and legal-related posts were removed. The current visual layout has not been re-reviewed.
 
 - **Owner rules for this page:** normal document scrolling throughout, with **no** `PinnedSection`, sticky section stacking or scroll-driven transitions; no red banner (`showBanner={false}`); shared components reused unchanged.
 - **Shared Navbar + Footer (2026-11-17, owner's instruction; awaiting approval; supersedes "Footer" under Known differences):** `page.tsx` only.
@@ -2060,12 +2059,13 @@ Built 2026-11-12 from `Blog Details.png` (project root, 2543×7063; the page is 
     - **Footer:** it starts exactly where the article ends (0px gap), and the page ends at the Footer.
     - **Other:** one footer, the shared one; no pins; no overflow; no console errors; `tsc` and `eslint app components lib` pass.
 - **Files:**
-  - `app/insights/the-insiders-guide-to-credit-reports/page.tsx`: metadata is the title + " | Way-Wise Tech", and the description is the intro.
-  - `components/blog-details/BlogDetails.tsx`: the whole article, comments, form and related posts. A server component with no animation.
+  - `app/insights/[slug]/page.tsx`: generates all nine article routes, with each page's title and excerpt as metadata. The old route folder redirects to the new first article slug.
+  - `components/blog-details/BlogDetails.tsx`: article, comments area, form and related posts. A server component with no animation.
   - `components/blog-details/BlogIcons.tsx`.
-  - `lib/content/blog-details.ts`: `blogDetails`, with all wording transcribed from the reference.
+  - `lib/content/insights.ts`: listing data and matching article text, metadata, categories and tags.
+  - `lib/content/blog-details.ts`: shared article images, comment form, empty published-comments list and related-section labels.
   - Assets: `blogDetailsHero`, `blogDetailsWide`, `blogDetailsLeft`, `blogDetailsRight`, `blogDetailsAvatar1`–`4` and `blogDetailsRelated1`–`3` in `lib/assets.ts`, pointing to `public/images/blog details/`.
-- **Page assembly:** `SiteHeader showBanner={false}` → `<main>` with `BlogDetails` → `SiteFooter`. The URL is the one the first Insights card already linked to, so no navigation was changed.
+- **Page assembly:** `SiteHeader showBanner={false}` → `<main>` with `BlogDetails article={...}` → shared `Footer`.
 - **Layout at 1920** (all columns centred):
   - **Column widths:**
     - 1190px: the hero card and the image pair.
@@ -2084,17 +2084,13 @@ Built 2026-11-12 from `Blog Details.png` (project root, 2543×7063; the page is 
     - Comment text: 20/32px.
     - Card titles: 26/34px.
     - Excerpts: 24/30px.
-- **Hero:** the supplied `Hero Section .png` has the title, author, date, read time and "Share Now" icons **baked in**. So the title and meta are also given as `sr-only` text (the visible `h1` is in the picture). The baked-in icons are not links.
+- **Hero:** article title, category, publication date and byline render as text; each image is article artwork without baked-in article metadata. The social icons remain decorative because no share URLs were supplied.
 - **Icons:** none were supplied.
   - **Share icons:** Facebook, Instagram, X and YouTube are from Simple Icons 13.21.0 (CC0).
   - **Link icon:** Lucide 0.460.0 `link` (ISC).
   - **Arrow:** the project's own.
   - The path data is inlined verbatim in `BlogIcons.tsx`. The icons are not links (no share URLs supplied).
-- **Content as drawn:**
-  - **Title vs body:** the title is about credit reports, while the body is about car accidents in California.
-  - **Comments:** sample content.
-  - **Related posts:** their excerpts end with "…" in the design and are kept so. "Read More" links are `#`; "See All" goes to `/insights`.
-  - **Form and Reply buttons:** frontend only (`type="button"`, no backend).
+- **Current content behavior:** each of the nine articles has its own software-agency body, excerpt (also used as its meta description), tags, author and publication date. No template comments are shown; the section invites readers to join the conversation. Related cards are drawn from other Insights articles, and their titles and "Read More" links open those article routes. The comment form is still frontend-only (`type="button"`, no backend).
 - **Responsive:**
   - **Below `lg`:** the columns go full width with the usual gutters, and the type steps down.
   - **Image pair:** stacks below `sm`.

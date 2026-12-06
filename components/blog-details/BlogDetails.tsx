@@ -2,7 +2,11 @@ import Link from "next/link";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { Arrow, Brand, LinkIcon, type BrandIcon } from "@/components/blog-details/BlogIcons";
 import { blogDetails, type BlogComment, type BlogImage, type BlogSection } from "@/lib/content/blog-details";
-import type { InsightsArticle } from "@/lib/content/insights";
+import {
+  insightsArticleHref,
+  insightsArticles,
+  type InsightsArticle,
+} from "@/lib/content/insights";
 
 /*
   The Blog Details page (an Insights article), from "Blog Details.png". Ordinary document flow
@@ -104,56 +108,48 @@ function Comment({ comment }: { comment: BlogComment }) {
   );
 }
 
-export function BlogDetails({ article }: { article?: InsightsArticle }) {
+export function BlogDetails({ article }: { article: InsightsArticle }) {
   const d = blogDetails;
+  const relatedArticles = insightsArticles
+    .filter((item) => item.slug !== article.slug)
+    .slice(0, 3);
   const field =
     "block w-full rounded-xl border border-[#cfcfd6] bg-white px-5 text-[16px] text-[#1d2123] placeholder:text-[#afb6c1] focus:border-[#043461] focus:outline-none lg:px-[29px]";
 
   return (
     <div className="bg-white px-5 pt-8 pb-16 text-[18px] leading-[1.7] text-[#1d2123] md:px-8 lg:pt-10 lg:pb-[80px] lg:text-[24px] lg:leading-[38px]">
       <article>
-        {/*
-          The hero card is one supplied image with the title, author, date, read time and share icons
-          drawn into it, so they are also given as text for screen readers and search engines.
-        */}
-        {article ? (
-          <header className="mx-auto max-w-[1190px]">
-            <div className="mb-6 flex flex-wrap items-center gap-3 text-[15px] font-semibold tracking-[0.06em] uppercase lg:text-[16px]">
-              <span className="text-brand">{article.category}</span>
-              <span aria-hidden="true" className="text-[#999999]">•</span>
-              <time dateTime={article.date} className="text-[#626262]">
-                {article.dateLabel}
-              </time>
-            </div>
-            <h1 className={`text-[clamp(28px,6vw,48px)] leading-[1.15] font-semibold tracking-[-0.015em] ${NAVY}`}>
-              {article.title}
-            </h1>
-            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl">
-              <AssetImage
-                src={article.image.src}
-                alt={article.image.alt}
-                sizes="(min-width: 1230px) 1190px, 100vw"
-                priority
-                className="object-cover"
-              />
-            </div>
-          </header>
-        ) : (
-          <header className="mx-auto max-w-[1190px]">
-            <Picture image={d.hero} sizes="(min-width: 1230px) 1190px, 100vw" priority />
-            <h1 className="sr-only">{d.title}</h1>
-            <p className="sr-only">
-              By {d.author}, {d.date}, {d.readTime}
-            </p>
-          </header>
-        )}
+        <header className="mx-auto max-w-[1190px]">
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-[15px] font-semibold tracking-[0.06em] uppercase lg:text-[16px]">
+            <span className="text-brand">{article.category}</span>
+            <span aria-hidden="true" className="text-[#999999]">•</span>
+            <time dateTime={article.date} className="text-[#626262]">
+              {article.dateLabel}
+            </time>
+          </div>
+          <h1 className={`text-[clamp(28px,6vw,48px)] leading-[1.15] font-semibold tracking-[-0.015em] ${NAVY}`}>
+            {article.title}
+          </h1>
+          <p className="mt-3 text-[15px] leading-[1.5] text-[#626262] lg:text-[17px]">
+            By {article.author} <span aria-hidden="true">·</span> {article.readTime}
+          </p>
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl">
+            <AssetImage
+              src={article.image.src}
+              alt={article.image.alt}
+              sizes="(min-width: 1230px) 1190px, 100vw"
+              priority
+              className="object-cover"
+            />
+          </div>
+        </header>
 
         <div className="mx-auto mt-10 max-w-[986px] lg:mt-[64px]">
-          <p>{article ? article.excerpt : d.intro}</p>
+          <p>{article.excerpt}</p>
           <h2
             className={`mt-10 text-center text-[32px] leading-[1.25] font-semibold ${NAVY} lg:mt-[39px] lg:text-[54.7px] lg:leading-[71px]`}
           >
-            {d.lead}
+            {article.lead}
           </h2>
         </div>
 
@@ -165,7 +161,7 @@ export function BlogDetails({ article }: { article?: InsightsArticle }) {
         />
 
         <div className="mx-auto mt-12 max-w-[986px] lg:mt-[64px]">
-          <Sections sections={d.sectionsBeforeImages} />
+          <Sections sections={article.sectionsBeforeImages} />
         </div>
 
         <div className="mx-auto mt-12 grid max-w-[1190px] gap-5 sm:grid-cols-2 lg:mt-[64px] lg:gap-[30px]">
@@ -181,13 +177,13 @@ export function BlogDetails({ article }: { article?: InsightsArticle }) {
         </div>
 
         <div className="mx-auto mt-12 max-w-[1082px] lg:mt-[64px]">
-          <Sections sections={d.sectionsAfterImages} />
+          <Sections sections={article.sectionsAfterImages} />
 
           {/* Tags and share, between two rules. */}
           <div className="mt-12 flex flex-col gap-4 border-y border-[#c8ccd2] py-5 sm:flex-row sm:items-center sm:justify-between lg:mt-[64px] lg:py-[19px]">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className={`mr-1 text-[18px] font-bold ${NAVY} lg:text-[19px]`}>Tags:</span>
-              {d.tags.map((tag, index) => (
+              {article.tags.map((tag, index) => (
                 <span
                   key={tag}
                   className={`flex h-[42px] items-center rounded-full px-6 text-[16px] leading-none lg:px-[25px] lg:text-[20px] ${
@@ -215,13 +211,17 @@ export function BlogDetails({ article }: { article?: InsightsArticle }) {
           id="blog-comments-heading"
           className={`text-[28px] leading-[1.25] font-semibold ${NAVY} lg:text-[35px]`}
         >
-          Comments ({d.comments.reduce((count, comment) => count + (comment.reply ? 2 : 1), 0)})
+          {d.comments.length > 0
+            ? `Comments (${d.comments.reduce((count, comment) => count + (comment.reply ? 2 : 1), 0)})`
+            : "Join the conversation"}
         </h2>
-        <ul className="mt-8 grid gap-6 lg:mt-[40px] lg:gap-[40px]">
-          {d.comments.map((comment) => (
-            <Comment key={comment.name} comment={comment} />
-          ))}
-        </ul>
+        {d.comments.length > 0 && (
+          <ul className="mt-8 grid gap-6 lg:mt-[40px] lg:gap-[40px]">
+            {d.comments.map((comment) => (
+              <Comment key={comment.name} comment={comment} />
+            ))}
+          </ul>
+        )}
 
         <h2 className={`mt-14 text-[24px] leading-[1.3] font-semibold ${NAVY} lg:mt-[64px] lg:text-[29.3px]`}>
           {d.commentForm.heading}
@@ -268,7 +268,7 @@ export function BlogDetails({ article }: { article?: InsightsArticle }) {
           </Link>
         </div>
         <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:mt-[21px] lg:grid-cols-3 lg:gap-[25px]">
-          {d.related.posts.map((post) => (
+          {relatedArticles.map((post) => (
             <li key={post.title}>
               <article className="h-full overflow-hidden rounded-lg border border-[#d0d8e0] bg-white">
                 <Picture image={post.image} sizes="(min-width: 1024px) 490px, (min-width: 768px) 50vw, 100vw" />
@@ -277,18 +277,20 @@ export function BlogDetails({ article }: { article?: InsightsArticle }) {
                     <span className={`rounded-md bg-[#fdebd1] px-2.5 py-1 text-[15px] leading-[1.4] font-medium ${NAVY} lg:py-0.5 lg:text-[20px]`}>
                       {post.category}
                     </span>
-                    <span className="text-[15px] text-[#6f6c8f] lg:text-[20px]">{post.date}</span>
+                    <time dateTime={post.date} className="text-[15px] text-[#6f6c8f] lg:text-[20px]">{post.dateLabel}</time>
                   </div>
                   <h3
                     className={`mt-5 text-[20px] leading-[1.45] font-semibold ${NAVY} lg:mt-[18px] lg:text-[26px] lg:leading-[34px]`}
                   >
-                    {post.title}
+                    <Link href={insightsArticleHref(post.slug)} className="hover:underline">
+                      {post.title}
+                    </Link>
                   </h3>
                   <p className="mt-2 text-[17px] leading-[1.6] text-black lg:mt-[9px] lg:text-[24px] lg:leading-[30px]">
                     {post.excerpt}
                   </p>
                   <Link
-                    href="/insights"
+                    href={insightsArticleHref(post.slug)}
                     className={`mt-4 inline-flex items-center gap-2 text-[18px] leading-[1.25] font-semibold ${NAVY} lg:mt-[18px] lg:text-[25px]`}
                   >
                     Read More
