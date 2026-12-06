@@ -109,10 +109,10 @@ export const howWeWorkProcess: WorkProcessContent = {
 };
 
 export const howWeWorkWhyItWorks: WhyChooseUsContent = {
-  eyebrow: "Why Our Process Works",
-  heading: { first: "A Simple Process with", second: "Real Results" },
+  eyebrow: "WHY CHOOSE US",
+  heading: { first: "Why Businesses Trust", second: "Way Wise Tech" },
   description:
-    "We keep the process transparent, collaborative, and focused on your business success.",
+    "We combine technical expertise, transparent communication, and reliable support to turn your ideas into successful digital solutions.",
   image: {
     src: assets.serviceDetailsDifference,
     width: 1500,
@@ -121,27 +121,28 @@ export const howWeWorkWhyItWorks: WhyChooseUsContent = {
   },
   reasons: [
     {
-      title: ["Collaborative", ""],
-      description: "You're involved and informed at every step.",
+      title: ["01. Expert Development", "Team"],
+      description:
+        "Our Skilled professionals deliver reliable, innovative technology solutions.",
       icon: "team",
       tone: "#ecd4ba",
     },
     {
-      title: ["Goal-Focused", ""],
-      description: "We align the solution with your business goals.",
-      icon: "lightbulb",
+      title: ["02. Transparent", "Partnership"],
+      description: "Honest communication and clear pricing at every project stage.",
+      icon: "chat-check",
       tone: "#c0d0fe",
     },
     {
-      title: ["Efficient", ""],
-      description: "A structured process that saves time and reduces risk.",
+      title: ["03. Cost-Effective", "Solutions"],
+      description:
+        "Get quality-driven technology solutions that maximize your investment.",
       icon: "laptop",
       tone: "#fedcdd",
     },
     {
-      title: ["Reliable Support", ""],
-      description:
-        "We stay with you even after launch to ensure long-term success.",
+      title: ["04. Dedicated Ongoing", "Support"],
+      description: "Reliable assistance and continuous improvements as you grow.",
       icon: "chat-check",
       tone: "#cef3e4",
     },
@@ -158,28 +159,30 @@ export type EngagementModel = {
 };
 
 export const howWeWorkEngagement = {
-  eyebrow: "Our Engagement Models",
+  eyebrow: "OUR PARTNERSHIP MODELS",
   heading: {
     first: "Flexible Ways to Work",
-    accent: "with Us",
+    accent: "Together",
   },
-  description: "Choose the model that fits your project, team, and timeline.",
+  description:
+    "Explore our flexible partnership model options designed around your project goals, budget, and business needs.",
   models: [
     {
       title: "Fixed-Price Project",
-      description: "A clear scope, timeline, and cost for a defined project.",
+      description: "Defined scope, agreed budget, and clear project milestones.",
       icon: "layers",
     },
     {
-      title: "Dedicated Team",
-      description: "A skilled team that works exclusively on your project.",
+      title: "Dedicated Development Team",
+      description:
+        "Skilled professionals focused on your product and evolving priorities.",
       icon: "team",
       highlighted: true,
     },
     {
       title: "Ongoing Partnership",
       description:
-        "Long-term support, maintenance, and continued product growth.",
+        "Continuous improvements, maintenance, and long-term technical support.",
       icon: "sync",
     },
   ] satisfies EngagementModel[],

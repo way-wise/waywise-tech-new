@@ -70,12 +70,13 @@ function Icon({ name }: { name: ReasonIcon }) {
  */
 export function WhyChooseUs({
   id,
+  accentOnNewLine = false,
   eyebrow,
   heading,
   description,
   image,
   reasons,
-}: WhyChooseUsContent & { id?: string }) {
+}: WhyChooseUsContent & { id?: string; accentOnNewLine?: boolean }) {
   // The red part's first word ends line 1 ("Designs That Make a Real / Difference"), as drawn.
   const [accentFirst, ...accentRest] = heading.second.split(" ");
   return (
@@ -99,6 +100,7 @@ export function WhyChooseUs({
             >
               <MaskLine order={1}>
                 {`${heading.first} `}
+                {accentOnNewLine && <br />}
                 <span className="text-brand">
                   {accentFirst} {accentRest.join(" ")}
                 </span>
