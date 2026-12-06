@@ -67,11 +67,14 @@ type IndustriesProps = {
   cards?: typeof industryCards;
   /** "compact": the 2026-11-16 Homepage redesign (Homepage only). Default: the original design. */
   variant?: keyof typeof layouts;
+  /** Keep a visible gutter between the outgoing and incoming compact slides. */
+  separateSlides?: boolean;
 };
 
 export function Industries({
   cards = industryCards,
   variant = "default",
+  separateSlides = false,
 }: IndustriesProps) {
   const layout = layouts[variant];
   const headingBlock = (
@@ -109,6 +112,7 @@ export function Industries({
           intro={intro}
           introClassName={layout.intro}
           action={action}
+          separateSlides={separateSlides}
         />
       ) : (
         <IndustryCarousel

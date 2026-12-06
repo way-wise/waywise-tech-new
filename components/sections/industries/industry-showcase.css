@@ -4,6 +4,10 @@
   stay fully opaque and slide together in the navigation direction ("next" or "prev").
 */
 @media (prefers-reduced-motion: no-preference) {
+  [data-separate-slides] {
+    --is-slide-gap: clamp(12px, 1.25vw, 24px);
+  }
+
   .is-list[data-is-dir="next"]:not([data-is-out]) {
     position: relative;
     z-index: 1;
@@ -29,7 +33,7 @@
 
 @keyframes is-slide-in-next {
   from {
-    transform: translate3d(100%, 0, 0);
+    transform: translate3d(calc(100% + var(--is-slide-gap, 0px)), 0, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -41,13 +45,13 @@
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-100%, 0, 0);
+    transform: translate3d(calc(-100% - var(--is-slide-gap, 0px)), 0, 0);
   }
 }
 
 @keyframes is-slide-in-prev {
   from {
-    transform: translate3d(-100%, 0, 0);
+    transform: translate3d(calc(-100% - var(--is-slide-gap, 0px)), 0, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -59,6 +63,6 @@
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(100%, 0, 0);
+    transform: translate3d(calc(100% + var(--is-slide-gap, 0px)), 0, 0);
   }
 }

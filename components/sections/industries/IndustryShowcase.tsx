@@ -438,6 +438,7 @@ type IndustryShowcaseProps = {
   intro: string;
   introClassName: string;
   action: { label: string; href: string };
+  separateSlides?: boolean;
 };
 
 export function IndustryShowcase({
@@ -448,6 +449,7 @@ export function IndustryShowcase({
   intro,
   introClassName,
   action,
+  separateSlides = false,
 }: IndustryShowcaseProps) {
   const [{ index, dir, turn }, setView] = useState<{
     index: number;
@@ -675,12 +677,12 @@ export function IndustryShowcase({
         </div>
       </div>
 
-      {/*
-        A crossfade: on a switch the current row fades out while the next row fades in under it
-        (industry-showcase.css). The incoming row is keyed by industry, which replays its fade and resets the open accordion rows; the leaving row is laid
-        over it (absolute, same top) and removed when its fade ends. Nothing moves on load.
-      */}
-      <div className="relative mt-10 overflow-x-clip xl:mt-[clamp(40px,3.125vw,60px)]">
+      {/* The outgoing and incoming rows slide together. The incoming row is keyed by industry,
+          which resets its open accordion rows; the outgoing row is removed when its slide ends. */}
+      <div
+        data-separate-slides={separateSlides || undefined}
+        className="relative mt-10 overflow-x-clip xl:mt-[clamp(40px,3.125vw,60px)]"
+      >
         {leaving && dir && (
           <ul
             key={`${leaving.industry.title}-${leaving.turn}`}

@@ -41,7 +41,11 @@ export default function Home() {
         </PinnedSection>
         {/* 2026-11-16 redesign (three cards in view, no Phase cards); hold as above, for Our Work. */}
         <PinnedSection hold="30svh">
-          <Industries variant="compact" cards={homeIndustryCards} />
+          <Industries
+            variant="compact"
+            cards={homeIndustryCards}
+            separateSlides
+          />
         </PinnedSection>
         <div className="relative">
           <OurWork />
