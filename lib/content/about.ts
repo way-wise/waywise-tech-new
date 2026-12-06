@@ -36,14 +36,14 @@ export const aboutHero = {
 export const aboutStory = {
   eyebrow: "Our Story",
   heading: {
-    first: "From a Simple Idea",
-    second: "to a",
-    accent: "Global Company",
+    first: "Way Wise Tech",
+    second: "",
+    accent: "Company Structure",
   },
   paragraphs: [
-    "Way Wise Tech started with a simple goal: to help businesses grow with better technology.",
-    "What began as a small team has grown into a global technology company serving businesses in the USA, UAE, and beyond.",
-    "Today, our designers, developers, and technology experts work together to build websites, mobile apps, custom software, and AI-powered solutions that solve real business problems. We believe technology should be simple, useful, and built around the needs of every business.",
+    "Way Wise Tech Inc. is a California-based technology company helping businesses grow through modern technology and digital solutions. We specialize in custom software development, AI solutions, website and mobile app development, business automation, and digital growth services.",
+    "With a dedicated development center in South Asia and a talented team of 50+ developers from across the region, we combine international business standards with skilled technical expertise to deliver reliable, high-quality, and cost-effective solutions to clients worldwide.",
+    "Our goal is to make technology simple and useful for businesses. We help companies improve their daily operations, save time, work more efficiently, and achieve sustainable growth through smart software, AI-powered tools, and modern digital platforms.",
   ],
   locations: [
     {
