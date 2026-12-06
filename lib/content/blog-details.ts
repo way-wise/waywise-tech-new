@@ -13,6 +13,8 @@ export type BlogComment = {
 
 export type BlogSection = { heading: string; paragraphs: string[] };
 
+const comments: BlogComment[] = [];
+
 export const blogDetails = {
   wideImage: {
     src: assets.blogDetailsWide,
@@ -35,7 +37,7 @@ export const blogDetails = {
     },
   ] satisfies BlogImage[],
   /** No reader comments are published yet; do not show template comments as real. */
-  comments: [] satisfies BlogComment[],
+  comments,
   commentForm: {
     heading: "Leave a Comment",
     name: "What's your name?",

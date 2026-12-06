@@ -2095,6 +2095,7 @@ Initially built 2026-11-12 from `Blog Details.png` (project root, 2543×7063; th
   - **Arrow:** the project's own.
   - The path data is inlined verbatim in `BlogIcons.tsx`. The icons are not links (no share URLs supplied).
 - **Current content behavior:** each of the nine articles has its own software-agency body, excerpt (also used as its meta description), tags, author and publication date. No template comments are shown; the section invites readers to join the conversation. Related cards are drawn from other Insights articles, and their titles and "Read More" links open those article routes. The comment form is still frontend-only (`type="button"`, no backend).
+- **Comment array typing (owner, 2026-12-06):** `blogDetails.comments` references a separately typed `BlogComment[]` empty array so TypeScript preserves the optional `reply` and `name` fields before comments are published.
 - **Responsive:**
   - **Below `lg`:** the columns go full width with the usual gutters, and the type steps down.
   - **Image pair:** stacks below `sm`.
