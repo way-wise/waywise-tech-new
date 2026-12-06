@@ -555,10 +555,10 @@ export const homeClientTestimonials = {
     },
   ] satisfies HomeClientTestimonial[],
   stats: [
-    { value: "117+", label: "Businesses Served", icon: "users" },
-    { value: "6+", label: "Industries", icon: "building" },
-    { value: "98%", label: "Client Satisfaction", icon: "star" },
-    { value: "2x", label: "Avg. Online Growth", icon: "growth" },
+    { value: "253+", label: "Projects Handover", icon: "users" },
+    { value: "7+", label: "Industries Served", icon: "building" },
+    { value: "99%", label: "Client Satisfaction", icon: "star" },
+    { value: "4x", label: "Avg. Online Growth", icon: "growth" },
   ] satisfies {
     value: string;
     label: string;

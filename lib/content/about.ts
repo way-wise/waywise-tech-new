@@ -126,7 +126,7 @@ export const aboutLeadership = {
   stats: [
     { value: "253+", label: "Projects Handover", icon: "users" as IndustryStatIcon },
     { value: "7+", label: "Industries Served", icon: "building" as IndustryStatIcon },
-    { value: "98%", label: "Client Satisfaction", icon: "star" as IndustryStatIcon },
+    { value: "99%", label: "Client Satisfaction", icon: "star" as IndustryStatIcon },
     { value: "4x", label: "Avg. Online Growth", icon: "growth" as IndustryStatIcon },
   ],
 };
