@@ -7,11 +7,18 @@ import { industryStats } from "@/lib/content/industries";
  */
 export const aboutHero = {
   eyebrow: "About Way Wise Tech",
-  heading: { first: "A Team Passionate", second: "About", accent: "Technology" },
+  heading: {
+    first: "We Build Smarter",
+    second: "",
+    accent: "Digital Solutions",
+  },
   description:
-    "We are a global technology company helping businesses turn ideas into powerful digital products. From design to development, we build solutions that make work easier and support business growth.",
-  primaryAction: { label: "Get a Free Quote", href: "/contact#contact-form" },
-  secondaryAction: { label: "Our Work", href: "/our-work" },
+    "As a California-based leading technology company, we develop custom software, websites, mobile applications, and AI-powered solutions that empower businesses to achieve sustainable growth.",
+  primaryAction: {
+    label: "Discuss Your Project",
+    href: "/contact#contact-form",
+  },
+  secondaryAction: { label: "Explore Our Work", href: "/our-work" },
   highlights: ["Global Team", "Modern Solutions", "Real Business Impact"],
   image: {
     src: assets.aboutHero,
@@ -28,21 +35,34 @@ export const aboutHero = {
  */
 export const aboutStory = {
   eyebrow: "Our Story",
-  heading: { first: "From a Simple Idea", second: "to a", accent: "Global Company" },
+  heading: {
+    first: "From a Simple Idea",
+    second: "to a",
+    accent: "Global Company",
+  },
   paragraphs: [
     "Way Wise Tech started with a simple goal: to help businesses grow with better technology.",
     "What began as a small team has grown into a global technology company serving businesses in the USA, UAE, and beyond.",
     "Today, our designers, developers, and technology experts work together to build websites, mobile apps, custom software, and AI-powered solutions that solve real business problems. We believe technology should be simple, useful, and built around the needs of every business.",
   ],
   locations: [
-    
     {
       label: "California, USA",
-      image: { src: assets.aboutStoryCalifornia, width: 353, height: 449, alt: "City skyline of high-rise towers at sunset across the water" },
+      image: {
+        src: assets.aboutStoryCalifornia,
+        width: 353,
+        height: 449,
+        alt: "City skyline of high-rise towers at sunset across the water",
+      },
     },
     {
       label: "South Asia",
-      image: { src: assets.aboutStoryDubai, width: 353, height: 449, alt: "Dubai skyline with the Burj Khalifa under a blue sky" },
+      image: {
+        src: assets.aboutStoryDubai,
+        width: 353,
+        height: 449,
+        alt: "Dubai skyline with the Burj Khalifa under a blue sky",
+      },
     },
   ],
 };
@@ -56,7 +76,8 @@ export const aboutStory = {
  */
 export const aboutLeadership = {
   heading: { first: "Meet The People Behind", accent: "Our Vision" },
-  description: "Building strong businesses, creating opportunities, and making a global impact",
+  description:
+    "Building strong businesses, creating opportunities, and making a global impact",
   people: [
     {
       name: "Firoz Bari",
