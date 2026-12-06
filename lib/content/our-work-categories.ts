@@ -641,7 +641,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — Websites",
+      eyebrow: "Our Work • Websites",
       heading: { first: "Websites Built to", accent: "Convert" },
       description:
         "Fast, responsive, and search-ready websites designed to turn visitors into qualified leads and loyal customers.",
@@ -720,7 +720,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — Mobile Apps",
+      eyebrow: "Our Work • Mobile Apps",
       heading: { first: "Mobile Apps Users", accent: "Love" },
       description:
         "Native and cross-platform iOS and Android apps engineered for speed, intuitive onboarding, and daily engagement.",
@@ -799,7 +799,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — SaaS Platforms",
+      eyebrow: "Our Work • SaaS Platforms",
       heading: { first: "Scalable SaaS", accent: "Platforms" },
       description:
         "Multi-tenant cloud applications built with clean data visualizations, role-based permissions, and AI automation.",
@@ -878,7 +878,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — Custom Software",
+      eyebrow: "Our Work • Custom Software",
       heading: { first: "Software Tailored to", accent: "Your Operations" },
       description:
         "Bespoke internal tools, client portals, and workflow engines designed around how your teams actually work.",
@@ -957,7 +957,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — UI/UX Design",
+      eyebrow: "Our Work • UI/UX Design",
       heading: { first: "Interfaces Designed for", accent: "Clarity" },
       description:
         "Research-led wireframes, scalable design systems, and polished web and mobile interfaces built for effortless usability.",
@@ -965,7 +965,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       imageAlt: "UI/UX design wireframes, tablet interface, and mobile screens in a warm studio setting",
     },
     projectsSection: {
-      eyebrow: "UI/UX Design Projects",
+      eyebrow: "UI/UX Design Works",
       heading: { first: "Selected Design", accent: "Systems & Flows" },
       description:
         "From early wireframe exploration to reusable component libraries, every interface is crafted for speed and trust.",
@@ -1036,7 +1036,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — eCommerce",
+      eyebrow: "Our Work • eCommerce",
       heading: { first: "Commerce Experiences That", accent: "Scale" },
       description:
         "High-converting storefronts, mobile shopping apps, and fulfillment-ready checkout systems built for modern retail brands.",
@@ -1105,7 +1105,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — Branding",
+      eyebrow: "Our Work • Branding",
       heading: { first: "Brand Systems Built for", accent: "Digital Growth" },
       description:
         "Distinctive visual identities, typography systems, and digital brand guidelines that stay consistent across every touchpoint.",
@@ -1169,7 +1169,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — Digital Marketing & SEO",
+      eyebrow: "Our Work • Digital Marketing & SEO",
       heading: { first: "Measurable Visibility &", accent: "Growth" },
       description:
         "Technical SEO, local map-pack optimization, paid search analytics, and lifecycle email campaigns built for ROI.",
@@ -1243,7 +1243,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — DevOps & Automation",
+      eyebrow: "Our Work • DevOps & Automation",
       heading: { first: "Reliable Cloud &", accent: "Automation" },
       description:
         "Automated CI/CD pipelines, Kubernetes orchestration, cloud cost governance, and resilient disaster recovery.",
@@ -1307,7 +1307,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — AI & ML Development",
+      eyebrow: "Our Work • AI & ML Development",
       heading: { first: "Practical AI Built for", accent: "Production" },
       description:
         "Document extraction, grounded RAG assistants, computer vision inspection, and intelligent customer workflows.",
@@ -1371,7 +1371,7 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work — Blockchain",
+      eyebrow: "Our Work • Blockchain",
       heading: { first: "Trusted Decentralized", accent: "Systems" },
       description:
         "Audit-ready ledgers, automated smart contract workflows, supply chain provenance, and tokenized asset portals.",
@@ -1439,21 +1439,21 @@ const slugAliases: Array<{
     category: "Custom Software Development",
     sourceSlug: "custom-software",
     title: "Custom Software Development Portfolio | Way-Wise Tech",
-    eyebrow: "Our Work — Custom Software Development",
+    eyebrow: "Our Work • Custom Software Development",
   },
   {
     slug: "mobile-app-development",
     category: "Mobile App Development",
     sourceSlug: "mobile-apps",
     title: "Mobile App Development Portfolio | Way-Wise Tech",
-    eyebrow: "Our Work — Mobile App Development",
+    eyebrow: "Our Work • Mobile App Development",
   },
   {
     slug: "web-design-development",
     category: "Web Design & Development",
     sourceSlug: "websites",
     title: "Web Design & Development Portfolio | Way-Wise Tech",
-    eyebrow: "Our Work — Web Design & Development",
+    eyebrow: "Our Work • Web Design & Development",
   },
 ];
 
