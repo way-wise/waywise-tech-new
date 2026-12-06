@@ -30,8 +30,7 @@ export function FinalCta() {
             id="final-cta-heading"
             className="text-[clamp(26px,7vw,36px)] leading-[1.094] font-semibold text-[#0d1d44] lg:text-[clamp(32px,2.1875vw,42px)]"
           >
-            {heading.first}
-            <br />
+            {`${heading.first} `}
             <span className="text-brand">{heading.second}</span>
           </h2>
           <p className="mt-[19px] max-w-[29.5em] text-[18px] leading-[1.45] text-[#0d1d44] max-[1599px]:text-pretty lg:text-[clamp(17px,1.25vw,24px)] lg:leading-[1.333]">

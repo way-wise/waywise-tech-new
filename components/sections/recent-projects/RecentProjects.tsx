@@ -8,11 +8,11 @@ import { ProjectCarousel } from "./ProjectCarousel";
 /**
  * "Recent Projects" (shared: every Service Details page, /case-study, /our-work): heading and intro
  * above the project carousel. 942 frame since 2026-11-17 (`quill-pen-ai-line.png`, owner: one design
- * on every page): from lg a 53.5px heading broken as drawn ("Our Recent Design" / "Projects"), the
+ * on every page): from lg a 53.5px heading that wraps naturally, the
  * intro at the top of the right column with the arrows under it, and exactly three cards in view.
  */
 export function RecentProjects({ eyebrow, heading, intro, projects }: RecentProjectsContent) {
-  // The red part's first word ends line 1, the rest is line 2, as drawn.
+  // Keep the red accent inline with the heading text.
   const [accentFirst, ...accentRest] = heading.second.split(" ");
   return (
     <section
@@ -33,11 +33,11 @@ export function RecentProjects({ eyebrow, heading, intro, projects }: RecentProj
               id="recent-projects-heading"
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine order={1}>
+              <MaskLine flow order={1}>
                 {`${heading.first} `}
                 <span className="text-brand">{accentFirst}</span>
               </MaskLine>{" "}
-              <MaskLine order={2} className="text-brand">
+              <MaskLine flow order={2} className="text-brand">
                 {accentRest.join(" ")}
               </MaskLine>
             </h2>

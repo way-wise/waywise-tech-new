@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { MaskLine } from "@/components/motion/MaskLine";
 import { Reveal } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/revealOrder";
 import { StaggerText } from "@/components/motion/StaggerText";
@@ -99,12 +98,11 @@ export function Faq({
             </p>
             <h2
               id="faq-heading"
-              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-[#0d1d44] lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
+              style={revealOrder(1)}
+              className="ww-rise mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-[#0d1d44] lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine order={1}>{content.heading.first}</MaskLine>{" "}
-              <MaskLine order={2} className="text-brand">
-                {content.heading.accent}
-              </MaskLine>
+              {content.heading.first}{" "}
+              <span className="text-brand">{content.heading.accent}</span>
             </h2>
           </div>
 

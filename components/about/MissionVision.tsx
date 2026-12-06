@@ -41,11 +41,11 @@ export function MissionVision() {
               id="mission-vision-heading"
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine order={1}>
+              <MaskLine flow order={1}>
                 {`${heading.first} `}
                 <span className="text-brand">{heading.accent}</span>
               </MaskLine>
-              <MaskLine order={2}>
+              <MaskLine flow order={2}>
                 <span className="text-brand">{heading.second}</span>
               </MaskLine>
             </h2>

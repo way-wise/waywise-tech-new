@@ -83,7 +83,7 @@ export function AboutPresence() {
                 {eyebrow}
               </SectionEyebrow>
               <SectionHeading id="about-presence-heading" tone="navy" size="subtitle" className="mt-2 lg:mt-2.5">
-                {/* One line, as drawn: both parts in one mask (MaskLine is a block). */}
+                {/* Keep both colour segments together so they wrap as one heading. */}
                 <MaskLine order={1}>
                   {`${heading.first} `}
                   <span className="text-brand">{heading.second}</span>

@@ -38,9 +38,8 @@ export function ContactLocations() {
           id="contact-locations-heading"
           className="text-[clamp(26px,7vw,36px)] leading-[1.06] font-semibold tracking-[-0.01em] text-navy lg:text-[clamp(32px,2.1875vw,42px)] lg:leading-[1.178]"
         >
-          {/* Two lines at every width, as in the design: each MaskLine is its own line. */}
-          <MaskLine order={1}>{heading.first} </MaskLine>
-          <MaskLine order={2} className="text-brand">
+          <MaskLine flow order={1}>{heading.first} </MaskLine>
+          <MaskLine flow order={2} className="text-brand">
             {heading.second}
           </MaskLine>
         </h2>

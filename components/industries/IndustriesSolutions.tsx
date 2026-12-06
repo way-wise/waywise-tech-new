@@ -35,8 +35,8 @@ export function IndustriesSolutions() {
                 {eyebrow}
               </SectionEyebrow>
               <SectionHeading id="industries-solutions-heading" tone="navy" size="subtitle" className="mt-2 lg:mt-2.5">
-                <MaskLine order={1}>{heading.first}</MaskLine>{" "}
-                <MaskLine order={2}>
+                <MaskLine flow order={1}>{heading.first}</MaskLine>{" "}
+                <MaskLine flow order={2}>
                   {/* One string, so "for " stays a single text node before the red span. */}
                   {`${heading.second} `}
                   <span className="text-brand">{heading.accent}</span>

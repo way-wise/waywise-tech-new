@@ -28,7 +28,7 @@ export default function HowWeWorkPage() {
           <WorkProcess content={howWeWorkProcess} />
         </PinnedSection>
         <PinnedSection hold="30svh">
-          <WhyChooseUs {...howWeWorkWhyItWorks} accentOnNewLine />
+          <WhyChooseUs {...howWeWorkWhyItWorks} />
         </PinnedSection>
         <PinnedSection hold="30svh">
           <EngagementModels />
