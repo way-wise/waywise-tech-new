@@ -68,14 +68,12 @@ export const aboutStory = {
 };
 
 /**
- * "Meet The People Behind Our Vision" on the About Us page (owner's reference, 2026-11-29). The
- * first person has the tall card on the left; the other two the stacked cards on the right. In each
- * badge `strong` is bold and `rest` regular. Text as drawn (double spaces removed; a missing full
- * stop added after "long-lasting value"). Seung Lee's quote reads "CEO’s Statement" in the design,
- * although his badge says CTO; to confirm.
+ * "Leadership Messages" on the About Us page. The first person has the tall card on the left; the
+ * other two the stacked cards on the right. In each badge `strong` is bold and `rest` regular.
+ * Paragraph breaks, heading, and stats match the owner's supplied Slider-04 content (2026-12-06).
  */
 export const aboutLeadership = {
-  heading: { first: "Meet The People Behind", accent: "Our Vision" },
+  heading: { first: "Leadership", accent: "Messages" },
   description:
     "Building strong businesses, creating opportunities, and making a global impact",
   people: [
@@ -83,7 +81,10 @@ export const aboutLeadership = {
       name: "Firoz Bari",
       badge: { strong: "CEO", rest: " (Co-Founder)" },
       quote: "A Vision Beyond Business",
-      text: "At Way Wise, we believe in creating opportunities that go beyond business. Our mission is to help people discover their strengths, develop new skills, and build a brighter future. We believe everyone deserves an opportunity to grow and succeed. We value talent, encourage second chances, and support individuals at every stage of their personal and professional journey. Together, we aim to create a positive environment where people can learn, grow, achieve their goals, and build a better future.",
+      paragraphs: [
+        "At Way Wise, we believe in creating opportunities that go beyond business. Our mission is to help people discover their strengths, develop new skills, and build a brighter future. We believe everyone deserves an opportunity to grow and succeed. We value talent, encourage second chances, and support individuals at every stage of their personal and professional journey.",
+        "Together, we aim to create a positive environment where people can learn, grow, achieve their goals, and build a better future.",
+      ],
       image: {
         src: assets.aboutChairman,
         width: 1796,
@@ -95,7 +96,10 @@ export const aboutLeadership = {
       name: "Seung Lee",
       badge: { strong: "CTO", rest: " (Co-Founder)" },
       quote: "Innovation with Purpose",
-      text: "In today's ever-changing world, we use technology and fresh ideas to create smart solutions that make a real difference. With creativity, teamwork, and strong values guiding us, we turn new opportunities into positive change and work together to build a smarter, brighter, and more sustainable future.",
+      paragraphs: [
+        "In today's ever-changing world, we use technology and fresh ideas to create smart solutions that make a real difference.",
+        "With creativity, teamwork, and strong values guiding us, we turn new opportunities into positive change and work together to build a smarter, brighter, and more sustainable future.",
+      ],
       image: {
         src: assets.aboutCeo,
         width: 480,
@@ -107,7 +111,10 @@ export const aboutLeadership = {
       name: "Fiona Bari",
       badge: { strong: "CFO & Head of Design", rest: "" },
       quote: "Building a Strong Financial Future",
-      text: "At Way Wise, we believe strong financial management is essential for long-term growth. We focus on using resources wisely, acting with integrity, and making smart decisions that create long-lasting value. We reinvest what we earn into our people, our tools, and the results we deliver for every client.",
+      paragraphs: [
+        "At Way Wise, we believe strong financial management is essential for long-term growth. We focus on using resources wisely, acting with integrity, and making smart decisions that create long-lasting value.",
+        "We reinvest what we earn into our people, our tools, and the results we deliver for every client.",
+      ],
       image: {
         src: assets.ctaCfo,
         width: 682,
@@ -119,8 +126,8 @@ export const aboutLeadership = {
   stats: [
     { value: "253+", label: "Projects Handover", icon: "users" as IndustryStatIcon },
     { value: "7+", label: "Industries Served", icon: "building" as IndustryStatIcon },
-    { value: "99%", label: "Client Satisfaction", icon: "star" as IndustryStatIcon },
-    { value: "3x", label: "Avg. Online Growth", icon: "growth" as IndustryStatIcon },
+    { value: "98%", label: "Client Satisfaction", icon: "star" as IndustryStatIcon },
+    { value: "4x", label: "Avg. Online Growth", icon: "growth" as IndustryStatIcon },
   ],
 };
 

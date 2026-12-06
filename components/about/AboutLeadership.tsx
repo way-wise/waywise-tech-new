@@ -110,16 +110,21 @@ function PersonCard({
         <p className="mt-5 max-w-[12em] border-l-[3px] border-brand pl-5 text-[20px] leading-[1.36] text-ink lg:mt-[calc(var(--u)*10)] lg:max-w-none lg:border-l-2 lg:pl-[calc(var(--u)*16)] lg:text-[max(14px,calc(var(--u)*18))] lg:leading-[1.3]">
           {person.quote}
         </p>
-        <p className="mt-5 text-[16px] leading-[1.45] text-ink lg:mt-[calc(var(--u)*10)] lg:text-[max(12px,calc(var(--u)*14))] lg:leading-[1.34]">
-          {person.text}
-        </p>
+        {person.paragraphs.map((paragraph) => (
+          <p
+            key={paragraph}
+            className="mt-5 text-[16px] leading-[1.45] text-ink lg:mt-[calc(var(--u)*10)] lg:text-[max(12px,calc(var(--u)*14))] lg:leading-[1.34]"
+          >
+            {paragraph}
+          </p>
+        ))}
       </div>
     </article>
   );
 }
 
 /**
- * "Meet The People Behind Our Vision" on the About Us page. At desktop widths the compact layout
+ * "Leadership Messages" on the About Us page. At desktop widths the compact layout
  * keeps the full team and stats bar within one screen: Firoz's landscape photo sits above his copy,
  * while the other two landscape photos sit beside their copy. Below lg the cards stack; the right
  * cards keep the photo beside the text from md.
