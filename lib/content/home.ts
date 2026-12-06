@@ -332,24 +332,24 @@ export const servicesPageCards = allServiceCards.map((card) => ({
 export const homeMissionVision = {
   eyebrow: "The Challenge & Our Solution",
   /** Line one ends in the red `accent`; the whole second line is red. */
-  heading: { first: "Turning Challenges", accent: "Into", second: "Solutions" },
+  heading: { first: "Turning Business Challenges", accent: "", second: "Into Digital Progress" },
   description:
-    "We understand business challenges and create smart digital solutions that improve performance, attract customers, and support business growth.",
+    "As technology evolves, Way Wise Tech turns business challenges into opportunities through custom software, web and mobile apps, AI, and automation, helping businesses streamline operations, improve efficiency, and deliver better digital experiences.",
   image: {
     src: assets.missionVision,
     width: 1500,
     height: 863,
     alt: "A smiling man seated at his desk in a wood-panelled office lined with bookshelves",
   },
-  /** Each title is navy `first` and red `accent`. PLACEHOLDER text, as drawn. */
+  /** Each title is navy `first` and red `accent`. */
   cards: [
     {
       title: { first: "Our", accent: "Mission" },
-      text: "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle.",
+      text: "Our mission is to help businesses progress through technology. By understanding each client's goals and challenges, we create digital solutions with custom software, web and mobile apps, AI, and automation. Through thoughtful engineering, clear communication, and lasting partnerships, we simplify work, improve productivity, and deliver real value for long-term growth.",
     },
     {
       title: { first: "Our", accent: "Vision" },
-      text: "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum you need to be sure there isn't anything embarrassing hidden in the middle of text.",
+      text: "Our vision is to become a trusted technology partner for businesses ready to innovate, adapt and grow. By combining business insight, engineering excellence, and emerging technologies, we create lasting digital solutions. Through responsible innovation and global collaboration, we help organizations work smarter, serve customers better, and build a connected, sustainable future.",
     },
   ],
 };
@@ -555,10 +555,10 @@ export const homeClientTestimonials = {
     },
   ] satisfies HomeClientTestimonial[],
   stats: [
-    { value: "117+", label: "Businesses Served", icon: "users" },
-    { value: "6+", label: "Industries", icon: "building" },
-    { value: "98%", label: "Client Satisfaction", icon: "star" },
-    { value: "2x", label: "Avg. Online Growth", icon: "growth" },
+    { value: "253+", label: "Projects Handover", icon: "users" },
+    { value: "7+", label: "Industries Served", icon: "building" },
+    { value: "99%", label: "Client Satisfaction", icon: "star" },
+    { value: "4x", label: "Avg. Online Growth", icon: "growth" },
   ] satisfies {
     value: string;
     label: string;

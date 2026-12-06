@@ -53,8 +53,8 @@ export function CaseStudyResults() {
               id="case-study-results-heading"
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine order={1}>{heading.first} </MaskLine>
-              <MaskLine order={2} className="text-brand">
+              <MaskLine flow order={1}>{heading.first} </MaskLine>
+              <MaskLine flow order={2} className="text-brand">
                 {heading.second}
               </MaskLine>
             </h2>

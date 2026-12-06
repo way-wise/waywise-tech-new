@@ -1,5 +1,5 @@
 import { assets } from "@/lib/assets";
-import { industryStats } from "@/lib/content/industries";
+import type { IndustryStatIcon } from "@/lib/content/industries";
 
 /**
  * The About Us page Hero, as written in its reference ("Hero Section (1).png"). "Get a Free Quote"
@@ -7,11 +7,18 @@ import { industryStats } from "@/lib/content/industries";
  */
 export const aboutHero = {
   eyebrow: "About Way Wise Tech",
-  heading: { first: "A Team Passionate", second: "About", accent: "Technology" },
+  heading: {
+    first: "We Build Smarter",
+    second: "",
+    accent: "Digital Solutions",
+  },
   description:
-    "We are a global technology company helping businesses turn ideas into powerful digital products. From design to development, we build solutions that make work easier and support business growth.",
-  primaryAction: { label: "Get a Free Quote", href: "/contact#contact-form" },
-  secondaryAction: { label: "Our Work", href: "/our-work" },
+    "As a California-based leading technology company, we develop custom software, websites, mobile applications, and AI-powered solutions that empower businesses to achieve sustainable growth.",
+  primaryAction: {
+    label: "Discuss Your Project",
+    href: "/contact#contact-form",
+  },
+  secondaryAction: { label: "Explore Our Work", href: "/our-work" },
   highlights: ["Global Team", "Modern Solutions", "Real Business Impact"],
   image: {
     src: assets.aboutHero,
@@ -28,53 +35,71 @@ export const aboutHero = {
  */
 export const aboutStory = {
   eyebrow: "Our Story",
-  heading: { first: "From a Simple Idea", second: "to a", accent: "Global Company" },
+  heading: {
+    first: "Way Wise Tech",
+    second: "",
+    accent: "Company Structure",
+  },
   paragraphs: [
-    "Way Wise Tech started with a simple goal: to help businesses grow with better technology.",
-    "What began as a small team has grown into a global technology company serving businesses in the USA, UAE, and beyond.",
-    "Today, our designers, developers, and technology experts work together to build websites, mobile apps, custom software, and AI-powered solutions that solve real business problems. We believe technology should be simple, useful, and built around the needs of every business.",
+    "Way Wise Tech Inc. is a California-based technology company helping businesses grow through modern technology and digital solutions. We specialize in custom software development, AI solutions, website and mobile app development, business automation, and digital growth services.",
+    "With a dedicated development center in South Asia and a talented team of 50+ developers from across the region, we combine international business standards with skilled technical expertise to deliver reliable, high-quality, and cost-effective solutions to clients worldwide.",
+    "Our goal is to make technology simple and useful for businesses. We help companies improve their daily operations, save time, work more efficiently, and achieve sustainable growth through smart software, AI-powered tools, and modern digital platforms.",
   ],
   locations: [
-    
     {
       label: "California, USA",
-      image: { src: assets.aboutStoryCalifornia, width: 353, height: 449, alt: "City skyline of high-rise towers at sunset across the water" },
+      image: {
+        src: assets.aboutStoryCalifornia,
+        width: 353,
+        height: 449,
+        alt: "City skyline of high-rise towers at sunset across the water",
+      },
     },
     {
       label: "South Asia",
-      image: { src: assets.aboutStoryDubai, width: 353, height: 449, alt: "Dubai skyline with the Burj Khalifa under a blue sky" },
+      image: {
+        src: assets.aboutStoryDubai,
+        width: 353,
+        height: 449,
+        alt: "Dubai skyline with the Burj Khalifa under a blue sky",
+      },
     },
   ],
 };
 
 /**
- * "Meet The People Behind Our Vision" on the About Us page (owner's reference, 2026-11-29). The
- * first person has the tall card on the left; the other two the stacked cards on the right. In each
- * badge `strong` is bold and `rest` regular. Text as drawn (double spaces removed; a missing full
- * stop added after "long-lasting value"). Seung Lee's quote reads "CEO’s Statement" in the design,
- * although his badge says CTO; to confirm.
+ * "Leadership Messages" on the About Us page. The first person has the tall card on the left; the
+ * other two the stacked cards on the right. In each badge `strong` is bold and `rest` regular.
+ * Paragraph breaks, heading, and stats match the owner's supplied Slider-04 content (2026-12-06).
  */
 export const aboutLeadership = {
-  heading: { first: "Meet The People Behind", accent: "Our Vision" },
-  description: "Building strong businesses, creating opportunities, and making a global impact",
+  heading: { first: "Leadership", accent: "Messages" },
+  description:
+    "Building strong businesses, creating opportunities, and making a global impact",
   people: [
     {
       name: "Firoz Bari",
       badge: { strong: "CEO", rest: " (Co-Founder)" },
-      quote: "Vision That Moves Businesses Forward.",
-      text: "At Way Wise Global, we turn bold visions into successful businesses. Driven by strong values and the right people, we create lasting value, solve real market needs, and unlock new opportunities across industries, while fostering innovation, collaboration, and sustainable global growth.",
+      quote: "A Vision Beyond Business",
+      paragraphs: [
+        "At Way Wise, we believe in creating opportunities that go beyond business. Our mission is to help people discover their strengths, develop new skills, and build a brighter future. We believe everyone deserves an opportunity to grow and succeed. We value talent, encourage second chances, and support individuals at every stage of their personal and professional journey.",
+        "Together, we aim to create a positive environment where people can learn, grow, achieve their goals, and build a better future.",
+      ],
       image: {
         src: assets.aboutChairman,
-        width: 3355,
-        height: 4119,
+        width: 1796,
+        height: 1152,
         alt: "Firoz Bari, CEO and Co-Founder, standing beside a Way-Wise Global sign",
       },
     },
     {
       name: "Seung Lee",
       badge: { strong: "CTO", rest: " (Co-Founder)" },
-      quote: "CEO’s Statement",
-      text: "Through technology, creativity, and teamwork, we develop smart solutions that drive innovation, empower people, and create lasting opportunities. Together, we bring positive change to businesses and communities worldwide, building a brighter, more connected, and sustainable future.",
+      quote: "Innovation with Purpose",
+      paragraphs: [
+        "In today's ever-changing world, we use technology and fresh ideas to create smart solutions that make a real difference.",
+        "With creativity, teamwork, and strong values guiding us, we turn new opportunities into positive change and work together to build a smarter, brighter, and more sustainable future.",
+      ],
       image: {
         src: assets.aboutCeo,
         width: 480,
@@ -84,9 +109,12 @@ export const aboutLeadership = {
     },
     {
       name: "Fiona Bari",
-      badge: { strong: "CFO & Head Of Design", rest: "" },
-      quote: "Vision That Moves Businesses Forward.",
-      text: "At Way Wise, we believe strong financial management is essential for long-term growth. We focus on using resources wisely, working with honesty and making smart decisions that create long-lasting value. We also believe in the potential of every individual. We value talent, support second chances, and encourage everyone to grow, achieve their goals, and build a sustainable financial future.",
+      badge: { strong: "CFO & Head of Design", rest: "" },
+      quote: "Building a Strong Financial Future",
+      paragraphs: [
+        "At Way Wise, we believe strong financial management is essential for long-term growth. We focus on using resources wisely, acting with integrity, and making smart decisions that create long-lasting value.",
+        "We reinvest what we earn into our people, our tools, and the results we deliver for every client.",
+      ],
       image: {
         src: assets.ctaCfo,
         width: 682,
@@ -95,7 +123,12 @@ export const aboutLeadership = {
       },
     },
   ],
-  stats: industryStats,
+  stats: [
+    { value: "253+", label: "Projects Handover", icon: "users" as IndustryStatIcon },
+    { value: "7+", label: "Industries Served", icon: "building" as IndustryStatIcon },
+    { value: "99%", label: "Client Satisfaction", icon: "star" as IndustryStatIcon },
+    { value: "4x", label: "Avg. Online Growth", icon: "growth" as IndustryStatIcon },
+  ],
 };
 
 /** Icons drawn in AboutPresence.tsx for the office cards. */

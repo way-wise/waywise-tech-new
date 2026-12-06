@@ -28,7 +28,8 @@ const sizes = {
 
 /**
  * The section title used under an eyebrow.
- * Put the red part in `<span className="text-brand">`, and use `<br />` or `MaskLine` for line breaks.
+ * Put the red part in `<span className="text-brand">`; use flow-enabled `MaskLine` fragments for
+ * natural wrapping, and reserve hard breaks for headings whose layout specifically requires them.
  * To change line height or letter spacing for one design, use `style`: a conflicting class would
  * not reliably win over the built-in one.
  */

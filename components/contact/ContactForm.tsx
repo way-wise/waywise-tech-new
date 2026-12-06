@@ -170,9 +170,9 @@ export function ContactForm() {
             </SectionEyebrow>
             <h2
               id="contact-offices-heading"
-              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)] min-[1516px]:whitespace-nowrap"
+              className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              {/* One line from 1516px (38px at 1920, scaling with the card; below that its 30px minimum would not fit), wrapping naturally on narrower cards. */}
+              {/* The office heading wraps naturally as the card narrows. */}
               <MaskLine order={1}>
                 {offices.heading.first}{" "}
                 <span className="text-brand">{`${offices.heading.accent} ${offices.heading.second}`}</span>

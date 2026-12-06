@@ -66,12 +66,14 @@ function PersonCard({
       className={`ww-rise h-full rounded-2xl border border-brand/35 bg-linear-to-br from-white to-[#f1e8e3] p-4 sm:p-6 lg:rounded-[calc(var(--u)*16)] lg:p-[calc(var(--u)*26)] ${
         wide
           ? ""
-          : "md:grid md:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] md:items-start md:gap-[max(24px,calc(var(--u)*40))]"
+          : "md:grid md:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] md:items-start md:gap-[max(24px,calc(var(--u)*40))] lg:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] lg:items-center"
       }`}
     >
       <div
         className={`relative overflow-hidden rounded-xl lg:rounded-[calc(var(--u)*16)] ${
-          wide ? "aspect-490/577" : "aspect-342/419"
+          wide
+            ? "aspect-490/577 lg:aspect-[1796/1152]"
+            : "aspect-342/419 md:aspect-[342/228]"
         }`}
       >
         <AssetImage
@@ -83,37 +85,49 @@ function PersonCard({
               : "(min-width: 768px) 18vw, 100vw"
           }
           className="object-cover object-top"
+          loading={wide ? "eager" : undefined}
         />
       </div>
-      <div className={wide ? "mt-5 lg:mt-[calc(var(--u)*24)]" : "mt-5 md:mt-0"}>
-        <h3
-          id={`about-leader-${index + 1}`}
-          className="text-[32px] leading-[1.15] font-bold tracking-[0.01em] text-black lg:text-[max(30px,calc(var(--u)*48))]"
-        >
-          {person.name}
-        </h3>
-        <p className="mt-3 inline-block rounded-md bg-brand px-3 py-1.5 text-[16px] leading-[1.4] text-white lg:mt-[calc(var(--u)*20)] lg:rounded-[calc(var(--u)*6)] lg:px-[calc(var(--u)*16)] lg:py-[calc(var(--u)*9)] lg:text-[max(15px,calc(var(--u)*19))]">
-          <strong className="font-bold">{person.badge.strong}</strong>
-          {person.badge.rest}
-        </p>
-        <p className="mt-5 max-w-[12em] border-l-[3px] border-brand pl-5 text-[20px] leading-[1.36] text-ink lg:mt-[calc(var(--u)*22)] lg:pl-[calc(var(--u)*25)] lg:text-[max(18px,calc(var(--u)*22))]">
+      <div
+        className={
+          wide
+            ? "mt-5 lg:mt-[calc(var(--u)*16)]"
+            : "mt-5 md:mt-0"
+        }
+      >
+        <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-[calc(var(--u)*12)]">
+          <h3
+            id={`about-leader-${index + 1}`}
+            className="text-[32px] leading-[1.15] font-bold tracking-[0.01em] text-black lg:text-[max(22px,calc(var(--u)*30))]"
+          >
+            {person.name}
+          </h3>
+          <p className="mt-3 inline-block rounded-md bg-brand px-3 py-1.5 text-[16px] leading-[1.4] text-white lg:mt-0 lg:rounded-[calc(var(--u)*6)] lg:px-[calc(var(--u)*12)] lg:py-[calc(var(--u)*6)] lg:text-[max(11px,calc(var(--u)*14))]">
+            <strong className="font-bold">{person.badge.strong}</strong>
+            {person.badge.rest}
+          </p>
+        </div>
+        <p className="mt-5 max-w-[12em] border-l-[3px] border-brand pl-5 text-[20px] leading-[1.36] text-ink lg:mt-[calc(var(--u)*10)] lg:max-w-none lg:border-l-2 lg:pl-[calc(var(--u)*16)] lg:text-[max(14px,calc(var(--u)*18))] lg:leading-[1.3]">
           {person.quote}
         </p>
-        <p className="mt-5 text-[16px] leading-[1.45] text-ink lg:mt-[calc(var(--u)*30)] lg:text-[max(14px,calc(var(--u)*15))] lg:leading-[1.34]">
-          {person.text}
-        </p>
+        {person.paragraphs.map((paragraph) => (
+          <p
+            key={paragraph}
+            className="mt-5 text-[16px] leading-[1.45] text-ink lg:mt-[calc(var(--u)*10)] lg:text-[max(12px,calc(var(--u)*14))] lg:leading-[1.34]"
+          >
+            {paragraph}
+          </p>
+        ))}
       </div>
     </article>
   );
 }
 
 /**
- * "Meet The People Behind Our Vision" on the About Us page (owner's reference, 2026-11-29). At 1920:
- * a centred 42px heading and an 18px two-line description, then a 543px card on the left (Firoz
- * Bari: 490x577 photo above the text) beside two stacked 975px cards (Seung Lee, Fiona Bari: a
- * 342x419 photo beside the text), 42px apart; each card has a light red border and a white-to-sand
- * gradient. Then the 1560x150 stats bar, 60px below. Sizes are the 1920 values times --u. Below lg
- * the cards stack; the right cards keep the photo beside the text from md.
+ * "Leadership Messages" on the About Us page. At desktop widths the compact layout
+ * keeps the full team and stats bar within one screen: Firoz's landscape photo sits above his copy,
+ * while the other two landscape photos sit beside their copy. Below lg the cards stack; the right
+ * cards keep the photo beside the text from md.
  */
 export function AboutLeadership() {
   const { heading, description, people, stats } = aboutLeadership;
@@ -125,7 +139,7 @@ export function AboutLeadership() {
       aria-labelledby="about-leadership-heading"
       className="bg-[#f4f0e9] [--u:0.9px] lg:[--u:clamp(0.6667px,0.05208vw,1px)]"
     >
-      <Container className="pt-8 pb-14 md:pt-10 md:pb-20 lg:pt-[calc(var(--u)*100)] lg:pb-[calc(var(--u)*100)]">
+      <Container className="pt-8 pb-14 md:pt-10 md:pb-20 lg:pt-[calc(var(--u)*44)] lg:pb-[calc(var(--u)*24)]">
         <Reveal each>
           <div className="text-center">
             <SectionHeading id="about-leadership-heading">
@@ -136,15 +150,15 @@ export function AboutLeadership() {
             </SectionHeading>
             <p
               style={revealOrder(2)}
-              className="ww-rise mx-auto mt-4 max-w-[27.2em] text-[17px] leading-normal text-ink lg:mt-[calc(var(--u)*34)] lg:text-[max(15px,calc(var(--u)*18))]"
+              className="ww-rise mx-auto mt-4 max-w-[27.2em] text-[17px] leading-normal text-ink lg:mt-[calc(var(--u)*10)] lg:text-[max(15px,calc(var(--u)*18))]"
             >
               {description}
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:mt-[calc(var(--u)*58)] lg:grid-cols-[minmax(0,543fr)_minmax(0,975fr)] lg:gap-[calc(var(--u)*42)]">
+          <div className="mt-10 grid gap-6 lg:mt-[calc(var(--u)*32)] lg:grid-cols-[minmax(0,543fr)_minmax(0,975fr)] lg:gap-[calc(var(--u)*24)]">
             <PersonCard person={lead} index={0} wide />
-            <div className="grid gap-6 lg:gap-[calc(var(--u)*42)]">
+            <div className="grid gap-6 lg:grid-rows-2 lg:gap-[calc(var(--u)*24)]">
               {others.map((person, i) => (
                 <PersonCard
                   key={person.name}
@@ -163,12 +177,12 @@ export function AboutLeadership() {
           */}
           <ul
             style={revealOrder(4)}
-            className="ww-rise relative mt-14 grid overflow-clip gap-10 sm:gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0 lg:mt-[calc(var(--u)*60)]"
+            className="ww-rise relative mt-14 grid overflow-clip gap-10 sm:gap-6 rounded-2xl bg-white px-6 py-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-0 lg:py-0 lg:mt-[calc(var(--u)*20)]"
           >
             {stats.map((stat, index) => (
               <li
                 key={stat.label}
-                className={`flex flex-col items-center text-center sm:flex-row sm:text-left gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(110px,7.813vw,150px)] ${statPadding[index]} ${
+                className={`flex flex-col items-center text-center sm:flex-row sm:text-left gap-[clamp(16px,1.563vw,30px)] lg:h-[clamp(100px,6.927vw,133px)] ${statPadding[index]} ${
                   index > 0
                     ? "lg:relative lg:before:absolute lg:before:top-1/2 lg:before:left-0 lg:before:h-[60%] lg:before:w-0.5 lg:before:-translate-x-1/2 lg:before:-translate-y-1/2 lg:before:bg-[#e7e0d5]"
                     : ""

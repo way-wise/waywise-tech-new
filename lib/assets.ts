@@ -69,7 +69,7 @@ export const assets = {
   ctaChairman: "/images/cto/firoz-bari-2.png",
   ctaCeo: "/images/cto/seung-lee.png",
   navPortfolioFiroz: "/images/nav/firoz-portfolio.png", // Firoz Bari head-and-shoulders crop for the Our Work dropdown's portfolio card (owner, 2026-11-30)
-  ctaCfo: "/images/cto/CFO.png",
+  ctaCfo: "/images/about_us/cfo-and-hod.png",
   // /services Hero banner (owner, 2026-11-29): 1920x816, laptop and phone on a desk, empty peach wall on the left for the text.
   serviceListHero: "/images/service%20List/services-banner.png",
   serviceDetailsHero: "/images/service%20details/service%20details%20hero.png",
@@ -205,8 +205,8 @@ export const assets = {
   aboutStoryDhaka: "/images/about_us/dhaka.png", // aerial city view at dusk
   // About Us leadership portraits, each 480x800 (2x its 240x400 frame), square corners (the
   // frame rounds them).
-  aboutChairman: "/images/about_us/chairman.png", // the Chairman beside a Way-Wise Global sign
-  aboutCeo: "/images/about_us/lee.png", // the CEO seated at his desk with a laptop
+  aboutChairman: "/images/about_us/chairman-cf.png", // the Chairman beside a Way-Wise Global sign
+  aboutCeo: "/images/about_us/ceo.png", // the CEO seated at his desk with a laptop
   // About Us "Our Global Presence" office photos, each 1008x700 (2x its 504x350 card image), top
   // corners rounded in the files. Mapped to the reference by pixel comparison.
   aboutOfficeUsa: "/images/about_us/presence2.png", // Statue of Liberty, US flag and New York skyline

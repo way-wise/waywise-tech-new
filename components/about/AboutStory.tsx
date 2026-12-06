@@ -50,8 +50,8 @@ export function AboutStory() {
             </SectionEyebrow>
 
             <SectionHeading id="about-story-heading" size="subtitle" className="mt-2 lg:mt-2.5">
-              <MaskLine order={1}>{heading.first}</MaskLine>{" "}
-              <MaskLine order={2}>
+              <MaskLine flow order={1}>{heading.first}</MaskLine>{" "}
+              <MaskLine flow order={2}>
                 {heading.second}{" "}
                 {/* The reference leaves a wider gap before the red words. */}
                 <span className="ml-[0.18em] text-brand">{heading.accent}</span>

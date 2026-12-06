@@ -67,7 +67,7 @@ const statLabelTypography = {
 
 const stats = [
   { number: "50+", label: "Restaurants Served" },
-  { number: "98%", label: "Client Satisfaction" },
+  { number: "99%", label: "Client Satisfaction" },
   { number: "3x", label: "Avg. Order Growth" },
 ];
 

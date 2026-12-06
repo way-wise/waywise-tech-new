@@ -257,18 +257,16 @@ export const industriesAtAGlance: IndustryAtAGlanceCard[] = [
 ];
 
 /**
- * The "A Trusted Partner Across Industries" header and image alt text
- * (components/sections/IndustriesTrust.tsx, on /industries and /our-work), as written in its
- * reference. Moved out of the component unchanged; the image file, layout, stats bar and animation
- * stay there. The Case Study trust section has the same header wording but its own content
- * (`caseStudyResults` in case-study.ts); the two are kept separate.
+ * The shared Industries Trust section header and image alt text
+ * (components/sections/IndustriesTrust.tsx, on /industries and /our-work). The Case Study trust
+ * section has its own content (`caseStudyResults` in case-study.ts); the two are kept separate.
  */
 export const industriesTrustSection = {
-  eyebrow: "Why Businesses Choose Us",
+  eyebrow: "WHY OUR SOLUTIONS MAKES A DIFFERENCE",
   /** The first line is navy; the second is the red `accent`. */
-  heading: { first: "A Trusted Partner", accent: "Across Industries" },
+  heading: { first: "Empowering Businesses", accent: "Through Digital Innovation" },
   description:
-    "We understand different business needs and deliver designs that create real value.",
+    "We transform ideas into powerful digital solutions that simplify challenges, drive business growth, and unlock new possibilities.",
   imageAlt:
     "Phone, laptop and tablet on stone blocks, each showing a property website design",
 };
@@ -276,19 +274,16 @@ export const industriesTrustSection = {
 /** Icons drawn for the Industries page trust stats. */
 export type IndustryStatIcon = "users" | "building" | "star" | "growth";
 
-/**
- * The Industries page "A Trusted Partner Across Industries" stats, exactly as in the design
- * (Trust Section.png). The figures are the design's own and still need the owner's confirmation.
- */
+/** The shared four-metric stats bar for Industries, Our Work and its category pages. */
 export const industryStats: {
   value: string;
   label: string;
   icon: IndustryStatIcon;
 }[] = [
-  { value: "117+", label: "Businesses Served", icon: "users" },
-  { value: "6+", label: "Industries", icon: "building" },
-  { value: "98%", label: "Client Satisfaction", icon: "star" },
-  { value: "2x", label: "Avg. Online Growth", icon: "growth" },
+  { value: "253+", label: "Projects Handover", icon: "users" },
+  { value: "7+", label: "Industries Served", icon: "building" },
+  { value: "99%", label: "Client Satisfaction", icon: "star" },
+  { value: "4x", label: "Avg. Online Growth", icon: "growth" },
 ];
 
 /**

@@ -83,8 +83,7 @@ export function Footer() {
                 id="footer-cta-heading"
                 className="ww-rise text-[clamp(26px,7vw,36px)] leading-[1.11] font-semibold text-navy lg:text-[clamp(32px,2.1875vw,42px)]"
               >
-                {heading.first}
-                <br />
+                {`${heading.first} `}
                 <span className="text-brand">{heading.second}</span>
               </h2>
               <p

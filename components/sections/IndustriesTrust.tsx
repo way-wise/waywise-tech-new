@@ -4,7 +4,6 @@ import { Container } from "@/components/ui/Container";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RollingNumber } from "@/components/motion/RollingNumber";
-import { MaskLine } from "@/components/motion/MaskLine";
 import { Reveal } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/revealOrder";
 import { assets } from "@/lib/assets";
@@ -83,12 +82,11 @@ export function IndustriesTrust({
                 id="industries-trust-heading"
                 tone="navy"
                 size="subtitle"
-                className="mt-2 lg:mt-2.5"
+                style={revealOrder(1)}
+                className="ww-rise mt-2 lg:mt-2.5"
               >
-                <MaskLine order={1}>{heading.first}</MaskLine>{" "}
-                <MaskLine order={2} className="text-brand">
-                  {heading.accent}
-                </MaskLine>
+                {heading.first}{" "}
+                <span className="text-brand">{heading.accent}</span>
               </SectionHeading>
             </div>
             <p

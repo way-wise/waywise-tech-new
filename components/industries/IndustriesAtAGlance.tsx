@@ -78,8 +78,8 @@ export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolea
                 size="subtitle"
                 className="mt-2 lg:mt-2.5"
               >
-                <MaskLine order={1}>{heading.first}</MaskLine>{" "}
-                <MaskLine order={2} className="text-brand">
+                <MaskLine flow order={1}>{heading.first}</MaskLine>{" "}
+                <MaskLine flow order={2} className="text-brand">
                   {heading.accent}
                 </MaskLine>
               </SectionHeading>

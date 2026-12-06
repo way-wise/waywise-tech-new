@@ -175,9 +175,9 @@ const plans = [
   },
   {
     phase: "Phase 3",
-    title: "Smart Legal Practice Management",
+    title: "Restaurant Operations Management",
     price: "$6700 – $19,500",
-    body: "Everything in Phase 1 & 2 plus transform your firm with a complete legal management system.",
+    body: "Everything in Phases 1 & 2 plus a complete platform to manage orders, reservations, delivery, staff, and multiple locations.",
     popular: false,
     groups: [
       {

@@ -50,8 +50,8 @@ export function PortfolioTestimonials() {
               id="portfolio-testimonials-heading"
               className="mt-2 text-[clamp(26px,7vw,36px)] leading-[1.173] font-semibold tracking-[-0.015em] text-ink lg:mt-[calc(var(--u)*7)] lg:text-[clamp(32px,2.1875vw,42px)]"
             >
-              <MaskLine order={1}>{heading.first} </MaskLine>
-              <MaskLine order={2} className="text-brand">
+              <MaskLine flow order={1}>{heading.first} </MaskLine>
+              <MaskLine flow order={2} className="text-brand">
                 {heading.second}
               </MaskLine>
             </h2>

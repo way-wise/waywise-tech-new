@@ -65,7 +65,7 @@ function Icon({ name }: { name: ReasonIcon }) {
  * Details page (only the content differs).
  *
  * From lg, a 942 frame at 1920 (2026-11-17, reference `Frame 2147238937.png`): 901 / 659 header
- * columns, the 53.5px heading broken as drawn (the red part's first word on line 1), a 659×272
+ * columns, a 53.5px naturally wrapping heading, a 659×272
  * image card (cover, 13px corners, a 1px warm outline), then four 768×223 cards 40px below, 25px apart.
  */
 export function WhyChooseUs({
@@ -76,7 +76,7 @@ export function WhyChooseUs({
   image,
   reasons,
 }: WhyChooseUsContent & { id?: string }) {
-  // The red part's first word ends line 1 ("Designs That Make a Real / Difference"), as drawn.
+  // Keep the accent inline so the full heading wraps to the available width.
   const [accentFirst, ...accentRest] = heading.second.split(" ");
   return (
     <section
@@ -97,7 +97,7 @@ export function WhyChooseUs({
               id="why-choose-us-heading"
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine order={1}>
+              <MaskLine flow order={1}>
                 {`${heading.first} `}
                 <span className="text-brand">
                   {accentFirst} {accentRest.join(" ")}
