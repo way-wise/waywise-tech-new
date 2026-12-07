@@ -1604,7 +1604,10 @@ const aliasedCategories: OurWorkCategoryContent[] = slugAliases.flatMap(
   },
 );
 
-const serviceWorkProcessByCategorySlug = {
+const serviceWorkProcessByCategorySlug: Record<
+  string,
+  WorkProcessContent | undefined
+> = {
   websites: webDevelopment.workProcess,
   "mobile-apps": mobileAppDevelopment.workProcess,
   "saas-platforms": customSoftwareDevelopment.workProcess,
@@ -1616,7 +1619,7 @@ const serviceWorkProcessByCategorySlug = {
   "devops-automation": cloudApiDevops.workProcess,
   "ai-ml-development": aiDataAutomation.workProcess,
   "custom-blockchain-development": customBlockchainDevelopment.workProcess,
-} satisfies Record<string, WorkProcessContent | undefined>;
+};
 
 export const allOurWorkCategories: OurWorkCategoryContent[] = [
   ...ourWorkCategories,
