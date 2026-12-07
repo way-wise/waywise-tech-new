@@ -75,7 +75,7 @@ export const servicesMenu: NavMenu = {
 /** Each industry's landing page, by its label in `footerIndustries`. A label not listed stays "#". */
 const industryHrefs: Record<string, string> = {
   "Law Firms & Legal": "/attorney",
-  "Healthcare": "/doctor",
+  Healthcare: "/doctor",
   "Home Technicians & Repair Vendors": "/plumber",
   "Restaurants & Hospitality": "/restaurant",
   "Retail & E-Commerce": "/ecommerce",
@@ -83,7 +83,10 @@ const industryHrefs: Record<string, string> = {
 
 export const industriesMenu: NavMenu = {
   title: "Industries",
-  links: footerIndustries.map((label) => ({ label, href: industryHrefs[label] ?? "#" })),
+  links: footerIndustries.map((label) => ({
+    label,
+    href: industryHrefs[label] ?? "#",
+  })),
   // Under Industries on purpose: the reference has it wrong (approved decision).
   action: { label: "View All Industries", href: "/industries" },
 };
@@ -94,14 +97,17 @@ export const industriesMenu: NavMenu = {
  * The button is "View All Works" and goes to /our-work.
  */
 const ourWorkDropdownLinks = [
-  { label: "UI/UX Design", slug: "ui-ux-design" },
   { label: "Custom Software Development", slug: "custom-software-development" },
-  { label: "Digital Marketing & SEO", slug: "digital-marketing-seo" },
-  { label: "DevOps & Automation", slug: "devops-automation" },
   { label: "AI & ML Development", slug: "ai-ml-development" },
-  { label: "Custom Blockchain Development", slug: "custom-blockchain-development" },
-  { label: "Mobile App Development", slug: "mobile-app-development" },
+  { label: "UI/UX Design", slug: "ui-ux-design" },
   { label: "Web Design & Development", slug: "web-design-development" },
+  {
+    label: "Custom Blockchain Development",
+    slug: "custom-blockchain-development",
+  },
+  { label: "Digital Marketing & SEO", slug: "digital-marketing-seo" },
+  { label: "Mobile App Development", slug: "mobile-app-development" },
+  { label: "DevOps & Automation", slug: "devops-automation" },
 ];
 
 export const ourWorkMenu: NavMenu = {
@@ -118,7 +124,12 @@ export const ourWorkMenu: NavMenu = {
         name: "Firoz B.",
         label: "View Portfolio",
         href: "https://firoz.waywisetech.com/",
-        image: { src: assets.navPortfolioFiroz, width: 133, height: 158, alt: "" },
+        image: {
+          src: assets.navPortfolioFiroz,
+          width: 133,
+          height: 158,
+          alt: "",
+        },
       },
       {
         name: "Fiona B.",
@@ -186,9 +197,14 @@ export const primaryNav: NavItem[] = [
 ];
 
 /** The Footer's three link columns, each ending in its action link (the same lists as the dropdowns). */
-export const footerColumns: NavMenu[] = [servicesMenu, industriesMenu, companyMenu].map(
-  ({ extra = [], ...menu }) => ({ ...menu, links: [...menu.links, ...extra] }),
-);
+export const footerColumns: NavMenu[] = [
+  servicesMenu,
+  industriesMenu,
+  companyMenu,
+].map(({ extra = [], ...menu }) => ({
+  ...menu,
+  links: [...menu.links, ...extra],
+}));
 
 export const legalLinks: NavLink[] = [
   { label: "Cookie Policy", href: "/cookie-policy" },
@@ -200,8 +216,20 @@ export const legalLinks: NavLink[] = [
 export type SocialIcon = "facebook" | "github" | "youtube" | "linkedin";
 
 export const socialLinks: (NavLink & { icon: SocialIcon })[] = [
-  { label: "Facebook", href: "https://www.facebook.com/WayWiseTech/", icon: "facebook" },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/WayWiseTech/",
+    icon: "facebook",
+  },
   { label: "GitHub", href: "https://github.com/way-wise", icon: "github" },
-  { label: "YouTube", href: "https://www.youtube.com/@WayWiseTech", icon: "youtube" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/waywisetech/", icon: "linkedin" },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@WayWiseTech",
+    icon: "youtube",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/waywisetech/",
+    icon: "linkedin",
+  },
 ];

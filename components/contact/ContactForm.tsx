@@ -4,30 +4,48 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { Reveal } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/revealOrder";
-import { contactMessage, contactOffices, type ContactField } from "@/lib/content/contact";
+import {
+  contactMessage,
+  contactOffices,
+  type ContactField,
+} from "@/lib/content/contact";
 
 /*
   Every size is the design's 1920 value times --u: 1px at 1920, scaling with the width down to 1280
   (two cards side by side, as drawn), then fixed steps on the stacked layout below xl. Font sizes
   have readable minimums, and inputs never go under 16px, so phones do not zoom on focus.
 */
-const unit = "[--u:0.8px] md:[--u:0.9px] xl:[--u:clamp(0.6667px,0.05208vw,1px)]";
+const unit =
+  "[--u:0.8px] md:[--u:0.9px] xl:[--u:clamp(0.6667px,0.05208vw,1px)]";
 
 const control =
-  "block w-full rounded-[calc(var(--u)*8)] border border-[#c7cdd9] bg-white px-[calc(var(--u)*20)] text-[max(16px,calc(var(--u)*19))] text-navy transition-colors duration-200 placeholder:text-steel focus:border-navy focus:outline-none";
+  "block w-full rounded-[calc(var(--u)*8)] border border-[#c7cdd9] bg-white px-[calc(var(--u)*20)] text-[max(16px,calc(var(--u)*19))] text-navy transition-colors duration-200 placeholder:text-[#8b96a3] focus:border-navy focus:outline-none";
 
 /** The phone and envelope beside the "Phone No:" and "Email:" labels (24 grid, navy). */
 function ContactIcon({ name }: { name: "phone" | "mail" }) {
   if (name === "mail") {
     return (
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className="size-[1em] shrink-0">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+        className="size-[1em] shrink-0"
+      >
         <rect x="3" y="5" width="18" height="14" rx="1.5" />
         <path d="m3.5 6 8.5 7 8.5-7" strokeLinecap="round" />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className="size-[1em] shrink-0">
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="currentColor"
+      className="size-[1em] shrink-0"
+    >
       <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.98.98 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99Z" />
     </svg>
   );
@@ -39,7 +57,7 @@ function Field({ field }: { field: ContactField }) {
     <div className={field.type === "textarea" ? "sm:col-span-2" : undefined}>
       <label
         htmlFor={id}
-        className="block text-[max(17px,calc(var(--u)*20))] leading-[1.25] font-medium tracking-[-0.01em] text-black"
+        className="block text-[max(17px,calc(var(--u)*20))] leading-tight font-medium tracking-[-0.01em] text-black"
       >
         {field.label}
         {field.required && (
@@ -65,7 +83,7 @@ function Field({ field }: { field: ContactField }) {
               name={field.name}
               required={field.required}
               defaultValue=""
-              className={`${control} h-[max(44px,calc(var(--u)*55))] cursor-pointer appearance-none pr-[calc(var(--u)*56)] text-steel`}
+              className={`${control} h-[max(44px,calc(var(--u)*55))] cursor-pointer appearance-none pr-[calc(var(--u)*56)] text-navy invalid:text-[#8b96a3]`}
             >
               <option value="" disabled>
                 {field.placeholder}
@@ -81,7 +99,12 @@ function Field({ field }: { field: ContactField }) {
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 right-[calc(var(--u)*24)] h-[calc(var(--u)*7)] min-h-[6px] w-[calc(var(--u)*14)] min-w-[12px] -translate-y-1/2 text-ink"
             >
-              <path d="m0.6 0.6 6.4 5.8 6.4-5.8" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <path
+                d="m0.6 0.6 6.4 5.8 6.4-5.8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+              />
             </svg>
           </>
         ) : (
@@ -134,7 +157,8 @@ export function ContactForm() {
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               <MaskLine order={1}>
-                {heading.first} <span className="text-brand">{heading.second}</span>
+                {heading.first}{" "}
+                <span className="text-brand">{heading.second}</span>
               </MaskLine>
             </h2>
             <p
@@ -144,7 +168,11 @@ export function ContactForm() {
               {description}
             </p>
 
-            <form aria-labelledby="contact-message-heading" style={revealOrder(3)} className="ww-rise">
+            <form
+              aria-labelledby="contact-message-heading"
+              style={revealOrder(3)}
+              className="ww-rise"
+            >
               <div className="mt-6 grid gap-x-[calc(var(--u)*20)] gap-y-5 sm:grid-cols-2 xl:mt-[calc(var(--u)*23.3)] xl:gap-y-[calc(var(--u)*23.8)]">
                 {fields.map((field) => (
                   <Field key={field.name} field={field} />
@@ -191,7 +219,9 @@ export function ContactForm() {
                   key={office.name}
                   style={revealOrder(index)}
                   className={`ww-rise flex items-start gap-4 sm:gap-[calc(var(--u)*24)] ${
-                    index > 0 ? "mt-5 border-t border-[#e1e1e1] pt-5 xl:mt-[calc(var(--u)*24)] xl:pt-[calc(var(--u)*24)]" : ""
+                    index > 0
+                      ? "mt-5 border-t border-[#e1e1e1] pt-5 xl:mt-[calc(var(--u)*24)] xl:pt-[calc(var(--u)*24)]"
+                      : ""
                   }`}
                 >
                   {/* Square crop with rounded corners, as drawn. */}
@@ -239,10 +269,15 @@ export function ContactForm() {
                 <ul className="mt-3 space-y-2 text-[max(15px,calc(var(--u)*18))] leading-[1.4] text-ink-muted xl:mt-[calc(var(--u)*18)] xl:space-y-[calc(var(--u)*10)]">
                   {contacts.phones.map((phone) => (
                     <li key={phone.number}>
-                      <a href={`tel:${phone.number.replace(/[^+d]/g, "")}`} className="hover:text-brand">
+                      <a
+                        href={`tel:${phone.number.replace(/[^+d]/g, "")}`}
+                        className="hover:text-brand"
+                      >
                         {phone.number}
                       </a>
-                      <span className="ml-[0.6em] font-semibold text-ink">{phone.name}</span>
+                      <span className="ml-[0.6em] font-semibold text-ink">
+                        {phone.name}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -255,7 +290,10 @@ export function ContactForm() {
                 <ul className="mt-3 space-y-2 text-[max(15px,calc(var(--u)*18))] leading-[1.4] text-ink-muted xl:mt-[calc(var(--u)*18)] xl:space-y-[calc(var(--u)*10)]">
                   {contacts.emails.map((email) => (
                     <li key={email}>
-                      <a href={`mailto:${email}`} className="break-all hover:text-brand">
+                      <a
+                        href={`mailto:${email}`}
+                        className="break-all hover:text-brand"
+                      >
                         {email}
                       </a>
                     </li>

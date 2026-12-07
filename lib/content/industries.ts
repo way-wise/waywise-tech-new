@@ -264,7 +264,10 @@ export const industriesAtAGlance: IndustryAtAGlanceCard[] = [
 export const industriesTrustSection = {
   eyebrow: "WHY OUR SOLUTIONS MAKES A DIFFERENCE",
   /** The first line is navy; the second is the red `accent`. */
-  heading: { first: "Empowering Businesses", accent: "Through Digital Innovation" },
+  heading: {
+    first: "Empowering Businesses Through",
+    accent: "Digital Innovation",
+  },
   description:
     "We transform ideas into powerful digital solutions that simplify challenges, drive business growth, and unlock new possibilities.",
   imageAlt:

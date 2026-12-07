@@ -107,7 +107,7 @@ type Theme = (typeof themes)[IndustryShowcaseTheme];
   Sizes are the design's at 1920 and scale down with the width from xl (clamp ... vw).
 */
 
-/** Autoplay: the next industry after this long on screen (owner: 6s on 2026-11-29, 3s on 2026-11-30). */
+/** Default autoplay interval for compact industry showcases. */
 const AUTOPLAY_MS = 4000;
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
@@ -439,6 +439,7 @@ type IndustryShowcaseProps = {
   introClassName: string;
   action: { label: string; href: string };
   separateSlides?: boolean;
+  autoplayIntervalMs?: number;
 };
 
 export function IndustryShowcase({
@@ -450,6 +451,7 @@ export function IndustryShowcase({
   introClassName,
   action,
   separateSlides = false,
+  autoplayIntervalMs = AUTOPLAY_MS,
 }: IndustryShowcaseProps) {
   const [{ index, dir, turn }, setView] = useState<{
     index: number;
@@ -538,11 +540,11 @@ export function IndustryShowcase({
       if (list.current?.querySelector('[aria-expanded="true"]'))
         setView((current) => ({ ...current, turn: current.turn + 1 }));
       else step(1);
-    }, AUTOPLAY_MS);
+    }, autoplayIntervalMs);
     return () => window.clearTimeout(timer);
     // step only depends on count, which is covered.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stopped, turn, count]);
+  }, [stopped, turn, count, autoplayIntervalMs]);
 
   /*
     Opening a feature list grows only that phase card (owner, 2026-11-26): the cards sit at the top
@@ -614,12 +616,6 @@ export function IndustryShowcase({
   return (
     <div
       ref={root}
-      onPointerEnter={(event) =>
-        event.pointerType === "mouse" && pause("hover", true)
-      }
-      onPointerLeave={(event) =>
-        event.pointerType === "mouse" && pause("hover", false)
-      }
       onFocus={(event) =>
         pause("focus", event.target.matches(":focus-visible"))
       }
@@ -681,6 +677,12 @@ export function IndustryShowcase({
           which resets its open accordion rows; the outgoing row is removed when its slide ends. */}
       <div
         data-separate-slides={separateSlides || undefined}
+        onPointerEnter={(event) =>
+          event.pointerType === "mouse" && pause("hover", true)
+        }
+        onPointerLeave={(event) =>
+          event.pointerType === "mouse" && pause("hover", false)
+        }
         className="relative mt-10 overflow-x-clip xl:mt-[clamp(40px,3.125vw,60px)]"
       >
         {leaving && dir && (

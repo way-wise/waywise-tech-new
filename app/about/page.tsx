@@ -67,14 +67,6 @@ export default function AboutPage() {
         <PinnedSection hold="30svh">
           <AboutPresence />
         </PinnedSection>
-        {/*
-          The Homepage's Our Work Process section (owner, 2026-11-29: in place of Our Process here),
-          with this page's own ids (idPrefix: visited pages stay mounted). The last section: after a
-          30svh rest it holds while the shared Footer rises over it, capped at this page's Footer.
-        */}
-        <PinnedSection limitCoverTo="main:has(#about-presence) + footer" hold="30svh">
-          <WorkProcess idPrefix="about-work-process" />
-        </PinnedSection>
       </main>
       {/* The shared combined Footer (Final CTA + footer) replaces FinalCta + SiteFooter. */}
       <Footer />

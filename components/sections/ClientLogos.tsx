@@ -89,7 +89,7 @@ function LogoSet({ duplicate = false }: LogoSetProps) {
  */
 export function ClientLogos({
   height = "default",
-  eyebrow = "Our Popular Clients",
+  eyebrow = "Our Valued Clients",
   headingFirst = "Trusted by Businesses",
   headingAccent = "Across Industries",
 }: ClientLogosProps) {
