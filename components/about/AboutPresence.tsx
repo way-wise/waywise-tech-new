@@ -92,7 +92,7 @@ export function AboutPresence() {
             </div>
             <p
               style={revealOrder(3)}
-              className="ww-rise max-w-[31em] text-[17px] leading-[1.45] text-ink-muted lg:mr-[calc(var(--u)*32)] lg:w-[calc(var(--u)*560)] lg:max-w-none lg:shrink-0 lg:pt-[calc(var(--u)*3)] lg:text-[max(15px,calc(var(--u)*18))] lg:leading-[1.444] lg:tracking-[0.03em]"
+              className="ww-rise max-w-[31em] text-[17px] leading-[1.45] text-ink-muted lg:mr-[calc(var(--u)*32)] lg:w-[calc(var(--u)*560)] lg:max-w-none lg:shrink-0 lg:pt-[calc(var(--u)*3)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.318] lg:tracking-normal"
             >
               {description}
             </p>

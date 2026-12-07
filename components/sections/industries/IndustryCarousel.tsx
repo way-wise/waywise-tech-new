@@ -36,15 +36,18 @@ type IndustryCarouselProps = {
 */
 const layouts = {
   default: {
-    header: "grid gap-5 lg:grid-cols-[minmax(0,885fr)_minmax(0,675fr)] lg:gap-0",
+    header:
+      "grid gap-5 lg:grid-cols-[minmax(0,885fr)_minmax(0,675fr)] lg:gap-0",
     actions: "mt-[23px] flex items-end justify-between gap-1 sm:gap-3",
     scroller:
       "relative mt-[28px] ml-[calc(var(--g)-12px)] snap-x snap-mandatory scroll-pl-3 overflow-x-auto py-3 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-scrollbar]:hidden",
     card: "aspect-[504/370]",
   },
   compact: {
-    header: "grid gap-5 lg:grid-cols-[minmax(0,868fr)_minmax(0,692fr)] lg:gap-0",
-    actions: "mt-[23px] flex items-end justify-between gap-1 sm:gap-3 lg:mt-[29px]",
+    header:
+      "grid gap-5 lg:grid-cols-[minmax(0,868fr)_minmax(0,692fr)] lg:gap-0",
+    actions:
+      "mt-[23px] flex items-end justify-between gap-1 sm:gap-3 lg:mt-[29px]",
     scroller:
       "relative mt-[28px] ml-[calc(var(--g)-12px)] snap-x snap-mandatory scroll-pl-3 overflow-x-auto py-3 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:mt-[46px] lg:mr-[calc(var(--g)-12px)] [&::-webkit-scrollbar]:hidden",
     card: "aspect-[504/562]",
@@ -56,7 +59,8 @@ const SLIDE_MS = 700;
 
 const subscribeToNothing = () => () => {};
 
-const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
 const fadeGradient = (rgb: string) =>
   `linear-gradient(to bottom, rgb(${rgb} / 0) 38%, rgb(${rgb} / 0.31) 48.6%, rgb(${rgb} / 0.57) 59.5%, rgb(${rgb} / 0.77) 70.3%, rgb(${rgb} / 0.91) 81%, rgb(${rgb} / 0.98) 92%, rgb(${rgb}) 97.3%)`;
@@ -82,10 +86,23 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   );
 }
 
-function Card({ card, isClone, aspect }: { card: IndustryCard; isClone: boolean; aspect: string }) {
+function Card({
+  card,
+  isClone,
+  aspect,
+}: {
+  card: IndustryCard;
+  isClone: boolean;
+  aspect: string;
+}) {
   return (
-    <li className="w-[var(--card)] shrink-0 snap-start" aria-hidden={isClone || undefined}>
-      <article className={`group relative ${aspect} min-h-[240px] w-full overflow-hidden rounded-[10px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]`}>
+    <li
+      className="w-[var(--card)] shrink-0 snap-start"
+      aria-hidden={isClone || undefined}
+    >
+      <article
+        className={`group relative ${aspect} min-h-[240px] w-full overflow-hidden rounded-[10px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]`}
+      >
         <Image
           src={card.image}
           alt={isClone ? "" : card.alt}
@@ -113,7 +130,13 @@ function Card({ card, isClone, aspect }: { card: IndustryCard; isClone: boolean;
   );
 }
 
-export function IndustryCarousel({ cards, heading, intro, action, variant = "default" }: IndustryCarouselProps) {
+export function IndustryCarousel({
+  cards,
+  heading,
+  intro,
+  action,
+  variant = "default",
+}: IndustryCarouselProps) {
   const layout = layouts[variant];
   // Clones exist only once JavaScript runs, so the fallback is a plain scrollable list.
   const looping = useSyncExternalStore(
@@ -133,11 +156,13 @@ export function IndustryCarousel({ cards, heading, intro, action, variant = "def
   const stepOf = useCallback((el: HTMLDivElement) => {
     const items = el.firstElementChild?.children;
     return items && items.length > 1
-      ? (items[1] as HTMLElement).offsetLeft - (items[0] as HTMLElement).offsetLeft
+      ? (items[1] as HTMLElement).offsetLeft -
+          (items[0] as HTMLElement).offsetLeft
       : 0;
   }, []);
 
-  const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /** Moves into the middle set; the clones make this jump invisible. */
   const normalize = useCallback(
@@ -209,7 +234,8 @@ export function IndustryCarousel({ cards, heading, intro, action, variant = "def
   const restartTimer = useCallback(() => {
     if (timer.current !== null) clearInterval(timer.current);
     timer.current = null;
-    if (pauses.current.size > 0 || document.hidden || prefersReducedMotion()) return;
+    if (pauses.current.size > 0 || document.hidden || prefersReducedMotion())
+      return;
     timer.current = setInterval(() => move(1), AUTOPLAY_MS);
   }, [move]);
 
@@ -257,7 +283,13 @@ export function IndustryCarousel({ cards, heading, intro, action, variant = "def
     if (settleTimer.current !== null) clearTimeout(settleTimer.current);
     settleTimer.current = setTimeout(() => {
       const el = scroller.current;
-      if (!el || !looping || frame.current !== null || pauses.current.has("touch")) return;
+      if (
+        !el ||
+        !looping ||
+        frame.current !== null ||
+        pauses.current.has("touch")
+      )
+        return;
       normalize(el);
       if (manualScroll.current) {
         manualScroll.current = false;
@@ -278,7 +310,12 @@ export function IndustryCarousel({ cards, heading, intro, action, variant = "def
 
   const renderSet = (isClone: boolean, set: string) =>
     cards.map((card) => (
-      <Card key={`${set}-${card.title}`} card={card} isClone={isClone} aspect={layout.card} />
+      <Card
+        key={`${set}-${card.title}`}
+        card={card}
+        isClone={isClone}
+        aspect={layout.card}
+      />
     ));
 
   return (
@@ -301,7 +338,10 @@ export function IndustryCarousel({ cards, heading, intro, action, variant = "def
               {intro}
               <div className={layout.actions}>
                 {action}
-                <div data-carousel-arrows className="-mr-1 -mb-1 flex shrink-0 gap-1">
+                <div
+                  data-carousel-arrows
+                  className="-mr-1 -mb-1 flex shrink-0 gap-1"
+                >
                   <button
                     type="button"
                     aria-label="Previous industry"

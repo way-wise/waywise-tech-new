@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClientLogos } from "@/components/sections/ClientLogos";
@@ -19,6 +18,8 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+export const instant = false;
+
 export function generateStaticParams() {
   return allOurWorkCategories.map((item) => ({ slug: item.slug }));
 }
@@ -36,7 +37,7 @@ export async function generateMetadata({
   };
 }
 
-async function OurWorkCategoryContent({ params }: PageProps) {
+export default async function OurWorkCategoryPage({ params }: PageProps) {
   const { slug } = await params;
   const category = ourWorkCategoryBySlug.get(slug);
   if (!category) notFound();
@@ -75,13 +76,5 @@ async function OurWorkCategoryContent({ params }: PageProps) {
       </main>
       <Footer />
     </>
-  );
-}
-
-export default function OurWorkCategoryPage({ params }: PageProps) {
-  return (
-    <Suspense fallback={null}>
-      <OurWorkCategoryContent params={params} />
-    </Suspense>
   );
 }

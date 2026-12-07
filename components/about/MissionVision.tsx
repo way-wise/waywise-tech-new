@@ -51,7 +51,7 @@ export function MissionVision() {
             </h2>
             <p
               style={revealOrder(2)}
-              className="ww-rise mt-4 text-[18px] leading-[1.45] text-ink-muted lg:mt-[calc(var(--u)*26)] xl:mb-[calc(var(--u)*35)] lg:text-[max(18px,calc(var(--u)*26))] lg:leading-[1.231]"
+              className="ww-rise mt-4 text-[18px] leading-[1.45] text-ink-muted lg:mt-[calc(var(--u)*26)] xl:mb-[calc(var(--u)*35)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.318]"
             >
               {description}
             </p>
@@ -87,7 +87,7 @@ export function MissionVision() {
                   {`${card.title.first} `}
                   <span className="text-brand">{card.title.accent}</span>
                 </h3>
-                <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.6] text-ink-muted lg:mt-[calc(var(--u)*22)] lg:text-[max(15px,calc(var(--u)*20))] lg:leading-[1.75]">
+                <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.6] text-ink-muted lg:mt-[calc(var(--u)*22)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.318]">
                   {card.text}
                 </p>
               </article>

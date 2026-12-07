@@ -828,7 +828,7 @@ export const mobileAppDevelopment: ServiceDetails = {
     ...homeOurWork,
   },
   workProcess: {
-    eyebrow: "How We Bring Ideas to Life",
+    eyebrow: "OUR WORK PROCESS",
     heading: {
       first: "Our Mobile App Development",
       accent: "Work Process",

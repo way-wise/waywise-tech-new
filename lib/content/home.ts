@@ -23,7 +23,10 @@ export const homeHero = {
   description:
     "We design and develop custom software, high-performance websites, mobile apps and AI-powered digital solutions that accelerate business growth.",
   primaryAction: { label: "Explore Our Work", href: "#our-work" },
-  secondaryAction: { label: "Discuss Your Project", href: "/contact#contact-form" },
+  secondaryAction: {
+    label: "Discuss Your Project",
+    href: "/contact#contact-form",
+  },
   /** In reading order: the first four make the first row, the last two the second (Hero.tsx). */
   features: [
     "Custom Software Development",
@@ -332,7 +335,11 @@ export const servicesPageCards = allServiceCards.map((card) => ({
 export const homeMissionVision = {
   eyebrow: "The Challenge & Our Solution",
   /** Line one ends in the red `accent`; the whole second line is red. */
-  heading: { first: "Turning Business Challenges", accent: "", second: "Into Digital Progress" },
+  heading: {
+    first: "Turning Business Challenges",
+    accent: "",
+    second: "Into Digital Progress",
+  },
   description:
     "As technology evolves, Way Wise Tech turns business challenges into opportunities through custom software, web and mobile apps, AI, and automation, helping businesses streamline operations, improve efficiency, and deliver better digital experiences.",
   image: {
@@ -386,7 +393,7 @@ export const homeIndustryCards = industryCards.map((card) => ({
  */
 export const homeFooter = {
   /** The owner's exact button text (the reference reads "Start Our Free Consultation"). */
-  cta: { label: "BOOK YOUR FREE CONSULTATION", href: "/contact#contact-form" },
+  cta: { label: "BOOK A FREE CONSULTATION", href: "/contact#contact-form" },
   columns: [
     {
       title: "Services",

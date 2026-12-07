@@ -69,12 +69,15 @@ type IndustriesProps = {
   variant?: keyof typeof layouts;
   /** Keep a visible gutter between the outgoing and incoming compact slides. */
   separateSlides?: boolean;
+  /** Override the compact showcase autoplay interval for this page. */
+  autoplayIntervalMs?: number;
 };
 
 export function Industries({
   cards = industryCards,
   variant = "default",
   separateSlides = false,
+  autoplayIntervalMs,
 }: IndustriesProps) {
   const layout = layouts[variant];
   const headingBlock = (
@@ -113,6 +116,7 @@ export function Industries({
           introClassName={layout.intro}
           action={action}
           separateSlides={separateSlides}
+          autoplayIntervalMs={autoplayIntervalMs}
         />
       ) : (
         <IndustryCarousel

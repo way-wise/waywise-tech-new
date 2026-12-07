@@ -45,6 +45,7 @@ export default function Home() {
             variant="compact"
             cards={homeIndustryCards}
             separateSlides
+            autoplayIntervalMs={3000}
           />
         </PinnedSection>
         <div className="relative">

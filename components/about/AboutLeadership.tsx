@@ -113,7 +113,7 @@ function PersonCard({
         {person.paragraphs.map((paragraph) => (
           <p
             key={paragraph}
-            className="mt-5 text-[16px] leading-[1.45] text-ink lg:mt-[calc(var(--u)*10)] lg:text-[max(12px,calc(var(--u)*14))] lg:leading-[1.34]"
+            className="mt-5 text-[16px] leading-[1.45] text-ink lg:mt-[calc(var(--u)*10)] lg:text-[16px] lg:leading-[1.45]"
           >
             {paragraph}
           </p>
@@ -150,7 +150,7 @@ export function AboutLeadership() {
             </SectionHeading>
             <p
               style={revealOrder(2)}
-              className="ww-rise mx-auto mt-4 max-w-[27.2em] text-[17px] leading-normal text-ink lg:mt-[calc(var(--u)*10)] lg:text-[max(15px,calc(var(--u)*18))]"
+              className="ww-rise mx-auto mt-4 max-w-[50em] text-[17px] leading-[1.45] text-ink lg:mt-[calc(var(--u)*10)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.318]"
             >
               {description}
             </p>

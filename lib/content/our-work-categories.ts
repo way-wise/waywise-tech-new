@@ -1,7 +1,20 @@
-import { homeWorkProcess, type WorkProcessContent } from "@/lib/content/home";
+import type { WorkProcessContent } from "@/lib/content/home";
 import type { servicesFaq } from "@/lib/content/faq";
-import type { industriesTrustSection, industryStats } from "@/lib/content/industries";
+import type {
+  industriesTrustSection,
+  industryStats,
+} from "@/lib/content/industries";
 import { portfolioHero, type PortfolioProject } from "@/lib/content/portfolio";
+import {
+  aiDataAutomation,
+  brandingDigitalGrowth,
+  cloudApiDevops,
+  customBlockchainDevelopment,
+  customSoftwareDevelopment,
+  mobileAppDevelopment,
+  uiUxProductDesign,
+  webDevelopment,
+} from "@/lib/content/service-details";
 
 export type PortfolioHeroContent = {
   eyebrow: string;
@@ -43,6 +56,7 @@ export type OurWorkCategoryContent = {
     header: typeof industriesTrustSection;
     stats: typeof industryStats;
   };
+  /** Resolved from the matching Service Details entry when the category catalog is assembled. */
   workProcess?: WorkProcessContent;
   faq?: typeof servicesFaq;
 };
@@ -646,7 +660,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       description:
         "Fast, responsive, and search-ready websites designed to turn visitors into qualified leads and loyal customers.",
       imageSrc: "/images/our%20portfolio/hero-bg/web-design-hero-bg.png",
-      imageAlt: "Web design and development showcase displayed on a laptop in a warm studio workspace",
+      imageAlt:
+        "Web design and development showcase displayed on a laptop in a warm studio workspace",
     },
     projectsSection: {
       eyebrow: "Website Projects",
@@ -725,7 +740,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       description:
         "Native and cross-platform iOS and Android apps engineered for speed, intuitive onboarding, and daily engagement.",
       imageSrc: "/images/our%20portfolio/hero-bg/mobile-app-hero-bg.png",
-      imageAlt: "Mobile app development showcase featuring banking, food delivery, and beauty apps on smartphones",
+      imageAlt:
+        "Mobile app development showcase featuring banking, food delivery, and beauty apps on smartphones",
     },
     projectsSection: {
       eyebrow: "Mobile App Projects",
@@ -804,7 +820,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       description:
         "Multi-tenant cloud applications built with clean data visualizations, role-based permissions, and AI automation.",
       imageSrc: "/images/our%20portfolio/hero-bg/software-hero-bg.png",
-      imageAlt: "SaaS platform and custom software dashboard displayed on a desktop monitor",
+      imageAlt:
+        "SaaS platform and custom software dashboard displayed on a desktop monitor",
     },
     projectsSection: {
       eyebrow: "SaaS Projects",
@@ -883,7 +900,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       description:
         "Bespoke internal tools, client portals, and workflow engines designed around how your teams actually work.",
       imageSrc: "/images/our%20portfolio/hero-bg/software-hero-bg.png",
-      imageAlt: "Custom software operations dashboard displayed on a desktop monitor",
+      imageAlt:
+        "Custom software operations dashboard displayed on a desktop monitor",
     },
     projectsSection: {
       eyebrow: "Custom Software Projects",
@@ -967,12 +985,14 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       },
       secondaryAction: { label: "View All Services", href: "/services" },
       imageSrc: "/images/our%20portfolio/hero-bg/uiux-hero-bg.png",
-      imageAlt: "UI/UX design wireframes, tablet interface, and mobile screens in a warm studio setting",
+      imageAlt:
+        "UI/UX design wireframes, tablet interface, and mobile screens in a warm studio setting",
     },
     projectsSection: {
       eyebrow: "UI/UX Design Works",
       heading: { first: "Selected Design Projects", accent: "& Experiences" },
-      description: "Explore our creative UI/UX projects designed for seamless digital experiences.",
+      description:
+        "Explore our creative UI/UX projects designed for seamless digital experiences.",
       categories: [
         "All",
         "Design Systems",
@@ -1045,7 +1065,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       description:
         "High-converting storefronts, mobile shopping apps, and fulfillment-ready checkout systems built for modern retail brands.",
       imageSrc: "/images/our%20portfolio/hero-bg/web-design-hero-bg.png",
-      imageAlt: "eCommerce storefront and web experience displayed on a laptop in a warm studio workspace",
+      imageAlt:
+        "eCommerce storefront and web experience displayed on a laptop in a warm studio workspace",
     },
     projectsSection: {
       eyebrow: "eCommerce Projects",
@@ -1114,7 +1135,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       description:
         "Distinctive visual identities, typography systems, and digital brand guidelines that stay consistent across every touchpoint.",
       imageSrc: "/images/our%20portfolio/hero-bg/uiux-hero-bg.png",
-      imageAlt: "Digital branding and product design showcase across tablet and mobile devices",
+      imageAlt:
+        "Digital branding and product design showcase across tablet and mobile devices",
     },
     projectsSection: {
       eyebrow: "Branding Projects",
@@ -1174,17 +1196,26 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     hero: {
       ...portfolioHero,
       eyebrow: "Our Work • Digital Marketing & SEO",
-      heading: { first: "Measurable Visibility &", accent: "Growth" },
+      heading: { first: "Strategies That Drive", accent: "Digital Growth" },
       description:
-        "Technical SEO, local map-pack optimization, paid search analytics, and lifecycle email campaigns built for ROI.",
+        "Explore our SEO and digital marketing projects to see how focused strategies build visibility, attract audiences, and support business growth.",
+      primaryAction: {
+        label: "Discuss Your Project",
+        href: "/contact#contact-form",
+      },
+      secondaryAction: { label: "View All Services", href: "/services" },
       imageSrc: "/images/our%20portfolio/hero-bg/dm-seo-hero-bg.png",
-      imageAlt: "Digital marketing and SEO analytics dashboard displayed on desktop and tablet screens",
+      imageAlt:
+        "Digital marketing and SEO analytics dashboard displayed on desktop and tablet screens",
     },
     projectsSection: {
-      eyebrow: "Marketing & SEO Projects",
-      heading: { first: "Selected Growth", accent: "Campaigns" },
+      eyebrow: "Discover the Work Behind Growth",
+      heading: {
+        first: "Selected Digital Marketing & SEO",
+        accent: "Real Projects",
+      },
       description:
-        "Data-driven search, content, and conversion programs turning organic and paid traffic into qualified pipeline.",
+        "Explore our Digital Marketing & SEO projects, designed to strengthen brand's online visibility.",
       categories: [
         "All",
         "Paid Search & PPC",
@@ -1248,17 +1279,26 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     hero: {
       ...portfolioHero,
       eyebrow: "Our Work • DevOps & Automation",
-      heading: { first: "Reliable Cloud &", accent: "Automation" },
+      heading: { first: "Smart Workflow", accent: "Solutions We've Built" },
       description:
-        "Automated CI/CD pipelines, Kubernetes orchestration, cloud cost governance, and resilient disaster recovery.",
+        "See how our DevOps and automation work streamlines delivery, strengthens cloud operations, and helps businesses scale with confidence.",
+      primaryAction: {
+        label: "Discuss Your Project",
+        href: "/contact#contact-form",
+      },
+      secondaryAction: { label: "View All Services", href: "/services" },
       imageSrc: "/images/our%20portfolio/hero-bg/devops-hero-bg.png",
-      imageAlt: "DevOps and cloud automation dashboard displayed on a studio monitor",
+      imageAlt:
+        "DevOps and cloud automation dashboard displayed on a studio monitor",
     },
     projectsSection: {
-      eyebrow: "DevOps & Automation Projects",
-      heading: { first: "Selected Cloud", accent: "Platforms" },
+      eyebrow: "Our DevOps & Automation Real Projects",
+      heading: {
+        first: "Selected Workflow Solutions",
+        accent: "We've Delivered",
+      },
       description:
-        "Production infrastructure and release automation systems engineered for uptime, observability, and speed.",
+        "From cloud automation to seamless deployments, explore the DevOps solutions we've successfully delivered.",
       categories: [
         "All",
         "Cloud & IaC",
@@ -1321,7 +1361,8 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
       },
       secondaryAction: { label: "View All Services", href: "/services" },
       imageSrc: "/images/our%20portfolio/hero-bg/aiml-hero-bg.png",
-      imageAlt: "AI and machine learning extraction interface displayed on a desktop monitor",
+      imageAlt:
+        "AI and machine learning extraction interface displayed on a desktop monitor",
     },
     projectsSection: {
       eyebrow: "Our AI & ML Development Works",
@@ -1369,74 +1410,6 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
         },
       ]),
     },
-    workProcess: {
-      eyebrow: "OUR AI & ML DEVELOPMENT PROCESS",
-      heading: {
-        first: "From Business Vision to",
-        accent: "Intelligent AI Solutions",
-      },
-      description:
-        "A collaborative, end-to-end AI journey from business discovery and data readiness to model engineering, responsible deployment, and continuous improvement.",
-      center: homeWorkProcess.center,
-      steps: [
-        {
-          number: "01",
-          title: "AI Discovery & Business Consultation",
-          description:
-            "Align business goals, users, use cases, success metrics, and feasibility.",
-          icon: "onboarding",
-        },
-        {
-          number: "02",
-          title: "Data Assessment & Engineering",
-          description:
-            "Assess, clean, secure, and prepare data for reliable AI development.",
-          icon: "brief",
-        },
-        {
-          number: "03",
-          title: "AI Solution Architecture & Planning",
-          description:
-            "Design scalable AI architecture, technology choices, integrations, and roadmap.",
-          icon: "roadmap",
-        },
-        {
-          number: "04",
-          title: "Project Proposal & Delivery Strategy",
-          description:
-            "Define scope, milestones, deliverables, budget, risks, and delivery plan.",
-          icon: "contract",
-        },
-        {
-          number: "05",
-          title: "AI Model Development & Training",
-          description:
-            "Build, train, fine-tune, and engineer ML, deep learning, or GenAI models.",
-          icon: "communication",
-        },
-        {
-          number: "06",
-          title: "AI Validation, Testing & Responsible AI",
-          description:
-            "Test accuracy, robustness, bias, security, explainability, and real-world fit.",
-          icon: "documentation",
-        },
-        {
-          number: "07",
-          title: "AI Deployment & System Integration",
-          description:
-            "Integrate models, APIs, and applications; release into production securely.",
-          icon: "reviews",
-        },
-        {
-          number: "08",
-          title: "Monitoring & Continuous Optimization",
-          description:
-            "Monitor quality, drift, cost, and uptime; retrain and improve continuously.",
-          icon: "support",
-        },
-      ],
-    },
   },
   {
     slug: "custom-blockchain-development",
@@ -1448,18 +1421,24 @@ export const ourWorkCategories: OurWorkCategoryContent[] = [
     },
     hero: {
       ...portfolioHero,
-      eyebrow: "Our Work • Blockchain",
-      heading: { first: "Trusted Decentralized", accent: "Systems" },
+      eyebrow: "Our Work • Custom Blockchain Development",
+      heading: { first: "Blockchain Innovation", accent: "in Action" },
       description:
-        "Audit-ready ledgers, automated smart contract workflows, supply chain provenance, and tokenized asset portals.",
+        "Explore blockchain platforms and smart contract solutions built to support transparency, security, and smoother business operations.",
+      primaryAction: {
+        label: "Discuss Your Project",
+        href: "/contact#contact-form",
+      },
+      secondaryAction: { label: "View All Services", href: "/services" },
       imageSrc: "/images/our%20portfolio/hero-bg/blockchain-hero-bg.png",
-      imageAlt: "Custom blockchain and decentralized ledger interface displayed on a desktop monitor",
+      imageAlt:
+        "Custom blockchain and decentralized ledger interface displayed on a desktop monitor",
     },
     projectsSection: {
-      eyebrow: "Blockchain Projects",
-      heading: { first: "Selected Web3 &", accent: "Ledger Systems" },
+      eyebrow: "Blockchain Projects We've Built",
+      heading: { first: "See Our Selected", accent: "Blockchain Work" },
       description:
-        "Transparent, tamper-evident software architectures built for multi-party verification and digital ownership.",
+        "Discover our smart blockchain solutions that make business processes more secure and efficient.",
       categories: [
         "All",
         "Audit & Compliance",
@@ -1510,6 +1489,8 @@ const slugAliases: Array<{
   sourceSlug: string;
   title: string;
   eyebrow: string;
+  heroOverride?: Partial<PortfolioHeroContent>;
+  projectsSectionOverride?: Partial<PortfolioProjectsContent>;
 }> = [
   {
     slug: "custom-software-development",
@@ -1517,6 +1498,25 @@ const slugAliases: Array<{
     sourceSlug: "custom-software",
     title: "Custom Software Development Portfolio | Way-Wise Tech",
     eyebrow: "Our Work • Custom Software Development",
+    heroOverride: {
+      heading: { first: "Built Around Your", accent: "Business Needs" },
+      description:
+        "Discover custom software solutions we've created to streamline daily operations, connect essential tools, and drive business growth.",
+      primaryAction: {
+        label: "Discuss Your Project",
+        href: "/contact#contact-form",
+      },
+      secondaryAction: { label: "View All Services", href: "/services" },
+    },
+    projectsSectionOverride: {
+      eyebrow: "Custom Software Development Projects",
+      heading: {
+        first: "Selected Real Projects.",
+        accent: "Practical Solutions",
+      },
+      description:
+        "Explore custom software built to simplify workflows and solve real business challenges.",
+    },
   },
   {
     slug: "mobile-app-development",
@@ -1524,6 +1524,25 @@ const slugAliases: Array<{
     sourceSlug: "mobile-apps",
     title: "Mobile App Development Portfolio | Way-Wise Tech",
     eyebrow: "Our Work • Mobile App Development",
+    heroOverride: {
+      heading: { first: "Mobile Applications", accent: "We've Delivered" },
+      description:
+        "Explore custom iOS and Android apps we designed and developed to solve real problems, simplify tasks, and keep users engaged every day.",
+      primaryAction: {
+        label: "Discuss Your Project",
+        href: "/contact#contact-form",
+      },
+      secondaryAction: { label: "View All Services", href: "/services" },
+    },
+    projectsSectionOverride: {
+      eyebrow: "Custom Mobile Apps, Real Results",
+      heading: {
+        first: "Selected Our iOS and Android",
+        accent: "Apps Projects",
+      },
+      description:
+        "Explore our iOS and Android projects, showcasing custom apps designed for seamless user experiences.",
+    },
   },
   {
     slug: "web-design-development",
@@ -1531,33 +1550,87 @@ const slugAliases: Array<{
     sourceSlug: "websites",
     title: "Web Design & Development Portfolio | Way-Wise Tech",
     eyebrow: "Our Work • Web Design & Development",
+    heroOverride: {
+      heading: {
+        first: "Websites Built for Your",
+        accent: "Business Growth",
+      },
+      description:
+        "Explore our web design work, featuring responsive websites with clear navigation, engaging visuals, and smooth digital experiences.",
+      primaryAction: {
+        label: "Discuss Your Project",
+        href: "/contact#contact-form",
+      },
+      secondaryAction: { label: "View All Services", href: "/services" },
+    },
+    projectsSectionOverride: {
+      eyebrow: "Web Design & Development Real Projects",
+      heading: {
+        first: "Selected Web Design Projects",
+        accent: "We've Delivered",
+      },
+      description:
+        "From thoughtful layouts to responsive development, all built to create better online experiences.",
+    },
   },
 ];
 
-const aliasedCategories: OurWorkCategoryContent[] = slugAliases.flatMap((alias) => {
-  const base = ourWorkCategories.find((item) => item.slug === alias.sourceSlug);
-  if (!base) return [];
-  return [
-    {
-      ...base,
-      slug: alias.slug,
-      category: alias.category,
-      metadata: {
-        ...base.metadata,
-        title: alias.title,
+const aliasedCategories: OurWorkCategoryContent[] = slugAliases.flatMap(
+  (alias) => {
+    const base = ourWorkCategories.find(
+      (item) => item.slug === alias.sourceSlug,
+    );
+    if (!base) return [];
+    return [
+      {
+        ...base,
+        slug: alias.slug,
+        category: alias.category,
+        metadata: {
+          ...base.metadata,
+          title: alias.title,
+        },
+        hero: {
+          ...base.hero,
+          eyebrow: alias.eyebrow,
+          ...alias.heroOverride,
+        },
+        projectsSection: {
+          ...base.projectsSection,
+          ...alias.projectsSectionOverride,
+        },
       },
-      hero: {
-        ...base.hero,
-        eyebrow: alias.eyebrow,
-      },
-    },
-  ];
-});
+    ];
+  },
+);
+
+const serviceWorkProcessByCategorySlug = {
+  websites: webDevelopment.workProcess,
+  "mobile-apps": mobileAppDevelopment.workProcess,
+  "saas-platforms": customSoftwareDevelopment.workProcess,
+  "custom-software": customSoftwareDevelopment.workProcess,
+  "ui-ux-design": uiUxProductDesign.workProcess,
+  ecommerce: webDevelopment.workProcess,
+  branding: brandingDigitalGrowth.workProcess,
+  "digital-marketing-seo": brandingDigitalGrowth.workProcess,
+  "devops-automation": cloudApiDevops.workProcess,
+  "ai-ml-development": aiDataAutomation.workProcess,
+  "custom-blockchain-development": customBlockchainDevelopment.workProcess,
+} satisfies Record<string, WorkProcessContent | undefined>;
 
 export const allOurWorkCategories: OurWorkCategoryContent[] = [
   ...ourWorkCategories,
   ...aliasedCategories,
-];
+].map((category) => {
+  const alias = slugAliases.find((item) => item.slug === category.slug);
+  const sourceSlug = alias?.sourceSlug ?? category.slug;
+  const serviceWorkProcess = serviceWorkProcessByCategorySlug[sourceSlug];
+
+  return {
+    ...category,
+    workProcess: serviceWorkProcess ?? category.workProcess,
+  };
+});
 
 export const ourWorkCategoryBySlug = new Map(
   allOurWorkCategories.map((item) => [item.slug, item]),
