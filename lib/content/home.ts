@@ -103,7 +103,7 @@ export const homeOurWork: OurWorkContent = {
   eyebrow: "Success Stories",
   /** `accent` ends the first line in red; the whole `second` line is red. */
   heading: {
-    first: "Engineered for Scale",
+    first: "Engineered to Scale",
     accent: "",
     second: "Built for Impact",
   },
@@ -145,7 +145,7 @@ export const homeOurWork: OurWorkContent = {
       industryLabel: "Home Technicians & Repair Vendors",
       title: "Custom Heavy Equipment Rental Management SaaS",
       summary:
-        "Our team developed a custom rental management SaaS with booking, scheduling, and AI tools to simplify operations and reduce costs.",
+        "We developed a custom equipment rental management platform with booking, scheduling, and AI-powered features to streamline operations and simplify rental management.",
       details: [
         { label: "Project Scope", value: "Custom SaaS Software" },
         { label: "Project Duration", value: "3 Months" },
@@ -221,7 +221,7 @@ export const homeOurWork: OurWorkContent = {
           label: "Project Scope",
           value: "SaaS Software, Website Development & SEO",
         },
-        { label: "Project Duration", value: "On Going" },
+        { label: "Project Duration", value: "Ongoing" },
       ],
       image: {
         src: assets.homeWorkCard5,
@@ -500,7 +500,7 @@ export const homeClientTestimonials = {
       id: "motaz-gerges",
       headline: "Reliable & Professional Team",
       quote:
-        "“Working with them was an amazing experience. Thanks for the great website and case management system and earned my highest recommendation!”",
+        "“Working with Way Wise Tech was an excellent experience. They delivered a great website and case management system. I highly recommend their team!”",
       name: "Motaz Gerges",
       role: "Personal Injury Attorney",
       location: "Los Angeles County, California",

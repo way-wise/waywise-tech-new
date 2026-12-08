@@ -830,8 +830,8 @@ export const mobileAppDevelopment: ServiceDetails = {
   workProcess: {
     eyebrow: "OUR WORK PROCESS",
     heading: {
-      first: "Our Mobile App Development",
-      accent: "Work Process",
+      first: "Our Custom Mobile App Development",
+      accent: "Process",
     },
     description:
       "We turn ideas into secure, scalable, and user-friendly mobile apps, guiding every stage from planning and design to launch and ongoing support.",
