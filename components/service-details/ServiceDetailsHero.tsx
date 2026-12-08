@@ -38,7 +38,11 @@ export function ServiceDetailsHero({
           alt=""
           sizes="(min-width: 1024px) 100vw, 1px"
           priority
-          className="object-cover"
+          className={
+            image.alignment === "shift-right"
+              ? "object-cover object-[40%_center]"
+              : "object-cover"
+          }
         />
       </div>
 

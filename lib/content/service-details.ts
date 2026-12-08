@@ -27,6 +27,8 @@ export type HeroArtwork = {
   /** Size of the exported file in pixels, used for its aspect ratio. */
   width: number;
   height: number;
+  /** Optional art direction for the shared desktop hero crop. */
+  alignment?: "center" | "shift-right";
 };
 
 /** The "Why Choose" section: an image card beside a heading, a description and a checklist. */
@@ -377,6 +379,7 @@ export const customSoftwareDevelopment: ServiceDetails = {
       src: assets.customSoftwareHero,
       width: 3840,
       height: 1616,
+      alignment: "shift-right",
     },
   },
   whyChoose: {
@@ -830,8 +833,8 @@ export const mobileAppDevelopment: ServiceDetails = {
   workProcess: {
     eyebrow: "OUR WORK PROCESS",
     heading: {
-      first: "Our Mobile App Development",
-      accent: "Work Process",
+      first: "Our Custom Mobile App Development",
+      accent: "Process",
     },
     description:
       "We turn ideas into secure, scalable, and user-friendly mobile apps, guiding every stage from planning and design to launch and ongoing support.",
