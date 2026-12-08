@@ -34,7 +34,7 @@ export const services: Service[] = [
     card: {
       href: "/services/custom-software-development",
       description:
-        "Custom software solutions that simplify workflows, improve efficiency, and support growth.",
+        "Build custom software that streamlines workflows, improves efficiency, and supports your business operations.",
       image: assets.serviceCustomSoftware,
       alt: "Developer working on custom software and analytics dashboard",
     },
@@ -45,7 +45,7 @@ export const services: Service[] = [
     card: {
       href: "/services/web-development",
       description:
-        "Create modern, responsive, high-performing websites that strengthen your digital presence.",
+        "Create responsive, visually engaging websites that strengthen your brand and deliver seamless user experiences.",
       image: assets.serviceWeb,
       alt: "Desktop monitor displaying a modern responsive website",
     },
@@ -56,7 +56,7 @@ export const services: Service[] = [
     card: {
       href: "/services/mobile-app-development",
       description:
-        "Create modern, responsive, high-performing websites that strengthen your digital presence.",
+        "Develop powerful iOS and Android apps that connect with users and simplify everyday business operations.",
       image: assets.serviceMobile,
       alt: "Person testing a mobile app alongside a laptop",
     },
@@ -67,7 +67,7 @@ export const services: Service[] = [
     card: {
       href: "/services/ai-data-automation",
       description:
-        "Intelligent AI solutions that automate tasks, analyse data, and enable  smarter decisions.",
+        "Build intelligent AI solutions that automate processes, analyze data, and support smarter business decisions.",
       image: assets.serviceAi,
       alt: "AI neural head with digital data interfaces",
     },
@@ -78,7 +78,7 @@ export const services: Service[] = [
     card: {
       href: "/services/custom-blockchain-development",
       description:
-        "We build secure custom blockchain solutions and apps for transparent, trusted transactions.",
+        "Develop secure blockchain applications and solutions that enable transparent, reliable digital transactions.",
       image: assets.serviceBlockchain,
       alt: "Team collaborating around a table with blockchain network nodes",
     },
@@ -89,7 +89,7 @@ export const services: Service[] = [
     card: {
       href: "/services/cloud-api-devops",
       description:
-        "Automated deployment and infrastructure solutions that improve reliability, scalable system performance.",
+        "Automate development workflows and infrastructure to improve deployment speed, reliability, and scalability.",
       image: assets.serviceDevops,
       alt: "Engineer working at multi-monitor DevOps dashboard",
     },
@@ -100,7 +100,7 @@ export const services: Service[] = [
     card: {
       href: "/services/ui-ux-product-design",
       description:
-        "Creating intuitive designs that deliver seamless, and engaging digital experiences.",
+        "Design intuitive interfaces that create seamless, engaging, and user-friendly digital experiences.",
       image: assets.serviceUiUx,
       alt: "Designer working on UI/UX layouts at dual monitors",
     },
@@ -111,7 +111,7 @@ export const services: Service[] = [
     card: {
       href: "/services/branding-digital-growth",
       description:
-        "We boost online visibility, attract targeted audiences, and drive measurable digital growth.",
+        "Increase online visibility, attract qualified audiences, and grow your business through strategic digital marketing.",
       image: assets.serviceDigitalMarketing,
       alt: "Marketing team reviewing analytics and SEO performance on laptops",
     },
