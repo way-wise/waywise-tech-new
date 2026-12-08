@@ -27,6 +27,8 @@ export type HeroArtwork = {
   /** Size of the exported file in pixels, used for its aspect ratio. */
   width: number;
   height: number;
+  /** Optional art direction for the shared desktop hero crop. */
+  alignment?: "center" | "shift-right";
 };
 
 /** The "Why Choose" section: an image card beside a heading, a description and a checklist. */
@@ -377,6 +379,7 @@ export const customSoftwareDevelopment: ServiceDetails = {
       src: assets.customSoftwareHero,
       width: 3840,
       height: 1616,
+      alignment: "shift-right",
     },
   },
   whyChoose: {
