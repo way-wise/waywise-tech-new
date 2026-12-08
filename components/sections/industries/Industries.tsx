@@ -50,7 +50,7 @@ const layouts = {
     heading:
       "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-black lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
     intro:
-      "text-[18px] leading-[1.45] text-ink max-[1599px]:text-pretty lg:pt-[5px]",
+      "text-[18px] lg:text-[clamp(17px,1.146vw,22px)] leading-[1.45] text-ink max-[1599px]:text-pretty lg:pt-[5px]",
   },
   compact: {
     section:
@@ -58,7 +58,7 @@ const layouts = {
     heading:
       "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-black lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
     intro:
-      "text-[18px] leading-[1.45] text-ink max-[1599px]:text-pretty lg:pt-[7px]",
+      "text-[18px] lg:text-[clamp(17px,1.146vw,22px)] leading-[1.45] text-ink max-[1599px]:text-pretty lg:pt-[7px]",
   },
 };
 
