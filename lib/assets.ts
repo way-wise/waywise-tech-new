@@ -30,12 +30,13 @@ export const assets = {
   industryAttorneyQr: "/images/industries/attor-qr.png", // 78x78, the bare QR code on transparent (frame and caption drawn in code)
   industryDoctorShowcase: "/images/industries/doctor1.png", // 457x530, rounded corners and a navy fade in the file
   industryDoctorQr: "/images/industries/doctor-qr.png", // 78x78, the bare QR code on transparent (frame and caption drawn in code)
-  industryPlumberShowcase: "/images/industries/plumber.png", // 457x530, rounded corners and an olive fade in the file
+  industryPlumberShowcase:
+    "/images/industries/plumbers-electricians-technicians-others.png", // 457x530, rounded corners and an olive fade in the file
   industryPlumberQr: "/images/industries/plumber-qr.png", // 75x72, the bare QR code on transparent (frame and caption drawn in code)
   industryRestaurantQr: "/images/industries/restaurant-qr.png", // 72x72, the bare QR code on transparent (frame and caption drawn in code)
-  industryRestaurant: "/images/industries/restaurant.png", // 457x530, chef with a rust fade, rounded corners in the file (replaced 2026-11-26)
+  industryRestaurant: "/images/industries/restaurant-and-food-brand.png", // 457x530, chef with a rust fade, rounded corners in the file (replaced 2026-11-26)
   industryRestaurantGlance: "/images/industries/restorant-food-brand-bg.png",
-  industryEcommerceShowcase: "/images/industries/ecommerce.png", // 457x530, retail shop with a maroon fade, rounded corners in the file
+  industryEcommerceShowcase: "/images/industries/retail-shop-ecom-business.png", // 457x530, retail shop with a maroon fade, rounded corners in the file
   industryEcommerceGlance: "/images/industries/shop-ecommerce.png",
   industryEcommerceQr: "/images/industries/ecommerce-qr.png", // 72x72, the bare QR code on transparent (frame and caption drawn in code)
   industryRetailers: "/images/industries/retailers.png",
