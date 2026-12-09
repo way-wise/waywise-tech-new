@@ -199,7 +199,8 @@ export const uiUxProductDesign: ServiceDetails = {
   hero: {
     breadcrumb: "UI/UX Design Services",
     headline: [
-      { text: "Turning Ideas into Better" },
+      { text: "Turning Ideas" },
+      { text: "into Better" },
       { text: "", highlight: "Digital Experiences" },
     ],
     description:
@@ -211,6 +212,7 @@ export const uiUxProductDesign: ServiceDetails = {
       src: assets.serviceDetailsHero,
       width: 3840,
       height: 1616,
+      alignment: "shift-right",
     },
   },
   whyChoose: {
@@ -538,8 +540,9 @@ export const webDevelopment: ServiceDetails = {
   hero: {
     breadcrumb: "Web Design & Development",
     headline: [
-      { text: "Web Design That Builds" },
-      { text: "", highlight: "Trust & Drives Growth" },
+      { text: "Web Design That" },
+      { text: "Builds Trust" },
+      { text: "", highlight: "& Drives Growth" },
     ],
     description:
       "We design fast, responsive websites that build trust, improve user experiences, and turn visitors into valuable online business leads.",
@@ -549,6 +552,7 @@ export const webDevelopment: ServiceDetails = {
       src: assets.webDevelopmentHero,
       width: 3840,
       height: 1616,
+      alignment: "shift-right",
     },
   },
   whyChoose: {
@@ -1084,7 +1088,8 @@ export const brandingDigitalGrowth: ServiceDetails = {
   hero: {
     breadcrumb: "Digital Marketing & SEO",
     headline: [
-      { text: "Turn Digital Visibility Into" },
+      { text: "Turn Digital" },
+      { text: "Visibility Into" },
       { text: "", highlight: "Business Growth" },
     ],
     description:
@@ -1095,6 +1100,7 @@ export const brandingDigitalGrowth: ServiceDetails = {
       src: assets.brandingDigitalGrowthHero,
       width: 3840,
       height: 1616,
+      alignment: "shift-right",
     },
   },
   whyChoose: {
@@ -1253,8 +1259,9 @@ export const cloudApiDevops: ServiceDetails = {
   hero: {
     breadcrumb: "DevOps & Automation",
     headline: [
-      { text: "Accelerating Innovation" },
-      { text: "", highlight: "Through Automation" },
+      { text: "Accelerating" },
+      { text: "Innovation Through" },
+      { text: "", highlight: "Automation" },
     ],
     description:
       "Automate deployments, simplify workflows, and optimize cloud infrastructure for faster, more reliable software delivery and business growth.",
@@ -1264,6 +1271,7 @@ export const cloudApiDevops: ServiceDetails = {
       src: assets.cloudApiDevopsHero,
       width: 3840,
       height: 1616,
+      alignment: "shift-right",
     },
   },
   whyChoose: {
@@ -1502,8 +1510,9 @@ export const customBlockchainDevelopment: ServiceDetails = {
   hero: {
     breadcrumb: "Custom Blockchain Development",
     headline: [
-      { text: "Building Trust Through" },
-      { text: "", highlight: "Blockchain Innovation" },
+      { text: "Building Trust" },
+      { text: "Through", highlight: "Blockchain" },
+      { text: "", highlight: "Innovation" },
     ],
     description:
       "Develop secure blockchain solutions and smart contracts that improve transparency, streamline transactions, and create new digital opportunities for your business.",
@@ -1513,6 +1522,7 @@ export const customBlockchainDevelopment: ServiceDetails = {
       src: assets.serviceDetailsHero,
       width: 3840,
       height: 1616,
+      alignment: "shift-right",
     },
   },
   whyChoose: {
