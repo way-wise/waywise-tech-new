@@ -1,7 +1,7 @@
+import Link from "next/link";
 import { ClientLogos } from "@/components/sections/ClientLogos";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { aboutHero } from "@/lib/content/about";
 
@@ -57,13 +57,20 @@ export function AboutHero() {
         {/* Below lg the text starts under the shared floating Navbar card (76px), as on the Homepage Hero. */}
         <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 content-center px-5 pt-[116px] pb-12 md:px-8 md:pt-[124px] md:pb-16 lg:grid-cols-[minmax(0,800fr)_minmax(0,760fr)] lg:items-center lg:pt-[calc(76px+clamp(40px,4.167vw,80px))] lg:pb-[clamp(56px,5.208vw,100px)] xl:px-5 xl:pt-[calc(100px+clamp(40px,4.167vw,80px))]">
           <div className="min-w-0 lg:pr-6">
-          <SectionEyebrow
-            weight="bold"
-            tracking="0.067em"
-            className={`${textEnter} lg:text-[clamp(14px,0.9375vw,18px)]`}
-          >
-            {eyebrow}
-          </SectionEyebrow>
+          <nav aria-label="Breadcrumb" className={textEnter}>
+            <ol className="flex flex-wrap items-center gap-x-[0.3em] text-[16px] leading-5 font-semibold tracking-[0.003em] text-brand uppercase lg:text-[clamp(14px,0.9375vw,18px)]">
+              <li>
+                <Link
+                  href="/"
+                  className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">•</li>
+              <li aria-current="page">{eyebrow}</li>
+            </ol>
+          </nav>
 
           <h1
             id="about-hero-heading"

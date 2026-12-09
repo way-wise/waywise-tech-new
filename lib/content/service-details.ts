@@ -1183,7 +1183,7 @@ export const brandingDigitalGrowth: ServiceDetails = {
       accent: "Business Growth",
     },
     description:
-      "A results-driven digital journey combining SEO, content, advertising, and analytics to increase visibility, attract qualified audiences, and grow your business.",
+      "Boost your online presence with smart digital marketing that attracts customers and drives business growth.",
     center: homeWorkProcess.center,
     steps: [
       {

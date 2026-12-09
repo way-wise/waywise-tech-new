@@ -1,7 +1,7 @@
 import { ClientLogos } from "@/components/sections/ClientLogos";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { HeroBreadcrumb } from "@/components/ui/HeroBreadcrumb";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { faqHero } from "@/lib/content/faq";
 
@@ -55,13 +55,7 @@ export function FaqHero() {
         {/* Below lg the text starts under the shared floating Navbar card, as on the Homepage Hero. */}
         <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 content-center px-5 pt-[116px] pb-12 md:px-8 md:pt-[124px] md:pb-16 lg:grid-cols-[minmax(0,800fr)_minmax(0,760fr)] lg:items-center lg:pt-[calc(76px+clamp(40px,4.167vw,80px))] lg:pb-[clamp(56px,5.208vw,100px)] xl:px-5 xl:pt-[calc(100px+clamp(40px,4.167vw,80px))]">
           <div className="min-w-0">
-          <SectionEyebrow
-            weight="bold"
-            tracking="0.07em"
-            className={`${textEnter} lg:text-[clamp(14px,0.9375vw,18px)]`}
-          >
-            {eyebrow}
-          </SectionEyebrow>
+          <HeroBreadcrumb current={eyebrow} className={textEnter} />
 
           <h1
             id="faq-hero-heading"

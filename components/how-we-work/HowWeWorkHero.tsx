@@ -2,7 +2,7 @@ import { MaskLine } from "@/components/motion/MaskLine";
 import { StaggerText } from "@/components/motion/StaggerText";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { HeroBreadcrumb } from "@/components/ui/HeroBreadcrumb";
 import { howWeWorkHero } from "@/lib/content/how-we-work";
 
 const textEnter = "animate-hero-text motion-reduce:animate-hero-fade";
@@ -35,15 +35,12 @@ export function HowWeWorkHero() {
 
       <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 content-center px-5 pt-29 pb-12 md:px-8 md:pt-31 md:pb-16 lg:grid-cols-[minmax(0,800fr)_minmax(0,760fr)] lg:items-center lg:pt-[calc(76px+clamp(40px,4.167vw,80px))] lg:pb-[clamp(56px,5.208vw,100px)] xl:px-5 xl:pt-[calc(100px+clamp(40px,4.167vw,80px))]">
         <div className="min-w-0 lg:pr-6">
-          <div className={textEnter}>
-            <SectionEyebrow size="md" tracking="0.078em">
-              {eyebrow}
-            </SectionEyebrow>
-          </div>
+          <HeroBreadcrumb current={eyebrow} className={textEnter} />
 
           <h1 className="mt-5.75 text-[min(calc((100vw-40px)/8.9),64px)] leading-[1.04] font-[630] tracking-[-0.008em] text-ink lg:mt-[clamp(14px,1.2vw,23px)] lg:text-[clamp(38px,3.75vw,72px)]">
             <MaskLine onLoad order={1}>
-              {heading}
+              {heading.first}{" "}
+              <span className="text-brand">{heading.accent}</span>
             </MaskLine>
           </h1>
 

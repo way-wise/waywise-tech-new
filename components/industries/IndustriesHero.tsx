@@ -1,6 +1,6 @@
 import { AssetImage } from "@/components/ui/AssetImage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { HeroBreadcrumb } from "@/components/ui/HeroBreadcrumb";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { assets } from "@/lib/assets";
 import { industriesHero } from "@/lib/content/industries";
@@ -56,14 +56,7 @@ export function IndustriesHero() {
       <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 content-center gap-10 px-5 pt-[116px] pb-12 md:px-8 md:pt-[124px] md:pb-16 lg:grid-cols-[minmax(0,800fr)_minmax(0,760fr)] lg:items-center lg:gap-0 lg:pt-[calc(76px+clamp(40px,4.167vw,80px))] lg:pb-[clamp(56px,5.208vw,100px)] xl:px-5 xl:pt-[calc(100px+clamp(40px,4.167vw,80px))]">
         {/* No right padding: the description's first line needs 784px of the 800 (as drawn, breaking after "types of"). */}
         <div className="min-w-0">
-          <SectionEyebrow
-            weight="bold"
-            tracking="0.05em"
-            barClassName="-translate-y-px"
-            className={`${textEnter} lg:text-[clamp(15px,1.042vw,20px)]`}
-          >
-            {eyebrow}
-          </SectionEyebrow>
+          <HeroBreadcrumb current={eyebrow} className={textEnter} />
 
           <h1 className="mt-[23px] text-[clamp(28px,8.8vw,64px)] leading-[1.04] font-[630] tracking-[-0.008em] text-ink lg:mt-[clamp(14px,1.2vw,23px)] lg:text-[clamp(38px,3.75vw,72px)]">
             <MaskLine onLoad order={1}>
