@@ -66,7 +66,7 @@ export function PortfolioProjects({
             </SectionHeading>
             <p
               style={revealOrder(3)}
-              className="ww-rise mt-3 text-[17px] leading-[1.45] text-steel lg:mt-[calc(var(--u)*16)] lg:text-[max(15px,calc(var(--u)*18))]"
+              className="ww-rise mt-3 text-[18px] leading-[1.45] text-steel lg:mt-[calc(var(--u)*16)] lg:text-[clamp(17px,1.146vw,22px)]"
             >
               {description}
             </p>

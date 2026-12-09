@@ -16,7 +16,13 @@ import type { WhyChooseContent } from "@/lib/content/service-details";
  * text column (773px) centred on the card. Below lg the image is shown whole at its own ratio
  * (its rounded corners are in the file), as before.
  */
-export function WhyChoose({ eyebrow, heading, description, points, image }: WhyChooseContent) {
+export function WhyChoose({
+  eyebrow,
+  heading,
+  description,
+  points,
+  image,
+}: WhyChooseContent) {
   return (
     <section aria-labelledby="why-choose-heading" className="bg-sand">
       <Container className="py-12 md:py-16 lg:py-[clamp(56px,5.208vw,100px)]">
@@ -26,7 +32,9 @@ export function WhyChoose({ eyebrow, heading, description, points, image }: WhyC
         >
           <div
             className="ww-rise relative aspect-(--ar) w-full max-w-[520px] lg:aspect-[727/742] lg:max-w-none lg:overflow-hidden lg:rounded-[12px] lg:after:pointer-events-none lg:after:absolute lg:after:inset-0 lg:after:rounded-[inherit] lg:after:border lg:after:border-[#ceb8b1]"
-            style={{ "--ar": `${image.width} / ${image.height}` } as CSSProperties}
+            style={
+              { "--ar": `${image.width} / ${image.height}` } as CSSProperties
+            }
           >
             <AssetImage
               src={image.src}
@@ -46,7 +54,9 @@ export function WhyChoose({ eyebrow, heading, description, points, image }: WhyC
               id="why-choose-heading"
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine flow order={1}>{heading.first}</MaskLine>{" "}
+              <MaskLine flow order={1}>
+                {heading.first}
+              </MaskLine>{" "}
               <MaskLine flow order={2} className="text-brand">
                 {heading.second}
               </MaskLine>
@@ -54,7 +64,7 @@ export function WhyChoose({ eyebrow, heading, description, points, image }: WhyC
 
             <p
               style={revealOrder(3)}
-              className="ww-rise mt-6 text-[18px] leading-[1.45] text-ink-muted lg:mt-[clamp(18px,1.667vw,32px)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.4545] lg:tracking-[0.041em]"
+              className="ww-rise mt-6 text-[18px] leading-[1.45] text-[#171717] lg:mt-[clamp(18px,1.667vw,32px)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.4545] lg:tracking-[0.041em]"
             >
               {description}
             </p>

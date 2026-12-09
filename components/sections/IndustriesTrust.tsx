@@ -91,7 +91,7 @@ export function IndustriesTrust({
             </div>
             <p
               style={revealOrder(3)}
-              className="ww-rise max-w-[26.9em] text-[18px] leading-[1.45] text-ink-muted lg:max-w-[27em] lg:shrink-0 lg:pt-[clamp(20px,1.771vw,34px)] lg:text-[clamp(15px,0.9375vw,18px)] lg:leading-[1.444]"
+              className="ww-rise max-w-[26.9em] text-[18px] leading-[1.45] text-ink-muted lg:max-w-[27em] lg:shrink-0 lg:pt-[clamp(20px,1.771vw,34px)] lg:text-[clamp(17px,1.146vw,22px)] lg:leading-[1.45]"
             >
               {description}
             </p>

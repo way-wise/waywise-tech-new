@@ -108,7 +108,7 @@ export const homeOurWork: OurWorkContent = {
     second: "Built for Impact",
   },
   description:
-    "Discover some of the websites, apps, software solutions and AI-driven systems we built to solve complex operational challenges.",
+    "Discover some of the websites, apps, software solutions and AI-driven systems we built to solve operational challenges.",
   action: { label: "Explore Our Work", href: "/our-work" },
   industryLabel: "Industry",
   summary:

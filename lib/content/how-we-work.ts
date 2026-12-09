@@ -15,7 +15,7 @@ export const howWeWorkMetadata = {
 
 export const howWeWorkHero = {
   eyebrow: "OUR WORK PROCESS",
-  heading: "We Built Around Your Vision",
+  heading: { first: "We Built Around Your", accent: "Vision" },
   description:
     "We turn your goals into digital solutions through smart planning, expert design, development, and ongoing support.",
   primaryAction: {

@@ -21,7 +21,7 @@ type ServiceDetailsHeroProps = ServiceDetails["hero"];
  * 1920). Below lg the text comes first and the whole image sits underneath (object-contain).
  */
 export function ServiceDetailsHero({
-  parentBreadcrumb,
+  parentBreadcrumb = { label: "Services", href: "/services" },
   breadcrumbSeparator = "•",
   breadcrumb,
   headline,
