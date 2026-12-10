@@ -22,7 +22,10 @@ export const homeHero = {
   },
   description:
     "We design and develop custom software, high-performance websites, mobile apps and AI-powered digital solutions that accelerate business growth.",
-  primaryAction: { label: "Explore Our Work", href: "#our-work" },
+  primaryAction: {
+    label: "Explore Our Work",
+    href: "/our-work#portfolio-projects",
+  },
   secondaryAction: {
     label: "Discuss Your Project",
     href: "/contact#contact-form",
