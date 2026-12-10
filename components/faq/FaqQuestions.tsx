@@ -64,10 +64,10 @@ function FaqItem({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="group/q flex min-h-[72px] w-full items-center justify-between gap-5 rounded-[10px] py-4 pr-6 pl-5 text-left text-[18px] leading-[1.3] font-medium text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:pl-[30px] lg:min-h-[clamp(60px,3.75vw,72px)] lg:pr-[clamp(24px,1.927vw,37px)] lg:text-[clamp(18px,1.146vw,22px)]"
+          className="group/q flex min-h-[72px] w-full items-center justify-between gap-5 rounded-[10px] py-4 pr-6 pl-5 text-left text-[18px] leading-[1.3] font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:pl-[30px] lg:min-h-[clamp(60px,3.75vw,72px)] lg:pr-[clamp(24px,1.927vw,37px)] lg:text-[clamp(18px,1.146vw,22px)]"
         >
           {question}
-          <span className="text-black transition-colors duration-200 group-hover/q:text-brand">
+          <span className="text-ink transition-colors duration-200 group-hover/q:text-brand">
             <ToggleIcon open={open} />
           </span>
         </button>
@@ -133,7 +133,13 @@ function useFaqTimeline(
     const section = sectionRef.current;
     const body = section?.parentElement;
     const wrapper = body?.parentElement;
-    if (!list || !section || !body || !wrapper?.classList.contains("pin-wrapper")) return;
+    if (
+      !list ||
+      !section ||
+      !body ||
+      !wrapper?.classList.contains("pin-wrapper")
+    )
+      return;
     const fill = list.querySelector<HTMLElement>(".wf-rail__fill");
     const media = window.matchMedia(QUERY);
     const scrollTimeline = CSS.supports("animation-timeline: view()");
@@ -258,9 +264,18 @@ export function FaqQuestions() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section ref={sectionRef} id="faq-questions" aria-labelledby="faq-questions-heading" className="bg-[#f4f0e9]">
+    <section
+      ref={sectionRef}
+      id="faq-questions"
+      aria-labelledby="faq-questions-heading"
+      className="bg-[#f4f0e9]"
+    >
       <noscript>
-        <style>{"[data-faq-panel]{visibility:visible!important;grid-template-rows:1fr!important}[data-faq-panel] p{opacity:1!important;translate:none!important}"}</style>
+        <style>
+          {
+            "[data-faq-panel]{visibility:visible!important;grid-template-rows:1fr!important}[data-faq-panel] p{opacity:1!important;translate:none!important}"
+          }
+        </style>
       </noscript>
       {/* The reference has no visible heading; this names the section for assistive technology. */}
       <h2 id="faq-questions-heading" className="sr-only">
@@ -272,7 +287,9 @@ export function FaqQuestions() {
         className="mx-auto grid w-full max-w-[1560px] items-start gap-6 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[minmax(0,428fr)_minmax(0,1016fr)] lg:gap-[clamp(52px,3.958vw,76px)] lg:py-[clamp(56px,4.323vw,83px)] xl:px-5"
       >
         {/* Scroll effects on (scrollEffects.ts) only: from lg the card stays in view beside the scrolling questions (motion-safe, as other sticky parts): 110px from the top as in the reference, 96px below xl (shorter Navbar). */}
-        <div className={`wf-card ww-rise ${SCROLL_EFFECTS ? "lg:motion-safe:sticky lg:motion-safe:top-[96px] xl:motion-safe:top-[110px] " : ""}flex flex-col items-center rounded-xl bg-[#4b2524] px-6 pt-8 pb-8 text-center text-white md:px-10 lg:px-[clamp(24px,2.083vw,40px)] lg:pt-[clamp(28px,2.344vw,45px)] lg:pb-[clamp(28px,2.083vw,40px)]`}>
+        <div
+          className={`wf-card ww-rise ${SCROLL_EFFECTS ? "lg:motion-safe:sticky lg:motion-safe:top-[96px] xl:motion-safe:top-[110px] " : ""}flex flex-col items-center rounded-xl bg-[#4b2524] px-6 pt-8 pb-8 text-center text-white md:px-10 lg:px-[clamp(24px,2.083vw,40px)] lg:pt-[clamp(28px,2.344vw,45px)] lg:pb-[clamp(28px,2.083vw,40px)]`}
+        >
           <FaqQuestionMark className="w-[150px] lg:w-[clamp(130px,9.375vw,180px)]" />
           <p className="mt-4 text-[27px] leading-[1.25] font-semibold lg:mt-[clamp(9px,0.729vw,14px)] lg:text-[clamp(23px,1.615vw,31px)]">
             {card.title}
@@ -300,7 +317,9 @@ export function FaqQuestions() {
               {...item}
               order={1 + index * 0.5}
               open={openIndex === index}
-              onToggle={() => setOpenIndex((current) => (current === index ? null : index))}
+              onToggle={() =>
+                setOpenIndex((current) => (current === index ? null : index))
+              }
             />
           ))}
         </ul>

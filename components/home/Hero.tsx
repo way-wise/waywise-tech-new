@@ -70,7 +70,7 @@ export function Hero() {
       <div className="relative mx-auto grid w-full max-w-[1600px] flex-1 content-center gap-10 px-5 pt-29 pb-12 max-sm:gap-4 max-sm:pt-30.5 max-sm:pb-11 md:px-8 md:pt-31 md:pb-16 lg:grid-cols-[minmax(0,800fr)_minmax(0,760fr)] lg:items-center lg:gap-0 lg:pt-[calc(76px+clamp(40px,4.167vw,80px))] lg:pb-[clamp(56px,5.208vw,100px)] portrait:grid-cols-1 portrait:gap-8 portrait:pt-31 portrait:pb-14 xl:px-5 xl:pt-[calc(100px+clamp(40px,4.167vw,80px))]">
         <div className="min-w-0 max-sm:text-center lg:pr-6 portrait:pr-0">
           <p
-            className={`${textEnter} inline-flex items-center gap-1.5 rounded-full border border-black bg-white/10 px-3 py-1.25 max-sm:inline-block max-sm:rounded-[14px] text-[11px] leading-4.75 font-medium tracking-[0.078em] text-black uppercase max-sm:py-0.75 max-sm:text-[12px] max-sm:leading-4.5 max-sm:tracking-wider sm:pr-3.25 sm:pl-3.5 sm:text-[14px]`}
+            className={`${textEnter} inline-flex items-center gap-1.5 rounded-full border border-ink bg-white/10 px-3 py-1.25 max-sm:inline-block max-sm:rounded-[14px] text-[11px] leading-4.75 font-medium tracking-[0.078em] text-ink uppercase max-sm:py-0.75 max-sm:text-[12px] max-sm:leading-4.5 max-sm:tracking-wider sm:pr-3.25 sm:pl-3.5 sm:text-[14px]`}
           >
             {/* Hidden on phones (owner, 2026-11-30), where the label wraps to two lines. */}
             <span

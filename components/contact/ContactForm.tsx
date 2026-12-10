@@ -57,7 +57,7 @@ function Field({ field }: { field: ContactField }) {
     <div className={field.type === "textarea" ? "sm:col-span-2" : undefined}>
       <label
         htmlFor={id}
-        className="block text-[max(17px,calc(var(--u)*20))] leading-tight font-medium tracking-[-0.01em] text-black"
+        className="block text-[max(17px,calc(var(--u)*20))] leading-tight font-medium tracking-[-0.01em] text-ink"
       >
         {field.label}
         {field.required && (

@@ -15,7 +15,11 @@ type ProfileCardProps = {
   heightClassName?: string;
 };
 
-export function ProfileCard({ showThumbnail = true, size = "default", heightClassName = "h-12" }: ProfileCardProps) {
+export function ProfileCard({
+  showThumbnail = true,
+  size = "default",
+  heightClassName = "h-12",
+}: ProfileCardProps) {
   const small = size === "small";
   return (
     <Link
@@ -44,12 +48,19 @@ export function ProfileCard({ showThumbnail = true, size = "default", heightClas
         </span>
       )}
       <span className={`flex items-center ${small ? "gap-1.5" : "gap-1"}`}>
-        <span className={`relative shrink-0 ${small ? "size-[31px]" : "size-8"}`}>
-          <AssetImage src={assets.pdfIcon} alt="" sizes="32px" className="object-contain" />
+        <span
+          className={`relative shrink-0 ${small ? "size-[31px]" : "size-8"}`}
+        >
+          <AssetImage
+            src={assets.pdfIcon}
+            alt=""
+            sizes="32px"
+            className="object-contain"
+          />
         </span>
         <span className="flex flex-col">
           <span
-            className={`font-medium text-black ${small ? "text-[14px] leading-[17px]" : "text-[18px] leading-[21px]"}`}
+            className={`font-medium text-ink ${small ? "text-[14px] leading-[17px]" : "text-[18px] leading-[21px]"}`}
           >
             Our Profile
           </span>

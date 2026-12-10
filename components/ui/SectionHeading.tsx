@@ -6,7 +6,7 @@ const tones = {
   /** Our Work, Our Process, FAQ. */
   navy: "text-navy",
   /** Industries. */
-  black: "text-black",
+  black: "text-ink",
 };
 
 type SectionHeadingProps = ComponentProps<"h2"> & {
@@ -21,8 +21,10 @@ type SectionHeadingProps = ComponentProps<"h2"> & {
  * titles are excluded, so an `h1` (the 404 and /book page titles) keeps the earlier 26–48 / 34–52px.
  */
 const sizes = {
-  title: "text-[clamp(26px,7vw,36px)] lg:text-[clamp(32px,2.1875vw,42px)] leading-[1.154] tracking-[-0.015em]",
-  subtitle: "text-[clamp(18px,4.8vw,22px)] lg:text-[clamp(21px,1.458vw,28px)] leading-[1.3] tracking-[-0.008em]",
+  title:
+    "text-[clamp(26px,7vw,36px)] lg:text-[clamp(32px,2.1875vw,42px)] leading-[1.154] tracking-[-0.015em]",
+  subtitle:
+    "text-[clamp(18px,4.8vw,22px)] lg:text-[clamp(21px,1.458vw,28px)] leading-[1.3] tracking-[-0.008em]",
   page: "text-[clamp(26px,7.4vw,48px)] lg:text-[clamp(34px,2.71vw,52px)] leading-[1.154] tracking-[-0.015em]",
 };
 

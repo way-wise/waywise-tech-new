@@ -48,7 +48,7 @@ const layouts = {
     section:
       "overflow-hidden bg-[#d0d0c8] pt-12 pb-12 md:pt-16 md:pb-16 lg:pt-[59px] lg:pb-[60px]",
     heading:
-      "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-black lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
+      "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
     intro:
       "text-[18px] lg:text-[clamp(17px,1.146vw,22px)] leading-[1.45] text-ink max-[1599px]:text-pretty lg:pt-[5px]",
   },
@@ -56,7 +56,7 @@ const layouts = {
     section:
       "overflow-hidden bg-[#d0d0c8] pt-12 pb-12 md:pt-16 md:pb-16 lg:pt-[84px] lg:pb-[72.95px]",
     heading:
-      "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-black lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
+      "mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-ink lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]",
     intro:
       "text-[18px] lg:text-[clamp(17px,1.146vw,22px)] leading-[1.45] text-ink max-[1599px]:text-pretty lg:pt-[7px]",
   },

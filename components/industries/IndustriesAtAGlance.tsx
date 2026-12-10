@@ -44,7 +44,11 @@ const cardFade = (rgb: string) =>
  * Layout: header with View All Industries button + prev/next carousel controls, followed by a
  * 3 + 2 grid of industry cards that cycle on arrow click with an ease-in entrance.
  */
-export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolean }) {
+export function IndustriesAtAGlance({
+  showAction = true,
+}: {
+  showAction?: boolean;
+}) {
   const { eyebrow, heading, description, action } = industriesAtAGlanceSection;
   const [startIndex, setStartIndex] = useState(0);
   const [slideCount, setSlideCount] = useState(0);
@@ -66,10 +70,7 @@ export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolea
         <Container className="py-12 md:py-16 lg:py-20">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0">
             <div className="min-w-0">
-              <SectionEyebrow
-                size="title"
-                className="ww-rise"
-              >
+              <SectionEyebrow size="title" className="ww-rise">
                 {eyebrow}
               </SectionEyebrow>
               <SectionHeading
@@ -78,7 +79,9 @@ export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolea
                 size="subtitle"
                 className="mt-2 lg:mt-2.5"
               >
-                <MaskLine flow order={1}>{heading.first}</MaskLine>{" "}
+                <MaskLine flow order={1}>
+                  {heading.first}
+                </MaskLine>{" "}
                 <MaskLine flow order={2} className="text-brand">
                   {heading.accent}
                 </MaskLine>
@@ -99,7 +102,9 @@ export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolea
                     {action.label}
                   </ButtonLink>
                 )}
-                <div className={`flex items-center gap-3 ${showAction ? "" : "w-full justify-center"}`}>
+                <div
+                  className={`flex items-center gap-3 ${showAction ? "" : "w-full justify-center"}`}
+                >
                   <button
                     type="button"
                     aria-label="Previous industry"
@@ -167,7 +172,7 @@ export function IndustriesAtAGlance({ showAction = true }: { showAction?: boolea
                     />
 
                     <div className="relative px-6 pt-10 pb-6 text-white lg:px-7 lg:pb-7">
-                      <div className="w-23 rounded-md bg-white px-2.5 pt-2.5 pb-1.5 text-center text-black shadow-sm">
+                      <div className="w-23 rounded-md bg-white px-2.5 pt-2.5 pb-1.5 text-center text-ink shadow-sm">
                         <Image
                           src={industry.qr.src}
                           alt={industry.qr.alt}
