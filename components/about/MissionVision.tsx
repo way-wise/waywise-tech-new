@@ -73,25 +73,33 @@ export function MissionVision() {
           </div>
 
           <div className="grid gap-6 lg:gap-[calc(var(--u)*24)] xl:grid-rows-2">
-            {cards.map((card, index) => (
-              <article
-                key={card.title.accent}
-                aria-labelledby={`mission-vision-${card.title.accent.toLowerCase()}`}
-                style={revealOrder(index + 1)}
-                className="ww-rise flex flex-col justify-center rounded-[max(12px,calc(var(--u)*16))] bg-white px-6 py-8 md:px-8 lg:px-[calc(var(--u)*32)] lg:py-[calc(var(--u)*36)]"
-              >
-                <h3
-                  id={`mission-vision-${card.title.accent.toLowerCase()}`}
-                  className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-navy lg:text-[max(24px,calc(var(--u)*32))]"
+            {cards.map((card, index) => {
+              const cardId = `mission-vision-${(card.title.accent || card.title.first || String(index)).toLowerCase().replace(/\s+/g, "-")}`;
+              return (
+                <article
+                  key={cardId}
+                  aria-labelledby={cardId}
+                  style={revealOrder(index + 1)}
+                  className="ww-rise flex flex-col justify-center rounded-[max(12px,calc(var(--u)*16))] bg-white px-6 py-8 md:px-8 lg:px-[calc(var(--u)*32)] lg:py-[calc(var(--u)*36)]"
                 >
-                  {`${card.title.first} `}
-                  <span className="text-brand">{card.title.accent}</span>
-                </h3>
-                <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.6] text-ink-muted lg:mt-[calc(var(--u)*22)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.318]">
-                  {card.text}
-                </p>
-              </article>
-            ))}
+                  <h3
+                    id={cardId}
+                    className="text-[24px] leading-[1.2] font-semibold tracking-[-0.015em] text-navy lg:text-[max(24px,calc(var(--u)*32))]"
+                  >
+                    {card.title.first}
+                    {card.title.accent ? (
+                      <>
+                        {" "}
+                        <span className="text-brand">{card.title.accent}</span>
+                      </>
+                    ) : null}
+                  </h3>
+                  <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.6] text-ink-muted lg:mt-[calc(var(--u)*22)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.318]">
+                    {card.text}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </Reveal>

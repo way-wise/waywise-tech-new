@@ -1,11 +1,11 @@
 # Lenis and Layered Depth Pinned Transitions: Implementation Handoff
 
-| | |
-|---|---|
-| **Prepared** | 2026-11-11 |
-| **For** | The next Claude Code session (implementation starts 2026-11-12) |
-| **Project root** | `D:\Ashfaq\Next JS\waywise Tech\Tech\waywise tech` |
-| **Status** | Both requirements **approved and mandatory**. Nothing implemented yet. Documentation only so far |
+|                       |                                                                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Prepared**          | 2026-11-11                                                                                                                                                   |
+| **For**               | The next Claude Code session (implementation starts 2026-11-12)                                                                                              |
+| **Project root**      | `D:\Ashfaq\Next JS\waywise Tech\Tech\waywise tech`                                                                                                           |
+| **Status**            | Both requirements **approved and mandatory**. Nothing implemented yet. Documentation only so far                                                             |
 | **Related documents** | `AGENTS.md` (project-wide source of truth; read it first), `Reference-Website-Animation-Technical-Analysis.md` (the investigation behind the Lenis decision) |
 
 This document records every approved decision so implementation can start without asking the owner to repeat anything. Each section separates:
@@ -44,6 +44,7 @@ div.pin-wrapper  (data-hold when `hold` is set; inline --pin-hold, --pin-height,
 ```
 
 **How it works:**
+
 - **Sticky pin:** `.pin-body` is `position: sticky; top: min(0px, calc(100svh - var(--pin-height)))`. A section pins once its bottom reaches the screen bottom (or at its top if it's shorter than the screen).
 - **Page length unchanged:** `.pin-wrapper::after` is a spacer of `var(--pin-cover) + var(--pin-hold, 0px)`, cancelled by `margin-bottom: calc(-1 * var(--pin-cover))`.
 - **Cover distance:** `--pin-cover: min(100svh, var(--pin-height), var(--pin-limit, var(--pin-height)))`.
@@ -109,18 +110,19 @@ The reference site runs Lenis 1.1.20 with: `wrapper: window`, `content: <html>`,
 
 **Planned configuration for WayWise Tech:**
 
-| Option | Value | Reason |
-|---|---|---|
-| `smoothWheel` | `true` | Smooth mouse-wheel scrolling (the requirement) |
-| `syncTouch` | `false` | Keep native touch momentum on phones and tablets |
-| `lerp` | `0.1` | The reference value: each wheel step glides out over about 1s |
-| `autoRaf` | `true` | Use Lenis's own frame loop; no other animation library needed (the reference used `false` with an external loop) |
-| `anchors` | `false` | Leave `#hash` links to the browser and Next.js |
-| `wheelMultiplier` / `touchMultiplier` | `1` | Unchanged input distance |
-| Wrapper | default (window / document) | Lenis must move the **real** document scroll, so sticky, scroll timelines, `IntersectionObserver` and `window.scrollY` keep working |
-| Nested scroll | Lenis's nested-scroll handling and/or `data-lenis-prevent` (see 2.4) | Scrollable inner panels keep native scroll |
+| Option                                | Value                                                                | Reason                                                                                                                              |
+| ------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `smoothWheel`                         | `true`                                                               | Smooth mouse-wheel scrolling (the requirement)                                                                                      |
+| `syncTouch`                           | `false`                                                              | Keep native touch momentum on phones and tablets                                                                                    |
+| `lerp`                                | `0.1`                                                                | The reference value: each wheel step glides out over about 1s                                                                       |
+| `autoRaf`                             | `true`                                                               | Use Lenis's own frame loop; no other animation library needed (the reference used `false` with an external loop)                    |
+| `anchors`                             | `false`                                                              | Leave `#hash` links to the browser and Next.js                                                                                      |
+| `wheelMultiplier` / `touchMultiplier` | `1`                                                                  | Unchanged input distance                                                                                                            |
+| Wrapper                               | default (window / document)                                          | Lenis must move the **real** document scroll, so sticky, scroll timelines, `IntersectionObserver` and `window.scrollY` keep working |
+| Nested scroll                         | Lenis's nested-scroll handling and/or `data-lenis-prevent` (see 2.4) | Scrollable inner panels keep native scroll                                                                                          |
 
 **TO VERIFY at install time:**
+
 - **Version:** install the current stable `lenis` package, pinned to an exact version. Confirm its option names in that version (for example whether `allowNestedScroll` exists and what `autoRaf` and `anchors` default to).
 - **Recommended CSS:** confirm its path (`lenis/dist/lenis.css`) and contents.
 
@@ -133,16 +135,16 @@ The reference site runs Lenis 1.1.20 with: `wrapper: window`, `content: <html>`,
 
 ### 2.4 Behaviour rules
 
-| Topic | Plan |
-|---|---|
-| **Reduced motion** | Do not create Lenis when `prefers-reduced-motion: reduce` matches. Listen for media-query changes and create or destroy it accordingly. Native scrolling then applies, as today |
-| **Touch** | `syncTouch: false`: native touch scrolling everywhere |
-| **Keyboard, scrollbar drag, Ctrl+wheel zoom** | Left native (Lenis does not smooth them) |
-| **Nested scrolling** | Inner scroll areas must scroll natively. Known one: the mobile menu panel in `components/layout/SiteHeader.tsx` (around line 170, `max-h-[calc(100dvh-5rem)] … overflow-y-auto`). Try Lenis's built-in nested-scroll detection first. **Only if testing shows it fails**, add `data-lenis-prevent` to that panel (the only allowed `SiteHeader.tsx` change; see section 4) |
-| **Navbar dropdowns (desktop)** | Not scrollable; no change expected. Verify the wheel over an open dropdown scrolls the page normally |
-| **Anchor links** | `anchors: false`. `#hash` links keep native and Next.js behaviour. `scroll-pt-[110px]` on `<html>` keeps working |
-| **Route transitions** | Per `node_modules/next/dist/docs/01-app/03-api-reference/02-components/link.md`, `<Link>` keeps scroll position when the new page is in view, and otherwise scrolls natively to the top of the first Page element. A Lenis glide still in progress must not fight that: on pathname change, cancel it and re-sync, for example `lenis.scrollTo(window.scrollY, { immediate: true })` after Next has scrolled (one animation frame later), plus `lenis.resize()` if needed |
-| **Kept-mounted pages** | Page height changes when routes swap. Lenis `autoResize` (it observes content size) must pick this up. Verify |
+| Topic                                         | Plan                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Reduced motion**                            | Do not create Lenis when `prefers-reduced-motion: reduce` matches. Listen for media-query changes and create or destroy it accordingly. Native scrolling then applies, as today                                                                                                                                                                                                                                                                                           |
+| **Touch**                                     | `syncTouch: false`: native touch scrolling everywhere                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **Keyboard, scrollbar drag, Ctrl+wheel zoom** | Left native (Lenis does not smooth them)                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Nested scrolling**                          | Inner scroll areas must scroll natively. Known one: the mobile menu panel in `components/layout/SiteHeader.tsx` (around line 170, `max-h-[calc(100dvh-5rem)] … overflow-y-auto`). Try Lenis's built-in nested-scroll detection first. **Only if testing shows it fails**, add `data-lenis-prevent` to that panel (the only allowed `SiteHeader.tsx` change; see section 4)                                                                                                |
+| **Navbar dropdowns (desktop)**                | Not scrollable; no change expected. Verify the wheel over an open dropdown scrolls the page normally                                                                                                                                                                                                                                                                                                                                                                      |
+| **Anchor links**                              | `anchors: false`. `#hash` links keep native and Next.js behaviour. `scroll-pt-[110px]` on `<html>` keeps working                                                                                                                                                                                                                                                                                                                                                          |
+| **Route transitions**                         | Per `node_modules/next/dist/docs/01-app/03-api-reference/02-components/link.md`, `<Link>` keeps scroll position when the new page is in view, and otherwise scrolls natively to the top of the first Page element. A Lenis glide still in progress must not fight that: on pathname change, cancel it and re-sync, for example `lenis.scrollTo(window.scrollY, { immediate: true })` after Next has scrolled (one animation frame later), plus `lenis.resize()` if needed |
+| **Kept-mounted pages**                        | Page height changes when routes swap. Lenis `autoResize` (it observes content size) must pick this up. Verify                                                                                                                                                                                                                                                                                                                                                             |
 
 ### 2.5 Compatibility with pinned sections and scroll timelines
 
@@ -158,20 +160,21 @@ The reference site runs Lenis 1.1.20 with: `wrapper: window`, `content: <html>`,
 
 - The **previous section stays pinned**.
 - The **incoming section rises over it exactly as currently designed** (1:1 with scroll, unchanged).
-- While it is covered, the **outgoing section subtly scales down**, a **brand-navy tint** (`#0d1d44`) deepens over it, and **subtle rounded corners** give a layered-card impression.
+- While it is covered, the **outgoing section subtly scales down**, a **brand-navy tint** (`#231F20`) deepens over it, and **subtle rounded corners** give a layered-card impression.
 - The animation is **scroll-driven** and **reverses naturally**.
 - **Not used:** fade-to-zero, blur, full-section parallax or 3D tilt.
 - No awkward gaps, sudden jumps or layout shifts. Content stays readable, and approved section designs stay unchanged at rest.
 
 ### 3.2 APPROVED starting values (desktop)
 
-| Section type | Scale | Tint (navy overlay opacity at full cover) | Radius |
-|---|---|---|---|
-| **Hero + logos** | 1 → 0.97 | 22% | 16px |
-| **Standard light sections** | 1 → 0.985 | 16% | 12px |
-| **Dark CTA** (Final CTA) | 1 → 0.99 | 8% | 12px |
+| Section type                | Scale     | Tint (navy overlay opacity at full cover) | Radius |
+| --------------------------- | --------- | ----------------------------------------- | ------ |
+| **Hero + logos**            | 1 → 0.97  | 22%                                       | 16px   |
+| **Standard light sections** | 1 → 0.985 | 16%                                       | 12px   |
+| **Dark CTA** (Final CTA)    | 1 → 0.99  | 8%                                        | 12px   |
 
 **Which sections get which type:**
+
 - **Hero + logos:** the combined Hero + Client Logos unit, which is the first `PinnedSection` in `<main>` on every page that pins it.
 - **Dark CTA:** the shared Final CTA (`components/home/FinalCta.tsx`, frozen; style it only through the pin layers).
 - **Standard light:** every other pinned section.
@@ -180,14 +183,15 @@ The reference site runs Lenis 1.1.20 with: `wrapper: window`, `content: <html>`,
 
 ### 3.3 APPROVED responsive and reduced-motion behaviour
 
-| Context | Behaviour |
-|---|---|
-| **Desktop** | Full subtle effect (values above) |
-| **Tablet** | Reduced intensity |
-| **Mobile** | The natural overlap stays. **Scale and rounded corners disabled** |
+| Context            | Behaviour                                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| **Desktop**        | Full subtle effect (values above)                                                                        |
+| **Tablet**         | Reduced intensity                                                                                        |
+| **Mobile**         | The natural overlap stays. **Scale and rounded corners disabled**                                        |
 | **Reduced motion** | Lenis **and** the depth effects disabled. The existing natural-flow behaviour returns (pins already off) |
 
 **TO VERIFY / implementation details (not owner decisions):**
+
 - **Tablet amounts:** the research proposed about half the desktop scale change (Hero 1 → 0.985, Standard 1 → 0.9925, Dark CTA 1 → 0.995), keeping the radius and tint. Choose values, check them visually, and report them.
 - **Breakpoints:** the research proposed desktop ≥ 1024px, tablet 768–1023px, mobile < 768px.
 - **Tint on mobile:** the approved text only says to disable scale and radius. The research proposed keeping the tint on phones. Keep the tint, or a reduced tint, and state the choice in the report.
@@ -201,10 +205,11 @@ The reference site runs Lenis 1.1.20 with: `wrapper: window`, `content: <html>`,
   - **End:** the same plus `var(--pin-cover)`
 
   **TO VERIFY:** that view-timeline range offsets accept these `calc()` and `max()` expressions. Confirm the start and end positions numerically against the moment the next section starts and finishes covering.
+
 - **Outgoing section:** `transform: scale(...)` plus `border-radius` 0 → radius on the section inside `.pin-body`.
   - **Scale origin:** the centre of its visible part, `transform-origin: 50% calc(var(--pin-height) - min(var(--pin-height), 100svh) / 2)`.
   - **Keyframes:** single `transform` per keyframe (project rule).
-- **Tint:** an overlay on `.pin-body::after` (brand navy `#0d1d44`), animating `opacity` 0 → the tint value.
+- **Tint:** an overlay on `.pin-body::after` (brand navy `#231F20`), animating `opacity` 0 → the tint value.
 - **Stage:** a navy backdrop on `.pin-body::before` behind the section, fading in with the effect. It shows only at the edges revealed by the scale and rounded corners, so nothing changes at rest.
 - **Rest state must be pixel-identical:**
   - **Before the range:** no transform and no visible overlay. Use `animation-fill-mode` so that before the range there is no effect (for example `forwards`, not `both`).
@@ -253,30 +258,30 @@ The reference site runs Lenis 1.1.20 with: `wrapper: window`, `content: <html>`,
 
 ### 6.1 Risks and planned fixes
 
-| # | Risk | Planned fix / check |
-|---|---|---|
-| 1 | **FAQ view-timeline naming conflict.** A shared `view-timeline: --pin block` on every `.pin-wrapper` overrides the FAQ's `.pin-wrapper:has(> .pin-body > #faq-questions) { view-timeline: --wf-line block; }`, because it's the same element and property, which would break the FAQ fill | In Stage 2, switch the FAQ fill to the shared timeline name (`animation-timeline: --pin`) and remove its own `view-timeline` declaration. Ranges (`--wf-a`, `--wf-b`) stay the same. Re-run the FAQ timeline checks |
-| 2 | **Next.js route navigation** fighting a Lenis glide still in progress | Cancel and re-sync on pathname change (2.4). Test client-side navigation from mid-scroll on every route, back and forward, and kept-mounted pages |
-| 3 | **Hash links** | `anchors: false`. Native jumps; `scroll-pt-[110px]` still applies |
-| 4 | **Mobile nested scrolling** (mobile menu `overflow-y-auto`) | Lenis's nested-scroll handling, else `data-lenis-prevent` on the panel (the only allowed `SiteHeader.tsx` change). Test the wheel and trackpad over the open menu below 1280px |
-| 5 | **`<html>` is `h-full` (100%) while Lenis CSS sets `html.lenis { height: auto }`** | Verify on every route that page length, the sticky Navbar, `body min-h-full flex` and Footer placement are unchanged, and that there is no extra scroll or blank space |
-| 6 | **Capped pins (`limitCoverTo`)**: with a cap smaller than the section's visible height (mainly very tall screens such as 2560×1440), part of the outgoing section can stay visible after the cover phase while keeping its end state (scaled and tinted), then scroll away | Check every capped pin (About Hero/Story/Leadership, FAQ Hero, Contact Overview/map, Homepage Final CTA `"footer"`) at 1920 and the tallest widths. If it's visible, reduce or skip the effect for that wrapper, and report |
-| 7 | **Keyboard-focus pin release** | Disable depth animations while released (3.4). Tab through pinned sections and confirm no scaled or tinted section appears in normal flow |
-| 8 | **Horizontal carousels** (Industries `IndustryCarousel`, Service Details `ProjectCarousel`) | `gestureOrientation` vertical; horizontal swipe, trackpad and arrows stay native. Test arrows, touch swipe and a horizontal trackpad |
-| 9 | **Browser support** | Without `animation-timeline` (for example Firefox) the depth effect is absent and the plain overlap remains. Lenis still works. Not available in this environment: Safari and Firefox tests (report as untested) |
-| 10 | **Reduced motion** | No Lenis, no depth effects, pins off (existing). Verify with Chrome `--force-prefers-reduced-motion` |
-| 11 | **Transforms on outgoing sections** | No transform at rest. During cover only the outgoing section is scaled. Verify fixed and sticky children (FAQ sticky card, Navbar outside) behave |
-| 12 | **Kept-mounted pages (`cacheComponents`)** | Lenis resize after route swaps. `:first-child` selectors only apply inside the visible page's `<main>`; confirm hidden pages don't match unexpectedly |
+| #   | Risk                                                                                                                                                                                                                                                                                      | Planned fix / check                                                                                                                                                                                                         |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **FAQ view-timeline naming conflict.** A shared `view-timeline: --pin block` on every `.pin-wrapper` overrides the FAQ's `.pin-wrapper:has(> .pin-body > #faq-questions) { view-timeline: --wf-line block; }`, because it's the same element and property, which would break the FAQ fill | In Stage 2, switch the FAQ fill to the shared timeline name (`animation-timeline: --pin`) and remove its own `view-timeline` declaration. Ranges (`--wf-a`, `--wf-b`) stay the same. Re-run the FAQ timeline checks         |
+| 2   | **Next.js route navigation** fighting a Lenis glide still in progress                                                                                                                                                                                                                     | Cancel and re-sync on pathname change (2.4). Test client-side navigation from mid-scroll on every route, back and forward, and kept-mounted pages                                                                           |
+| 3   | **Hash links**                                                                                                                                                                                                                                                                            | `anchors: false`. Native jumps; `scroll-pt-[110px]` still applies                                                                                                                                                           |
+| 4   | **Mobile nested scrolling** (mobile menu `overflow-y-auto`)                                                                                                                                                                                                                               | Lenis's nested-scroll handling, else `data-lenis-prevent` on the panel (the only allowed `SiteHeader.tsx` change). Test the wheel and trackpad over the open menu below 1280px                                              |
+| 5   | **`<html>` is `h-full` (100%) while Lenis CSS sets `html.lenis { height: auto }`**                                                                                                                                                                                                        | Verify on every route that page length, the sticky Navbar, `body min-h-full flex` and Footer placement are unchanged, and that there is no extra scroll or blank space                                                      |
+| 6   | **Capped pins (`limitCoverTo`)**: with a cap smaller than the section's visible height (mainly very tall screens such as 2560×1440), part of the outgoing section can stay visible after the cover phase while keeping its end state (scaled and tinted), then scroll away                | Check every capped pin (About Hero/Story/Leadership, FAQ Hero, Contact Overview/map, Homepage Final CTA `"footer"`) at 1920 and the tallest widths. If it's visible, reduce or skip the effect for that wrapper, and report |
+| 7   | **Keyboard-focus pin release**                                                                                                                                                                                                                                                            | Disable depth animations while released (3.4). Tab through pinned sections and confirm no scaled or tinted section appears in normal flow                                                                                   |
+| 8   | **Horizontal carousels** (Industries `IndustryCarousel`, Service Details `ProjectCarousel`)                                                                                                                                                                                               | `gestureOrientation` vertical; horizontal swipe, trackpad and arrows stay native. Test arrows, touch swipe and a horizontal trackpad                                                                                        |
+| 9   | **Browser support**                                                                                                                                                                                                                                                                       | Without `animation-timeline` (for example Firefox) the depth effect is absent and the plain overlap remains. Lenis still works. Not available in this environment: Safari and Firefox tests (report as untested)            |
+| 10  | **Reduced motion**                                                                                                                                                                                                                                                                        | No Lenis, no depth effects, pins off (existing). Verify with Chrome `--force-prefers-reduced-motion`                                                                                                                        |
+| 11  | **Transforms on outgoing sections**                                                                                                                                                                                                                                                       | No transform at rest. During cover only the outgoing section is scaled. Verify fixed and sticky children (FAQ sticky card, Navbar outside) behave                                                                           |
+| 12  | **Kept-mounted pages (`cacheComponents`)**                                                                                                                                                                                                                                                | Lenis resize after route swaps. `:first-child` selectors only apply inside the visible page's `<main>`; confirm hidden pages don't match unexpectedly                                                                       |
 
 ### 6.2 Approved QA matrix
 
-| Dimension | Coverage |
-|---|---|
-| **Routes** | Every existing route: `/`, `/services`, all six `/services/<slug>` Details pages, `/industries`, `/our-work`, `/contact`, `/about`, `/faq`, `/insights` |
-| **Widths** | 1920, 1440, 1280, 1024, 768, 390 |
-| **Lenis (Stage 1)** | Real mouse-wheel scrolling (glide, no stutter); forward and reverse pinned hand-offs unchanged; client-side navigation between routes (mid-scroll, back/forward); `#hash` links; mobile menu scrolling; the FAQ timeline (line, points, hold, Footer hand-off); carousels; keyboard scrolling and focus; reduced motion (no Lenis) |
-| **Layered Depth (Stage 2)** | Forward and reverse pinned hand-offs on every route with the approved values; rest state pixel-identical before covering; FAQ timeline still correct after the timeline-name change; capped pins; held sections (effect only after the hold); keyboard-focus release; reduced motion (no effect) |
-| **Always** | No horizontal overflow, no blank gaps or end gaps, no layout shifts, no visual regressions in approved sections, no console errors |
+| Dimension                   | Coverage                                                                                                                                                                                                                                                                                                                           |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Routes**                  | Every existing route: `/`, `/services`, all six `/services/<slug>` Details pages, `/industries`, `/our-work`, `/contact`, `/about`, `/faq`, `/insights`                                                                                                                                                                            |
+| **Widths**                  | 1920, 1440, 1280, 1024, 768, 390                                                                                                                                                                                                                                                                                                   |
+| **Lenis (Stage 1)**         | Real mouse-wheel scrolling (glide, no stutter); forward and reverse pinned hand-offs unchanged; client-side navigation between routes (mid-scroll, back/forward); `#hash` links; mobile menu scrolling; the FAQ timeline (line, points, hold, Footer hand-off); carousels; keyboard scrolling and focus; reduced motion (no Lenis) |
+| **Layered Depth (Stage 2)** | Forward and reverse pinned hand-offs on every route with the approved values; rest state pixel-identical before covering; FAQ timeline still correct after the timeline-name change; capped pins; held sections (effect only after the hold); keyboard-focus release; reduced motion (no effect)                                   |
+| **Always**                  | No horizontal overflow, no blank gaps or end gaps, no layout shifts, no visual regressions in approved sections, no console errors                                                                                                                                                                                                 |
 
 ---
 

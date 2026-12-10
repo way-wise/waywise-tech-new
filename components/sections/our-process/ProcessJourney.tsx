@@ -281,9 +281,16 @@ export function ProcessPill() {
     <div
       data-op-pill
       aria-hidden="true"
-      className={SCROLL_EFFECTS ? "pointer-events-none sticky bottom-4 z-20 mx-auto mt-10 flex w-full max-w-[440px] items-center gap-4 rounded-full bg-white/95 py-3 pr-5 pl-4 shadow-[0_8px_24px_rgb(35_31_32/0.08),0_0_0_1px_rgb(35_31_32/0.05)] transition-opacity duration-500 xl:hidden motion-reduce:hidden group-data-[reveal=pending]/steps:opacity-0" : "hidden"}
+      className={
+        SCROLL_EFFECTS
+          ? "pointer-events-none sticky bottom-4 z-20 mx-auto mt-10 flex w-full max-w-[440px] items-center gap-4 rounded-full bg-white/95 py-3 pr-5 pl-4 shadow-[0_8px_24px_rgb(35_31_32/0.08),0_0_0_1px_rgb(35_31_32/0.05)] transition-opacity duration-500 xl:hidden motion-reduce:hidden group-data-[reveal=pending]/steps:opacity-0"
+          : "hidden"
+      }
     >
-      <span data-pill-label className="shrink-0 text-[14px] leading-5 font-medium whitespace-pre text-[#0d1d44] tabular-nums">
+      <span
+        data-pill-label
+        className="shrink-0 text-[14px] leading-5 font-medium whitespace-pre text-[#231F20] tabular-nums"
+      >
         {`01  ${ourProcess.steps[0].title}`}
       </span>
       <span className="relative h-4 min-w-0 flex-1">
@@ -297,7 +304,9 @@ export function ProcessPill() {
             key={step.title}
             data-pill-node
             data-state="todo"
-            style={{ left: `calc(6px + (100% - 12px) * ${index / (ourProcess.steps.length - 1)})` }}
+            style={{
+              left: `calc(6px + (100% - 12px) * ${index / (ourProcess.steps.length - 1)})`,
+            }}
             className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#24a872]/40 bg-white transition-[background-color,border-color,scale] duration-300 data-[state=active]:scale-125 data-[state=active]:border-[#24a872] data-[state=active]:bg-[#24a872] data-[state=done]:border-[#24a872] data-[state=done]:bg-[#24a872]"
           />
         ))}

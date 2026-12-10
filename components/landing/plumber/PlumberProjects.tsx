@@ -266,7 +266,7 @@ const PlumberProjects = () => {
               type="button"
               onClick={() => setVisibleCount((n) => n + PROJECTS_PER_PAGE)}
               style={chipTypography}
-              className="inline-flex items-center gap-3 rounded-[10px] bg-[#B6D500] px-[30px] py-4 whitespace-nowrap text-[#000000] transition-colors duration-200 hover:bg-[#a2bf00]"
+              className="inline-flex items-center gap-3 rounded-[10px] bg-[#B6D500] px-[30px] py-4 whitespace-nowrap text-[#231F20] transition-colors duration-200 hover:bg-[#a2bf00]"
             >
               View More Projects
               <ArrowRight className="size-4" aria-hidden="true" />

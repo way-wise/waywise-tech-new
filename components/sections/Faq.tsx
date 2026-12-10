@@ -30,8 +30,21 @@ function FaqItem({
           className="flex min-h-20 w-full items-center justify-between gap-4 rounded-lg py-4 pr-5 pl-5 text-left text-[18px] leading-[1.3] text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:pr-9 sm:pl-[30px] lg:text-[clamp(18px,1.146vw,22px)]"
         >
           {question}
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" className="shrink-0">
-            <rect x="0.67" y="8.67" width="18.67" height="2.67" rx="0.5" fill="currentColor" />
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <rect
+              x="0.67"
+              y="8.67"
+              width="18.67"
+              height="2.67"
+              rx="0.5"
+              fill="currentColor"
+            />
             {/* Collapsing this bar turns the plus into a minus. */}
             <rect
               x="8.67"
@@ -83,10 +96,14 @@ export function Faq({
     <section aria-labelledby="faq-heading" className="bg-[#eae2dd]">
       <noscript>
         <style>
-          {"[data-faq-answer]{visibility:visible!important;grid-template-rows:1fr!important}"}
+          {
+            "[data-faq-answer]{visibility:visible!important;grid-template-rows:1fr!important}"
+          }
         </style>
       </noscript>
-      <div className={`mx-auto w-full max-w-[1600px] px-5 py-12 md:px-8 md:py-16 xl:px-5 lg:pt-[clamp(48px,3.906vw,75px)] lg:pb-[clamp(48px,3.958vw,76px)]`}>
+      <div
+        className={`mx-auto w-full max-w-[1600px] px-5 py-12 md:px-8 md:py-16 xl:px-5 lg:pt-[clamp(48px,3.906vw,75px)] lg:pb-[clamp(48px,3.958vw,76px)]`}
+      >
         <Reveal className="grid gap-5 lg:grid-cols-[minmax(0,1002fr)_minmax(0,558fr)] lg:gap-0">
           <div>
             <p className="ww-rise flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]">
@@ -99,7 +116,7 @@ export function Faq({
             <h2
               id="faq-heading"
               style={revealOrder(1)}
-              className="ww-rise mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-[#0d1d44] lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
+              className="ww-rise mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-[#231F20] lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
               {content.heading.first}{" "}
               <span className="text-brand">{content.heading.accent}</span>
@@ -107,7 +124,7 @@ export function Faq({
           </div>
 
           <div style={revealOrder(3)} className="ww-rise">
-            <p className="text-[18px] leading-[1.45] tracking-[0.036em] text-[#0d1d44] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)] lg:leading-[1.5]">
+            <p className="text-[18px] leading-[1.45] tracking-[0.036em] text-[#231F20] max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)] lg:leading-[1.5]">
               {content.description}
             </p>
             {showAction && (
@@ -132,7 +149,9 @@ export function Faq({
               {...item}
               order={index * 0.3}
               open={openIndex === index}
-              onToggle={() => setOpenIndex((current) => (current === index ? null : index))}
+              onToggle={() =>
+                setOpenIndex((current) => (current === index ? null : index))
+              }
             />
           ))}
         </Reveal>
