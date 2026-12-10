@@ -17,7 +17,8 @@
     hex values and are not switched over without the owner's approval.
   */
   /* Headings and body text on navy-toned sections: Our Work, Final CTA, Our Process, FAQ. */
-  --color-navy: #0d1d44;
+  /* --color-navy: #0d1d44; */
+  --color-navy: #231f20;
   /* Names and labels next to navy text: Final CTA team and promises, Our Work details and client. */
   --color-navy-muted: #1b3447;
   /* Secondary body text next to navy text: card descriptions, roles, FAQ answers. */

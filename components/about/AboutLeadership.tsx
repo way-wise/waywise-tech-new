@@ -47,17 +47,11 @@ function PersonCard({
           loading={wide ? "eager" : undefined}
         />
       </div>
-      <div
-        className={
-          wide
-            ? "mt-5 lg:mt-[calc(var(--u)*16)]"
-            : "mt-5 md:mt-0"
-        }
-      >
+      <div className={wide ? "mt-5 lg:mt-[calc(var(--u)*16)]" : "mt-5 md:mt-0"}>
         <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-[calc(var(--u)*12)]">
           <h3
             id={`about-leader-${index + 1}`}
-            className="text-[32px] leading-[1.15] font-bold tracking-[0.01em] text-black lg:text-[max(22px,calc(var(--u)*30))]"
+            className="text-[32px] leading-[1.15] font-bold tracking-[0.01em] text-ink lg:text-[max(22px,calc(var(--u)*30))]"
           >
             {person.name}
           </h3>
@@ -66,7 +60,7 @@ function PersonCard({
             {person.badge.rest}
           </p>
         </div>
-        <p className="mt-5 max-w-[12em] border-l-[3px] border-brand pl-5 text-[20px] leading-[1.36] text-ink lg:mt-[calc(var(--u)*10)] lg:max-w-none lg:border-l-2 lg:pl-[calc(var(--u)*16)] lg:text-[max(14px,calc(var(--u)*18))] lg:leading-[1.3]">
+        <p className="mt-5 max-w-[12em] border-l-[3px] border-brand pl-5 text-[20px] leading-[1.36] text-ink lg:mt-[calc(var(--u)*10)] lg:max-w-none lg:border-l-2 lg:pl-[calc(var(--u)*16)] lg:text-[max(14px,calc(var(--u)*18))] lg:leading-[1.3] font-semibold">
           {person.quote}
         </p>
         {person.paragraphs.map((paragraph) => (

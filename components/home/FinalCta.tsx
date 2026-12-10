@@ -9,14 +9,20 @@ const { fields } = form;
 // Each team photo's tile colour, in the content's order.
 const teamTiles = ["bg-[#ffb8b0]", "bg-[#c6cfff]", "bg-[#ffeff2]"];
 
-const team = finalCta.team.map((person, index) => ({ ...person, tile: teamTiles[index] }));
+const team = finalCta.team.map((person, index) => ({
+  ...person,
+  tile: teamTiles[index],
+}));
 
 const fieldStyles =
-  "block w-full rounded-xl border border-[#b4bccd] bg-white px-4 text-[16px] text-[#0d1d44] transition-colors duration-200 placeholder:text-[#757575] focus:border-[#0d1d44] focus:outline-none";
+  "block w-full rounded-xl border border-[#b4bccd] bg-white px-4 text-[16px] text-[#231F20] transition-colors duration-200 placeholder:text-[#757575] focus:border-[#231F20] focus:outline-none";
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="final-cta-heading" className="relative overflow-hidden bg-[#f2e6d6]">
+    <section
+      aria-labelledby="final-cta-heading"
+      className="relative overflow-hidden bg-[#f2e6d6]"
+    >
       <AssetImage
         src={assets.ctaBackground}
         alt=""
@@ -28,12 +34,12 @@ export function FinalCta() {
         <div className="min-w-0 lg:pr-6">
           <h2
             id="final-cta-heading"
-            className="text-[clamp(26px,7vw,36px)] leading-[1.094] font-semibold text-[#0d1d44] lg:text-[clamp(32px,2.1875vw,42px)]"
+            className="text-[clamp(26px,7vw,36px)] leading-[1.094] font-semibold text-[#231F20] lg:text-[clamp(32px,2.1875vw,42px)]"
           >
             {`${heading.first} `}
             <span className="text-brand">{heading.second}</span>
           </h2>
-          <p className="mt-[19px] max-w-[29.5em] text-[18px] leading-[1.45] text-[#0d1d44] max-[1599px]:text-pretty lg:text-[clamp(17px,1.25vw,24px)] lg:leading-[1.333]">
+          <p className="mt-[19px] max-w-[29.5em] text-[18px] leading-[1.45] text-[#231F20] max-[1599px]:text-pretty lg:text-[clamp(17px,1.25vw,24px)] lg:leading-[1.333]">
             {description}
           </p>
 
@@ -51,7 +57,13 @@ export function FinalCta() {
                   aria-hidden="true"
                   className="shrink-0 text-[#067717]"
                 >
-                  <circle cx="10.5" cy="10.5" r="9.5" stroke="currentColor" strokeWidth="1.75" />
+                  <circle
+                    cx="10.5"
+                    cy="10.5"
+                    r="9.5"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                  />
                   <path
                     d="m6.5 10.8 2.8 2.8 5.2-5.6"
                     stroke="currentColor"
@@ -67,7 +79,10 @@ export function FinalCta() {
 
           <ul className="mt-6 grid max-w-[622px] grid-cols-3 gap-2 sm:gap-[17px] lg:mt-[38px]">
             {team.map((person) => (
-              <li key={person.name} className="rounded-lg bg-white p-2 sm:p-4 sm:pb-[15px]">
+              <li
+                key={person.name}
+                className="rounded-lg bg-white p-2 sm:p-4 sm:pb-[15px]"
+              >
                 <div
                   className={`relative aspect-[330/358] overflow-hidden rounded-lg ${person.tile}`}
                 >
@@ -91,12 +106,12 @@ export function FinalCta() {
 
         {/* Visual only: there is no form backend yet, so nothing typed here is sent anywhere. */}
         <form className="rounded-[20px] bg-white p-5 sm:p-10 sm:pt-[31px]">
-          <h3 className="text-center text-[24px] leading-[1.15] font-semibold text-[#0d1d44] sm:text-[32px] sm:leading-9 lg:text-[clamp(24px,1.667vw,32px)] lg:leading-[1.125]">
+          <h3 className="text-center text-[24px] leading-[1.15] font-semibold text-[#231F20] sm:text-[32px] sm:leading-9 lg:text-[clamp(24px,1.667vw,32px)] lg:leading-[1.125]">
             {form.heading[0]}
             <br />
             {form.heading[1]}
           </h3>
-          <p className="mt-[25px] text-center text-[15px] leading-6 text-[#0d1d44] sm:text-[17px]">
+          <p className="mt-[25px] text-center text-[15px] leading-6 text-[#231F20] sm:text-[17px]">
             {form.description}
           </p>
 

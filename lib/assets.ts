@@ -12,7 +12,7 @@ export const assets = {
   // Homepage Mission & Vision (2026-11-16 redesign): 1500x863 RGBA, shown whole at 750x431.5 at 1920;
   // its rounded corners are in the file (transparent). A man smiling at his desk in a wood-panelled
   // office with bookshelves, a portrait, an armchair and a flag. The supplied file name says "Industry Card".
-  missionVision: "/images/mission-vision/Industry%20Card.png",
+  missionVision: "/images/mission-vision/industry.png",
   // Services cards.
   serviceUiUx: "/images/services/ui-ux.png",
   serviceCustomSoftware: "/images/services/custom-software-dev.png",

@@ -46,7 +46,7 @@ const AttorneyBanner = () => {
     // (0 on top) around the black, rounded banner card. Edge-to-edge on mobile
     // (no gutter, square corners) so the artwork fills the full screen width there;
     // the gutter/rounding only appear from sm up.
-    <div className="bg-[#000000] px-0 pt-0 pb-0 sm:px-6 sm:pb-6 lg:px-10 lg:pb-10">
+    <div className="bg-[#231F20] px-0 pt-0 pb-0 sm:px-6 sm:pb-6 lg:px-10 lg:pb-10">
       {/* `aspect-[1840/600]` + `min-h-[380px]` set the card's STARTING size from lg up
           (whichever is taller), matching the Figma proportions. Deliberately no
           `overflow-hidden` here: if the copy ever needs more height than that starting
@@ -55,7 +55,7 @@ const AttorneyBanner = () => {
           what caused the breadcrumb to silently vanish above the box on some laptop
           widths.) Rounding + clipping is scoped to the image layer below instead, which
           always matches whatever height the section actually ends up at. */}
-      <section className="relative isolate rounded-none bg-[#000000] sm:rounded-3xl lg:aspect-[1840/600] lg:min-h-[380px]">
+      <section className="relative isolate rounded-none bg-[#231F20] sm:rounded-3xl lg:aspect-[1840/600] lg:min-h-[380px]">
         {/* Background artwork + darkening gradient, clipped to the card's rounded
             corners. This wrapper (not the section) owns `overflow-hidden`, so it always
             matches the section's actual current height — see note above. */}
@@ -64,7 +64,8 @@ const AttorneyBanner = () => {
               on mobile (the card is too narrow there for the right-anchored desktop
               crop to still show the subject), shifting to the right-anchored crop
               from md up. */}
-          <Image unoptimized
+          <Image
+            unoptimized
             src={bannerImage}
             alt=""
             fill
@@ -133,8 +134,7 @@ const AttorneyBanner = () => {
               className="text-[24px] leading-[30px] font-bold text-white sm:text-[36px] sm:leading-[42px] lg:text-[48px] lg:leading-[56px]"
               style={headlineTypography}
             >
-              Are You an Attorney or Affiliated with a Law Firm?{" "}
-              <br />
+              Are You an Attorney or Affiliated with a Law Firm? <br />
               <span className="text-[#007AFF]">
                 Explore Our Exclusive Legal Service Packages.
               </span>
@@ -151,7 +151,8 @@ const AttorneyBanner = () => {
                 this is replaced by the corner-pinned version below. */}
             <div className="flex justify-center lg:hidden">
               <div className="relative w-full max-w-[260px] overflow-hidden rounded-2xl border border-white shadow-lg">
-                <Image unoptimized
+                <Image
+                  unoptimized
                   src={videoThumbnail}
                   alt="Watch our work"
                   width={400}
@@ -187,7 +188,8 @@ const AttorneyBanner = () => {
             positioned as percentages of the card (same basis as the padding above)
             so it scales with the same ratio as the card grows. */}
         <div className="absolute right-6 bottom-6 hidden w-[280px] max-w-[400px] overflow-hidden rounded-2xl border border-white shadow-lg lg:right-[4.35%] lg:bottom-[5%] lg:block lg:w-[21.7%]">
-          <Image unoptimized
+          <Image
+            unoptimized
             src={videoThumbnail}
             alt="Watch our work"
             width={400}

@@ -163,7 +163,10 @@ export const servicesHero = {
   heading: { first: "Technology Built Around", accent: "Your Business Goals" },
   description:
     "Discover how our technology expertise and comprehensive digital solutions help transform your ideas, simplify operations, and accelerate business growth.",
-  primaryAction: { label: "Explore Our Work", href: "#services-our-work" },
+  primaryAction: {
+    label: "Explore Our Work",
+    href: "/our-work#portfolio-projects",
+  },
   secondaryAction: {
     label: "Discuss Your Project",
     href: "/contact#contact-form",

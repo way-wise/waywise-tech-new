@@ -14,7 +14,7 @@ function StepIcon({ children }: { children: ReactNode }) {
       viewBox="0 0 104 104"
       fill="none"
       aria-hidden="true"
-      className="absolute inset-0 size-full text-black duration-300 ease-out motion-safe:transition-[scale] motion-safe:group-hover/step:scale-[1.08] motion-safe:group-data-[state=active]/step:scale-[1.08] motion-safe:group-data-[state=done]/step:scale-[1.08]"
+      className="absolute inset-0 size-full text-ink duration-300 ease-out motion-safe:transition-[scale] motion-safe:group-hover/step:scale-[1.08] motion-safe:group-data-[state=active]/step:scale-[1.08] motion-safe:group-data-[state=done]/step:scale-[1.08]"
     >
       {children}
     </svg>
@@ -161,9 +161,7 @@ export function OurProcess({
       <div className="mx-auto w-full max-w-[1600px] px-5 py-12 md:px-8 md:py-16 lg:pt-12 lg:pb-12.25 xl:px-5">
         <Reveal className={l.header}>
           <div>
-            <p
-              className="ww-rise flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]"
-            >
+            <p className="ww-rise flex items-center gap-3 text-[clamp(26px,7vw,36px)] leading-[1.15] font-semibold tracking-[-0.015em] text-brand uppercase lg:text-[clamp(32px,2.1875vw,42px)]">
               <span
                 className="h-1 w-6 shrink-0 bg-brand sm:w-8"
                 aria-hidden="true"
@@ -174,7 +172,9 @@ export function OurProcess({
               id="our-process-heading"
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine flow order={1}>{content.heading.first}</MaskLine>{" "}
+              <MaskLine flow order={1}>
+                {content.heading.first}
+              </MaskLine>{" "}
               <MaskLine flow order={2} className="text-brand">
                 {content.heading.accent}
               </MaskLine>
@@ -212,11 +212,11 @@ export function OurProcess({
                 <div className="transition-opacity duration-500 ease-out group-data-[state=todo]/step:opacity-45">
                   <p
                     style={{ transitionDelay: `${index * 110 + 120}ms` }}
-                    className="mt-6 text-[28px] leading-10 font-medium text-black duration-500 ease-out group-data-[state=done]/step:text-[#24a872] group-data-[state=active]/step:text-[#24a872] motion-safe:group-data-[reveal=pending]/steps:opacity-0 motion-safe:group-data-[reveal=running]/steps:transition-opacity lg:text-[clamp(26px,1.667vw,32px)]"
+                    className="mt-6 text-[28px] leading-10 font-medium text-ink duration-500 ease-out group-data-[state=done]/step:text-[#24a872] group-data-[state=active]/step:text-[#24a872] motion-safe:group-data-[reveal=pending]/steps:opacity-0 motion-safe:group-data-[reveal=running]/steps:transition-opacity lg:text-[clamp(26px,1.667vw,32px)]"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </p>
-                  <h3 className="mt-1 text-[24px] leading-9 font-medium text-black lg:text-[clamp(20px,1.458vw,28px)]">
+                  <h3 className="mt-1 text-[24px] leading-9 font-medium text-ink lg:text-[clamp(20px,1.458vw,28px)]">
                     {step.title}
                   </h3>
                   <p className="mt-5.75 text-[17px] leading-[1.364] text-steel max-[1599px]:text-pretty lg:text-[clamp(16px,1.146vw,22px)]">

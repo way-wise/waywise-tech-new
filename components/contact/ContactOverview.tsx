@@ -4,14 +4,21 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { MaskLine } from "@/components/motion/MaskLine";
 import { Reveal } from "@/components/motion/Reveal";
 import { revealOrder } from "@/components/motion/revealOrder";
-import { contactOverview, type ContactOverviewIcon } from "@/lib/content/contact";
+import {
+  contactOverview,
+  type ContactOverviewIcon,
+} from "@/lib/content/contact";
 
 /**
  * The reference draws the same four icons as the Service Details "Why Choose Us" cards. That
  * section is frozen and keeps them private, so the paths are repeated here; keep the two in step.
  */
 function Icon({ name }: { name: ContactOverviewIcon }) {
-  const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 3 } as const;
+  const stroke = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 3,
+  } as const;
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" className="size-full">
       {name === "lightbulb" && (
@@ -21,7 +28,11 @@ function Icon({ name }: { name: ContactOverviewIcon }) {
             strokeLinejoin="round"
             d="M18.6 34c0-3-3.2-4.4-5.6-7.3a13.8 13.8 0 1 1 22 0c-2.4 2.9-5.6 4.3-5.6 7.3"
           />
-          <path fillRule="evenodd" fill="currentColor" d="M16.6 34h14.8v8.4a2.6 2.6 0 0 1-2.6 2.6h-9.6a2.6 2.6 0 0 1-2.6-2.6Zm3 6v1.2h8.8V40Z" />
+          <path
+            fillRule="evenodd"
+            fill="currentColor"
+            d="M16.6 34h14.8v8.4a2.6 2.6 0 0 1-2.6 2.6h-9.6a2.6 2.6 0 0 1-2.6-2.6Zm3 6v1.2h8.8V40Z"
+          />
           <rect x="22.2" y="25" width="3.6" height="10" fill="currentColor" />
         </>
       )}
@@ -59,7 +70,10 @@ function Icon({ name }: { name: ContactOverviewIcon }) {
 export function ContactOverview() {
   const { eyebrow, heading, description, image, channels } = contactOverview;
   return (
-    <section aria-labelledby="contact-overview-heading" className="bg-[#eee9e1]">
+    <section
+      aria-labelledby="contact-overview-heading"
+      className="bg-[#eee9e1]"
+    >
       <Container className="py-12 md:py-16 lg:py-[clamp(56px,5.938vw,114px)]">
         <Reveal
           each
@@ -73,7 +87,9 @@ export function ContactOverview() {
               id="contact-overview-heading"
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine flow order={1}>{heading.first} </MaskLine>
+              <MaskLine flow order={1}>
+                {heading.first}{" "}
+              </MaskLine>
               <MaskLine flow order={2} className="text-brand">
                 {heading.second}
               </MaskLine>
@@ -113,14 +129,14 @@ export function ContactOverview() {
             >
               <span
                 style={{ backgroundColor: channel.tone }}
-                className="grid size-16 shrink-0 place-items-center self-start rounded-full text-black sm:size-20 lg:size-[clamp(72px,5.417vw,104px)]"
+                className="grid size-16 shrink-0 place-items-center self-start rounded-full text-ink sm:size-20 lg:size-[clamp(72px,5.417vw,104px)]"
               >
                 <span className="block size-[46%]">
                   <Icon name={channel.icon} />
                 </span>
               </span>
               <div className="min-w-0">
-                <h3 className="text-[22px] leading-[1.15] font-medium text-black lg:text-[clamp(22px,1.458vw,28px)] lg:leading-[1.2]">
+                <h3 className="text-[22px] leading-[1.15] font-medium text-ink lg:text-[clamp(22px,1.458vw,28px)] lg:leading-[1.2]">
                   {channel.title}
                 </h3>
                 <p className="mt-3 text-[17px] leading-[1.4] tracking-[0.034em] text-steel lg:mt-[clamp(8px,0.781vw,15px)] lg:text-[clamp(16px,1.146vw,22px)] lg:leading-[1.3636]">

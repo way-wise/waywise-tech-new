@@ -141,14 +141,14 @@ export function WhyChooseUs({
             >
               <span
                 style={{ backgroundColor: reason.tone }}
-                className="grid size-16 shrink-0 place-items-center rounded-full text-black sm:size-20 lg:size-[clamp(72px,5.417vw,104px)]"
+                className="grid size-16 shrink-0 place-items-center rounded-full text-ink sm:size-20 lg:size-[clamp(72px,5.417vw,104px)]"
               >
                 <span className="block size-[46%]">
                   <Icon name={reason.icon} />
                 </span>
               </span>
               <div className="min-w-0">
-                <h3 className="text-[22px] leading-[1.15] font-medium text-black lg:mt-0.5 lg:text-[clamp(22px,1.458vw,28px)] lg:leading-tight">
+                <h3 className="text-[22px] leading-[1.15] font-medium text-ink lg:mt-0.5 lg:text-[clamp(22px,1.458vw,28px)] lg:leading-tight">
                   {reason.title[0]}
                   <br />
                   {reason.title[1]}

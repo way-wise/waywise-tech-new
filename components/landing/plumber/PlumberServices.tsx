@@ -110,7 +110,9 @@ const PlumberServices = () => {
           {/* Hard break reproduced from the Figma frame: the colour split falls mid-line
               on row one, so the rows cannot be left to wrap freely. */}
           <span className="block">
-            <span className="text-[#17120F]">Built for the Businesses That </span>
+            <span className="text-[#17120F]">
+              Built for the Businesses That{" "}
+            </span>
             <span className="text-[#B6D500]">Keep</span>
           </span>
           <span className="block text-[#B6D500]">Communities Running.</span>
@@ -133,7 +135,8 @@ const PlumberServices = () => {
             >
               {/* Intrinsic size is 424x400; the card stretches to its grid track and the
                   photo covers it, so all six stay the same height. */}
-              <Image unoptimized
+              <Image
+                unoptimized
                 src={image}
                 alt={alt}
                 className="aspect-[424/400] w-full object-cover"
@@ -143,14 +146,14 @@ const PlumberServices = () => {
               {/* Wash: black at rest, accent on hover. Both run bottom-up. */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#000000] to-[#00000000] transition-opacity duration-300 group-hover:opacity-0"
+                className="absolute inset-0 bg-linear-to-t from-[#231F20] to-[#231F2000] transition-opacity duration-300 group-hover:opacity-0"
               />
               <div
                 aria-hidden="true"
-                className="absolute top-45 inset-0 bg-gradient-to-t from-[#B6D500] to-[#B6D50000] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                className="absolute top-45 inset-0 bg-linear-to-t from-[#B6D500] to-[#B6D50000] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
 
-              <div className="absolute inset-x-0 bottom-0 p-[30px]">
+              <div className="absolute inset-x-0 bottom-0 p-7.5">
                 {/* Labels invert to dark ink on the lime wash, which the resting
                     colours would be unreadable against. */}
                 <p

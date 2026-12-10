@@ -14,7 +14,11 @@ import {
   type Ref,
 } from "react";
 import { AssetImage } from "@/components/ui/AssetImage";
-import { navBrandCard, type NavItem, type NavMenu } from "@/lib/content/navigation";
+import {
+  navBrandCard,
+  type NavItem,
+  type NavMenu,
+} from "@/lib/content/navigation";
 
 /** Delay before a hover-opened dropdown closes, so the pointer can cross small gaps. */
 const CLOSE_DELAY = 140;
@@ -131,7 +135,8 @@ export function DesktopNav({
       let slide = 0;
       for (let node: Element | null = bar; node; node = node.parentElement) {
         const translate = getComputedStyle(node).translate;
-        if (translate && translate !== "none") slide += parseFloat(translate.split(" ")[1] ?? "0") || 0;
+        if (translate && translate !== "none")
+          slide += parseFloat(translate.split(" ")[1] ?? "0") || 0;
       }
       el.style.setProperty("--dim-top", `${edge - slide}px`);
       el.dataset.measured = "";
@@ -155,7 +160,9 @@ export function DesktopNav({
       onOpenMenuChange(null);
       if (hadFocus) {
         nav.current
-          ?.querySelector<HTMLElement>(`[data-menu-trigger="${CSS.escape(openMenu)}"]`)
+          ?.querySelector<HTMLElement>(
+            `[data-menu-trigger="${CSS.escape(openMenu)}"]`,
+          )
           ?.focus();
       }
     };
@@ -188,7 +195,11 @@ export function DesktopNav({
   };
 
   return (
-    <nav ref={nav} aria-label="Primary" className="group/nav relative -top-px hidden xl:block">
+    <nav
+      ref={nav}
+      aria-label="Primary"
+      className="group/nav relative -top-px hidden xl:block"
+    >
       {/*
         While a menu is open, the whole screen is dimmed slightly (owner, 2026-11-29: from the top,
         so the strips beside the floating card are dimmed too). The card (z-6) and its contents and
@@ -215,7 +226,10 @@ export function DesktopNav({
             />
           ) : (
             <li key={item.label}>
-              <Link href={item.href} className={`${itemClass} ${focusClass} text-black`}>
+              <Link
+                href={item.href}
+                className={`${itemClass} ${focusClass} text-ink`}
+              >
                 {item.label}
                 {item.chevron && <Chevron />}
               </Link>
@@ -251,13 +265,14 @@ function DesktopMenuItem({
   // A mouse click on a trigger the pointer has just opened keeps it open instead of toggling it shut.
   const openedByHover = useRef(false);
 
-  const panelLinks = () => Array.from(panel.current?.querySelectorAll<HTMLElement>("a") ?? []);
+  const panelLinks = () =>
+    Array.from(panel.current?.querySelectorAll<HTMLElement>("a") ?? []);
 
   const focusLink = (index: number) => {
     // The panel becomes visible on this render, so focus on the next frame.
     requestAnimationFrame(() => {
       const links = panelLinks();
-      links[(index + links.length) % links.length]?.focus();  
+      links[(index + links.length) % links.length]?.focus();
     });
   };
 
@@ -298,7 +313,11 @@ function DesktopMenuItem({
   };
 
   const onBlur = (event: FocusEvent<HTMLLIElement>) => {
-    if (isOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) close();
+    if (
+      isOpen &&
+      !event.currentTarget.contains(event.relatedTarget as Node | null)
+    )
+      close();
   };
 
   const onNavigate = () => {
@@ -322,10 +341,16 @@ function DesktopMenuItem({
   }`;
 
   return (
-    <li onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave} onBlur={onBlur}>
+    <li
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onBlur={onBlur}
+    >
       {item.href !== "#" ? (
         // An item with its own page: the label is the link and the chevron opens the dropdown.
-        <div className={`${itemClass} ${bridge} ${isOpen ? "text-brand" : "text-black"}`}>
+        <div
+          className={`${itemClass} ${bridge} ${isOpen ? "text-brand" : "text-ink"}`}
+        >
           <Link
             href={item.href}
             onClick={onNavigate}
@@ -344,7 +369,7 @@ function DesktopMenuItem({
       ) : (
         <button
           {...triggerProps}
-          className={`${itemClass} ${focusClass} ${bridge} cursor-pointer ${isOpen ? "text-brand" : "text-black"}`}
+          className={`${itemClass} ${focusClass} ${bridge} cursor-pointer ${isOpen ? "text-brand" : "text-ink"}`}
         >
           {item.label}
           <Chevron open={isOpen} />
@@ -386,7 +411,15 @@ type DropdownSheetProps = {
  * three links or fewer sit side by side on one row (Company), four or five run down two columns
  * (Industries), six on three columns of two rows.
  */
-function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown }: DropdownSheetProps) {
+function DropdownSheet({
+  ref,
+  id,
+  menu,
+  isOpen,
+  switching,
+  onNavigate,
+  onKeyDown,
+}: DropdownSheetProps) {
   const pathname = usePathname();
   const rich = menu.links.some((link) => link.description);
   const extra = menu.extra ?? [];
@@ -398,23 +431,37 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
   // equally spaced; a two-column list would run them down one column beside an empty one.
   const singleRow = !rich && menu.links.length <= 3;
   // Four to eight links run down two columns (Industries, Our Work), filled top to bottom.
-  const columns = rich ? 3 : singleRow ? menu.links.length : menu.links.length <= 8 ? 2 : 3;
+  const columns = rich
+    ? 3
+    : singleRow
+      ? menu.links.length
+      : menu.links.length <= 8
+        ? 2
+        : 3;
   const rows = Math.ceil(menu.links.length / columns);
   // Fixed classes (no inline style), so the server and client render the same markup.
-  const rowClass = ({ 2: "grid-rows-2", 3: "grid-rows-3", 4: "grid-rows-4" } as Record<number, string>)[rows] ?? "";
+  const rowClass =
+    (
+      { 2: "grid-rows-2", 3: "grid-rows-3", 4: "grid-rows-4" } as Record<
+        number,
+        string
+      >
+    )[rows] ?? "";
   const list = rich
     ? "grid-cols-3"
     : singleRow
       ? "grid-flow-col auto-cols-max self-center"
       : columns === 2
-      ? // 330px from 1920 fits the longest label ("Home Technicians & Repair Vendors") on one line.
-        `grid-flow-col grid-cols-[repeat(2,clamp(290px,17.2vw,330px))] ${menu.links.length > 2 ? rowClass : ""}`
-      : "grid-cols-[repeat(3,minmax(152px,max-content))]";
+        ? // 330px from 1920 fits the longest label ("Home Technicians & Repair Vendors") on one line.
+          `grid-flow-col grid-cols-[repeat(2,clamp(290px,17.2vw,330px))] ${menu.links.length > 2 ? rowClass : ""}`
+        : "grid-cols-[repeat(3,minmax(152px,max-content))]";
   // The brand card is as tall as its own text. Beside a list taller than the card (Services,
   // Industries) it starts with the first row of links; beside a short list (Company) it runs from
   // the label, and a single row of links is centred in the space beside it.
   const tallList = rich || Math.ceil(menu.links.length / columns) >= 3;
-  const cardPlace = tallList ? "row-start-2 mt-4 self-start" : "row-span-2 row-start-1 self-start";
+  const cardPlace = tallList
+    ? "row-start-2 mt-4 self-start"
+    : "row-span-2 row-start-1 self-start";
 
   // Opening fades the sheet in as it settles 8px; switching between menus swaps it in place.
   // Reduced motion shows and hides it at once.
@@ -469,9 +516,13 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
                   // Label + position: a menu may repeat a label (Our Work).
                   key={`${link.label}-${index}`}
                   // Links rise in one after another as the sheet opens.
-                  style={{ transitionDelay: isOpen ? `${80 + index * 30}ms` : "0ms" }}
+                  style={{
+                    transitionDelay: isOpen ? `${80 + index * 30}ms` : "0ms",
+                  }}
                   className={`transition-[opacity,translate] duration-500 motion-reduce:transition-none ${settle} ${
-                    isOpen ? "translate-y-0 opacity-100" : "opacity-0 motion-safe:translate-y-2"
+                    isOpen
+                      ? "translate-y-0 opacity-100"
+                      : "opacity-0 motion-safe:translate-y-2"
                   }`}
                 >
                   <Link
@@ -515,8 +566,12 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
               with its title and one white row per person (round photo, name, "View Portfolio", an
               arrow), each a link. Placed like the brand card (see cardPlace).
             */
-            <div className={`col-start-2 flex flex-col gap-3 rounded-2xl bg-navy p-4 text-white ${cardPlace}`}>
-              <p className="px-1 pt-1 text-[clamp(20px,1.15vw,22px)] leading-7 font-semibold">{menu.people.title}</p>
+            <div
+              className={`col-start-2 flex flex-col gap-3 rounded-2xl bg-navy p-4 text-white ${cardPlace}`}
+            >
+              <p className="px-1 pt-1 text-[clamp(20px,1.15vw,22px)] leading-7 font-semibold">
+                {menu.people.title}
+              </p>
               <ul className="flex flex-col gap-3">
                 {menu.people.people.map((person) => (
                   <li key={person.name}>
@@ -524,17 +579,26 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
                       href={person.href}
                       onClick={onNavigate}
                       // External portfolio sites open in a new tab, like the Footer's social links.
-                      {...(person.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      {...(person.href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                       className="group/person flex items-center gap-3.5 rounded-xl bg-white py-2.5 pr-4 pl-3 text-ink outline-none transition-colors duration-200 hover:bg-[#fbf3f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-sand">
-                        <AssetImage src={person.image.src} alt={person.image.alt} sizes="48px" className="object-cover object-top" />
+                        <AssetImage
+                          src={person.image.src}
+                          alt={person.image.alt}
+                          sizes="48px"
+                          className="object-cover object-top"
+                        />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[18px] leading-6 font-semibold transition-colors duration-200 group-hover/person:text-brand">
                           {person.name}
                         </span>
-                        <span className="block text-[15px] leading-5 text-ink-muted">{person.label}</span>
+                        <span className="block text-[15px] leading-5 text-ink-muted">
+                          {person.label}
+                        </span>
                       </span>
                       <svg
                         viewBox="0 0 16 16"
@@ -555,22 +619,24 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
             </div>
           ) : (
             <>
-            {/*
+              {/*
               The brand card: the Footer's own introduction; two CSS glows echo the Footer's light
               beams. Placed per menu (see cardPlace).
             */}
-            <div
-              className={`relative isolate col-start-2 flex flex-col gap-3 overflow-hidden rounded-2xl bg-navy px-6 py-[22px] text-white ${cardPlace}`}
-            >
-              <span
-                aria-hidden="true"
-                className="absolute -inset-[40%] -z-10 bg-[radial-gradient(40%_35%_at_85%_15%,rgb(64_196_255/0.22),transparent_70%),radial-gradient(45%_40%_at_10%_100%,rgb(255_184_77/0.14),transparent_70%)]"
-              />
-              <p className="text-[15px] leading-[1.5] text-white/86">{navBrandCard.intro}</p>
-              <p className="text-[12px] leading-4 tracking-[0.16em] text-white/50 uppercase">
-                {navBrandCard.regions}
-              </p>
-            </div>
+              <div
+                className={`relative isolate col-start-2 flex flex-col gap-3 overflow-hidden rounded-2xl bg-navy px-6 py-[22px] text-white ${cardPlace}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -inset-[40%] -z-10 bg-[radial-gradient(40%_35%_at_85%_15%,rgb(64_196_255/0.22),transparent_70%),radial-gradient(45%_40%_at_10%_100%,rgb(255_184_77/0.14),transparent_70%)]"
+                />
+                <p className="text-[15px] leading-[1.5] text-white/86">
+                  {navBrandCard.intro}
+                </p>
+                <p className="text-[12px] leading-4 tracking-[0.16em] text-white/50 uppercase">
+                  {navBrandCard.regions}
+                </p>
+              </div>
             </>
           )}
         </div>
@@ -610,13 +676,19 @@ function DropdownSheet({ ref, id, menu, isOpen, switching, onNavigate, onKeyDown
 }
 
 const mobileRowClass =
-  "flex min-h-11 items-center justify-between text-[18px] text-black transition-colors duration-200 hover:text-brand";
+  "flex min-h-11 items-center justify-between text-[18px] text-ink transition-colors duration-200 hover:text-brand";
 
 /**
  * One item in the mobile menu. Items with a dropdown expand in place (an accordion): the label
  * still links to its page where it has one, and the chevron button expands the list.
  */
-export function MobileNavItem({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
+export function MobileNavItem({
+  item,
+  onNavigate,
+}: {
+  item: NavItem;
+  onNavigate: () => void;
+}) {
   const [expanded, setExpanded] = useState(false);
   const listId = useId();
 
@@ -641,7 +713,7 @@ export function MobileNavItem({ item, onNavigate }: { item: NavItem; onNavigate:
   return (
     <li>
       {item.href !== "#" ? (
-        <div className="flex min-h-11 items-center justify-between text-[18px] text-black">
+        <div className="flex min-h-11 items-center justify-between text-[18px] text-ink">
           <Link
             href={item.href}
             onClick={onNavigate}
@@ -679,17 +751,19 @@ export function MobileNavItem({ item, onNavigate }: { item: NavItem; onNavigate:
           <div className="mt-1 mb-3 rounded-2xl border border-ink/[0.07] bg-[linear-gradient(160deg,#f8f3ee,#fdf3f2)] p-1.5">
             <ul>
               {/* Main links then extras: the Footer column's full list, in its order. */}
-              {[...item.menu.links, ...(item.menu.extra ?? [])].map((link, index) => (
-                <li key={`${link.label}-${index}`}>
-                  <Link
-                    href={link.href}
-                    onClick={onNavigate}
-                    className="flex min-h-11 items-center rounded-xl px-3.5 text-[16px] text-ink transition-colors duration-200 hover:bg-white hover:text-brand"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {[...item.menu.links, ...(item.menu.extra ?? [])].map(
+                (link, index) => (
+                  <li key={`${link.label}-${index}`}>
+                    <Link
+                      href={link.href}
+                      onClick={onNavigate}
+                      className="flex min-h-11 items-center rounded-xl px-3.5 text-[16px] text-ink transition-colors duration-200 hover:bg-white hover:text-brand"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
             <Link
               href={item.menu.action.href}

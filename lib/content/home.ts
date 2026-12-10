@@ -22,7 +22,10 @@ export const homeHero = {
   },
   description:
     "We design and develop custom software, high-performance websites, mobile apps and AI-powered digital solutions that accelerate business growth.",
-  primaryAction: { label: "Explore Our Work", href: "#our-work" },
+  primaryAction: {
+    label: "Explore Our Work",
+    href: "/our-work#portfolio-projects",
+  },
   secondaryAction: {
     label: "Discuss Your Project",
     href: "/contact#contact-form",
@@ -351,11 +354,11 @@ export const homeMissionVision = {
   /** Each title is navy `first` and red `accent`. */
   cards: [
     {
-      title: { first: "Our", accent: "Mission" },
+      title: { first: "Mission", accent: "" },
       text: "Our mission is to help businesses progress through technology. By understanding each client's goals and challenges, we create digital solutions with custom software, web and mobile apps, AI, and automation. Through thoughtful engineering, clear communication, and lasting partnerships, we simplify work, improve productivity, and deliver real value for long-term growth.",
     },
     {
-      title: { first: "Our", accent: "Vision" },
+      title: { first: "Vision", accent: "" },
       text: "Our vision is to become a trusted technology partner for businesses ready to innovate, adapt and grow. By combining business insight, engineering excellence, and emerging technologies, we create lasting digital solutions. Through responsible innovation and global collaboration, we help organizations work smarter, serve customers better, and build a connected, sustainable future.",
     },
   ],
@@ -417,11 +420,11 @@ export const homeFooter = {
     {
       title: "Industries",
       links: [
-        { label: "Law Firms & Legal", href: "/attorney" },
-        { label: "Healthcare", href: "/doctor" },
-        { label: "Retail & E-Commerce", href: "/ecommerce" },
-        { label: "Restaurants & Hospitality", href: "/restaurant" },
-        { label: "Home Technicians & Repair Vendors", href: "/plumber" },
+        { label: "Law Firms & Legal", href: "/law-firms-and-legal" },
+        { label: "Healthcare", href: "/healthcare" },
+        { label: "Retail & E-Commerce", href: "/retail-and-ecommerce" },
+        { label: "Restaurants & Hospitality", href: "/restaurants-and-hospitality" },
+        { label: "Home Technicians & Repair Vendors", href: "/home-technicians-and-repair-vendors" },
       ],
       action: { label: "View All Industries", href: "/industries" },
     },

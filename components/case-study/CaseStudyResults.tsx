@@ -15,7 +15,8 @@ import "./case-study-results.css";
   Every size is the design's 1920 value times --u, as in the other Case Study sections: 1px at 1920,
   scaling with the width from xl down to 1280, and fixed below. Fonts keep minimums.
 */
-const unit = "[--u:0.8px] md:[--u:0.9px] xl:[--u:clamp(0.6667px,0.05208vw,1px)]";
+const unit =
+  "[--u:0.8px] md:[--u:0.9px] xl:[--u:clamp(0.6667px,0.05208vw,1px)]";
 
 // Each result's type (48px semibold navy at 1920, raised 3px as drawn), rolled or not.
 const valueType =
@@ -53,7 +54,9 @@ export function CaseStudyResults() {
               id="case-study-results-heading"
               className="mt-2 text-[clamp(18px,4.8vw,22px)] leading-[1.3] font-semibold tracking-[-0.008em] text-navy lg:mt-2.5 lg:text-[clamp(21px,1.458vw,28px)]"
             >
-              <MaskLine flow order={1}>{heading.first} </MaskLine>
+              <MaskLine flow order={1}>
+                {heading.first}{" "}
+              </MaskLine>
               <MaskLine flow order={2} className="text-brand">
                 {heading.second}
               </MaskLine>
@@ -74,7 +77,9 @@ export function CaseStudyResults() {
           {results.map((result, index) => (
             <article
               key={result.label}
-              style={{ ...revealOrder(index), "--csr-i": index } as CSSProperties}
+              style={
+                { ...revealOrder(index), "--csr-i": index } as CSSProperties
+              }
               // overflow-clip: RollingNumber's hidden digit strips would otherwise count towards the
               // page's scrollable height (blank scrolling at the end, as found on About Us). Nothing
               // visible extends past the card.
@@ -88,12 +93,15 @@ export function CaseStudyResults() {
               <div className="min-w-0 flex-1">
                 {/\d/.test(result.value) ? (
                   // Digits roll (shared RollingNumber, unchanged); ".", "x" and "%" stay still.
-                  <RollingNumber value={result.value} className={`block ${valueType}`} />
+                  <RollingNumber
+                    value={result.value}
+                    className={`block ${valueType}`}
+                  />
                 ) : (
                   // A word ("High"): a small fade-up on the same timing (case-study-results.css).
                   <p className={`csr-fade ${valueType}`}>{result.value}</p>
                 )}
-                <h3 className="mt-[calc(var(--u)*4)] text-[max(20px,calc(var(--u)*32))] leading-[1.25] text-black">
+                <h3 className="mt-[calc(var(--u)*4)] text-[max(20px,calc(var(--u)*32))] leading-[1.25] text-ink">
                   {result.label}
                 </h3>
                 <p className="mt-[calc(var(--u)*11)] border-t border-[#ede8e0] pt-[max(12px,calc(var(--u)*11))] text-[max(16px,calc(var(--u)*22))] leading-[1.4] text-ink-muted">

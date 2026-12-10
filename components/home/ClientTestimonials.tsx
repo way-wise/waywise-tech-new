@@ -90,7 +90,7 @@ function StarRating({ rating }: { rating: number }) {
           key={index}
           viewBox="0 0 24 24"
           aria-hidden="true"
-          className={`size-4.5 ${index < rating ? "text-brand" : "text-black/15"}`}
+          className={`size-4.5 ${index < rating ? "text-brand" : "text-ink/15"}`}
           fill="currentColor"
         >
           <path d={STAR_PATH} />
@@ -228,10 +228,7 @@ export function ClientTestimonials() {
       <Reveal each>
         <Container className="py-16 md:py-20 lg:py-24">
           <div className="ww-rise text-center">
-            <SectionEyebrow
-              size="title"
-              className="justify-center"
-            >
+            <SectionEyebrow size="title" className="justify-center">
               {eyebrow}
             </SectionEyebrow>
             <SectionHeading

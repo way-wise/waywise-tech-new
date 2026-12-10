@@ -262,7 +262,7 @@ function PhaseCard({
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(open ? null : index)}
                     title={feature.title}
-                    className={`flex w-full items-center justify-between gap-3 py-2 text-left text-[16px] leading-none text-black transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.hover} xl:text-[clamp(14px,0.833vw,16px)]`}
+                    className={`flex w-full items-center justify-between gap-3 py-2 text-left text-[16px] leading-none text-ink transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.hover} xl:text-[clamp(14px,0.833vw,16px)]`}
                   >
                     <span className="-my-[0.125em] min-w-0 truncate leading-[1.25]">
                       {feature.title}
@@ -333,7 +333,7 @@ function ImageCard({ industry }: { industry: IndustryShowcaseItem }) {
           as in the design). Unoptimized: a tiny PNG gains nothing from resizing, and resampling
           would blur the modules.
         */}
-        <div className="w-[100px] rounded-md bg-white px-[11px] pt-[11px] pb-[7px] text-center text-black xl:w-[clamp(80px,5.208vw,100px)] xl:px-[clamp(9px,0.573vw,11px)] xl:pt-[clamp(9px,0.573vw,11px)] xl:pb-[clamp(6px,0.365vw,7px)]">
+        <div className="w-[100px] rounded-md bg-white px-[11px] pt-[11px] pb-[7px] text-center text-ink xl:w-[clamp(80px,5.208vw,100px)] xl:px-[clamp(9px,0.573vw,11px)] xl:pt-[clamp(9px,0.573vw,11px)] xl:pb-[clamp(6px,0.365vw,7px)]">
           <Image
             src={industry.qr.src}
             alt={industry.qr.alt}
@@ -635,8 +635,7 @@ export function IndustryShowcase({
             {eyebrow}
           </p>
           <h2 id="industries-heading" className={headingClassName}>
-            {heading.first}{" "}
-            <span className="text-brand">{heading.accent}</span>
+            {heading.first} <span className="text-brand">{heading.accent}</span>
           </h2>
         </div>
         <div>
