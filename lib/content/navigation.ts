@@ -111,12 +111,12 @@ const ourWorkDropdownLinks = [
 ];
 
 export const ourWorkMenu: NavMenu = {
-  title: "Our Works",
+  title: "Our Work",
   links: ourWorkDropdownLinks.map(({ label, slug }) => ({
     label,
     href: ourWorkCategoryBySlug.has(slug) ? `/our-work/${slug}` : "/our-work",
   })),
-  action: { label: "View All Works", href: "/our-work" },
+  action: { label: "View All Work", href: "/our-work" },
   people: {
     title: "Our Portfolios",
     people: [
