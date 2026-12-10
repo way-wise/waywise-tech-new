@@ -209,7 +209,7 @@ const AttorneyWhyUs = () => {
                 style={cardHeadTypography}
                 className="font-semibold text-white"
               >
-                Project deliver
+                Projects Delivered
               </h3>
               <p style={cardNumberTypography} className="font-bold text-white">
                 250+

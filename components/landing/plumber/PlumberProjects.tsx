@@ -89,16 +89,16 @@ const projects: {
 }[] = [
   {
     image: project1,
-    badge: "ONLINE ORDERING",
+    badge: "FIELD SERVICE & BOOKING",
     title: "Jobber",
     meta: "UI/UX Design, Web Design & Development, Online Booking",
     categories: ["Websites", "Client Portals"],
   },
   {
     image: project2,
-    badge: "RESTAURANT WEBSITE",
+    badge: "SERVICE WEBSITE",
     title: "HousecallPro",
-    meta: "UI/UX Design, Web Design & Development, Reservation Flow",
+    meta: "UI/UX Design, Web Design & Development, Job Scheduling",
     categories: ["Websites"],
   },
   {
@@ -111,14 +111,14 @@ const projects: {
   {
     image: project4,
     badge: "OPERATIONS DASHBOARD",
-    title: "KitchenPilot",
-    meta: "UI/UX Design, Dashboard Design, Restaurant Analytics",
+    title: "DispatchPilot",
+    meta: "UI/UX Design, Dashboard Design, Field Analytics",
     categories: ["Dashboards"],
   },
   {
     image: project5,
     badge: "LOYALTY & CRM",
-    title: "GuestLoop",
+    title: "ClientLoop",
     meta: "UI/UX Design, Customer Retention, Automation",
     categories: ["Dashboards", "Client Portals"],
   },
@@ -126,7 +126,7 @@ const projects: {
     image: project6,
     badge: "MOBILE APP",
     title: "QuickServe",
-    meta: "UI/UX Design, Mobile App, Ordering & Delivery",
+    meta: "UI/UX Design, Mobile App, Job Dispatch & Tracking",
     categories: ["Mobile Apps"],
   },
 ];

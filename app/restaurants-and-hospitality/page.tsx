@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   // Self-referencing canonical, built by absoluteUrl() from NEXT_PUBLIC_SITE_URL (see
   // components/landing/shared/site.ts). The root layout sets no canonical, so without this the page would have none.
   alternates: {
-    canonical: absoluteUrl("/restaurant"),
+    canonical: absoluteUrl("/restaurants-and-hospitality"),
   },
 };
 

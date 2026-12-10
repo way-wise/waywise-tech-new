@@ -36,9 +36,9 @@ export const aboutHero = {
 export const aboutStory = {
   eyebrow: "Our Story",
   heading: {
-    first: "Way Wise Tech",
+    first: "Who We Are",
     second: "",
-    accent: "Company Structure",
+    accent: "",
   },
   paragraphs: [
     "Way Wise Tech Inc. is a California-based technology company helping businesses grow through modern technology and digital solutions. We specialize in custom software development, AI solutions, website and mobile app development, business automation, and digital growth services.",
@@ -66,10 +66,26 @@ export const aboutStory = {
     },
   ],
   stats: [
-    { value: "253+", label: "Projects Handover", icon: "users" as IndustryStatIcon },
-    { value: "7+", label: "Industries Served", icon: "building" as IndustryStatIcon },
-    { value: "99%", label: "Client Satisfaction", icon: "star" as IndustryStatIcon },
-    { value: "4x", label: "Avg. Online Growth", icon: "growth" as IndustryStatIcon },
+    {
+      value: "253+",
+      label: "Projects Handover",
+      icon: "users" as IndustryStatIcon,
+    },
+    {
+      value: "7+",
+      label: "Industries Served",
+      icon: "building" as IndustryStatIcon,
+    },
+    {
+      value: "99%",
+      label: "Client Satisfaction",
+      icon: "star" as IndustryStatIcon,
+    },
+    {
+      value: "4x",
+      label: "Avg. Online Growth",
+      icon: "growth" as IndustryStatIcon,
+    },
   ],
 };
 

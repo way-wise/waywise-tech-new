@@ -75,7 +75,7 @@ const faqs = [
   {
     question: "Do you build custom solutions for different industries?",
     answer:
-      "Yes. We work with plumbing, restaurent, attorney, medical, retail, and real estate businesses, and we shape each solution around how your trade actually operates rather than fitting you to a template.",
+      "Yes. We work with plumbing, restaurant, attorney, medical, retail, and real estate businesses, and we shape each solution around how your trade actually operates rather than fitting you to a template.",
   },
   {
     question: "How long does it take to complete a project?",

@@ -420,11 +420,11 @@ export const homeFooter = {
     {
       title: "Industries",
       links: [
-        { label: "Law Firms & Legal", href: "/attorney" },
-        { label: "Healthcare", href: "/doctor" },
-        { label: "Retail & E-Commerce", href: "/ecommerce" },
-        { label: "Restaurants & Hospitality", href: "/restaurant" },
-        { label: "Home Technicians & Repair Vendors", href: "/plumber" },
+        { label: "Law Firms & Legal", href: "/law-firms-and-legal" },
+        { label: "Healthcare", href: "/healthcare" },
+        { label: "Retail & E-Commerce", href: "/retail-and-ecommerce" },
+        { label: "Restaurants & Hospitality", href: "/restaurants-and-hospitality" },
+        { label: "Home Technicians & Repair Vendors", href: "/home-technicians-and-repair-vendors" },
       ],
       action: { label: "View All Industries", href: "/industries" },
     },

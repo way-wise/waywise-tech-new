@@ -74,11 +74,11 @@ export const servicesMenu: NavMenu = {
 
 /** Each industry's landing page, by its label in `footerIndustries`. A label not listed stays "#". */
 const industryHrefs: Record<string, string> = {
-  "Law Firms & Legal": "/attorney",
-  Healthcare: "/doctor",
-  "Home Technicians & Repair Vendors": "/plumber",
-  "Restaurants & Hospitality": "/restaurant",
-  "Retail & E-Commerce": "/ecommerce",
+  "Law Firms & Legal": "/law-firms-and-legal",
+  Healthcare: "/healthcare",
+  "Home Technicians & Repair Vendors": "/home-technicians-and-repair-vendors",
+  "Restaurants & Hospitality": "/restaurants-and-hospitality",
+  "Retail & E-Commerce": "/retail-and-ecommerce",
 };
 
 export const industriesMenu: NavMenu = {
