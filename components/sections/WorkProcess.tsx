@@ -312,8 +312,8 @@ export function WorkProcess({
     >
       <Reveal each>
         <Container className="py-16 md:py-20 lg:py-24">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0">
-            <div className="ww-rise">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,968fr)_minmax(0,592fr)] lg:items-end lg:gap-0 lg:portrait:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:portrait:items-center lg:portrait:gap-x-8 lg:portrait:gap-y-3">
+            <div className="ww-rise lg:portrait:col-start-1 lg:portrait:row-start-1 lg:portrait:self-end">
               <SectionEyebrow size="title">
                 {eyebrow}
               </SectionEyebrow>
@@ -329,10 +329,16 @@ export function WorkProcess({
             </div>
             <p
               style={revealOrder(1)}
-              className="ww-rise text-[18px] leading-[1.45] text-ink-muted max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)]"
+              className="ww-rise text-[18px] leading-[1.45] text-ink-muted max-[1599px]:text-pretty lg:text-[clamp(17px,1.146vw,22px)] lg:portrait:col-start-1 lg:portrait:row-start-2 lg:portrait:self-start"
             >
               {description}
             </p>
+            <div
+              style={revealOrder(1)}
+              className="ww-rise hidden lg:portrait:block lg:portrait:col-start-2 lg:portrait:row-start-1 lg:portrait:row-span-2 lg:portrait:self-center"
+            >
+              <VennDiagram clipId={`${idPrefix}-venn-portrait`} center={center} />
+            </div>
           </div>
 
           <div className="mt-10 grid items-stretch gap-4 lg:mt-14 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)_minmax(0,320px)] lg:gap-0 portrait:grid-cols-1 portrait:gap-4 xl:grid-cols-[minmax(0,440px)_minmax(0,1fr)_minmax(0,440px)]">
@@ -344,7 +350,7 @@ export function WorkProcess({
 
             <div
               style={revealOrder(1)}
-              className="ww-rise order-1 mb-4 lg:order-2 lg:mb-0 portrait:order-1 portrait:mb-4"
+              className="ww-rise order-1 mb-4 lg:order-2 lg:mb-0 portrait:order-1 portrait:mb-4 lg:portrait:hidden"
             >
               <VennDiagram clipId={`${idPrefix}-venn-left`} center={center} />
             </div>
