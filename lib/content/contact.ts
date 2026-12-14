@@ -18,10 +18,10 @@ export const contactHero = {
 };
 
 export type ContactOverviewIcon =
-  | "lightbulb"
-  | "team"
-  | "laptop"
-  | "chat-check";
+  | "phone"
+  | "mail"
+  | "chat"
+  | "calendar";
 
 /**
  * "Client Overview" on the Contact Us page, as written in its reference (Frame 2147239128.png).
@@ -44,27 +44,27 @@ export const contactOverview = {
       title: "Call Us",
       description:
         "We design with your users in mind to create meaningful experiences.",
-      icon: "lightbulb",
+      icon: "phone",
       tone: "#ecd4ba",
     },
     {
       title: "Email Us",
       description:
         "Skilled UI/UX designers with experience across different industries.",
-      icon: "team",
+      icon: "mail",
       tone: "#c0d0fe",
     },
     {
       title: "Live Chat",
       description:
         "Clear, modern, and easy to scale for future growth and success.",
-      icon: "laptop",
+      icon: "chat",
       tone: "#fedcdd",
     },
     {
       title: "Meeting",
       description: "Complete design support from concept to final delivery.",
-      icon: "chat-check",
+      icon: "calendar",
       tone: "#cef3e4",
     },
   ] satisfies {

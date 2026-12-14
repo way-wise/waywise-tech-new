@@ -68,7 +68,28 @@ export type RecentProjectsContent = {
 };
 
 /** Icons drawn for the Why Choose Us cards. */
-export type ReasonIcon = "lightbulb" | "team" | "laptop" | "chat-check";
+export type ReasonIcon =
+  | "lightbulb"
+  | "team"
+  | "laptop"
+  | "chat-check"
+  | "search"
+  | "layers"
+  | "palette"
+  | "rocket"
+  | "smartphone"
+  | "refresh"
+  | "code"
+  | "gauge"
+  | "wrench"
+  | "shield"
+  | "sparkles"
+  | "brain"
+  | "cloud"
+  | "workflow"
+  | "megaphone"
+  | "chart"
+  | "blocks";
 
 /** The "Why Choose Us" section: heading, description and image above four reason cards. */
 export type WhyChooseUsContent = {
@@ -259,28 +280,28 @@ export const uiUxProductDesign: ServiceDetails = {
         title: ["UX Research & Strategy", ""],
         description:
           "User personas, competitor insights, and clear step-by-step user journey maps.",
-        icon: "lightbulb",
+        icon: "search",
         tone: "#ecd4ba",
       },
       {
         title: ["Wireframes & Prototypes", ""],
         description:
           "Low-to-high fidelity wireframes and clickable previews you can test before coding.",
-        icon: "team",
+        icon: "layers",
         tone: "#c0d0fe",
       },
       {
         title: ["Web & Mobile UI Design", ""],
         description:
           "Clean, modern, mobile-friendly screens built for websites, SaaS, and mobile apps.",
-        icon: "laptop",
+        icon: "palette",
         tone: "#fedcdd",
       },
       {
         title: ["UX Audit & Redesign", ""],
         description:
           "Practical usability fixes that reduce drop-offs, improve speed, and increase sales.",
-        icon: "chat-check",
+        icon: "refresh",
         tone: "#cef3e4",
       },
     ],
@@ -427,28 +448,28 @@ export const customSoftwareDevelopment: ServiceDetails = {
         title: ["Startup & Software Product Development", ""],
         description:
           "Turn innovative ideas into market-ready products with scalable MVP development.",
-        icon: "lightbulb",
+        icon: "rocket",
         tone: "#ecd4ba",
       },
       {
         title: ["Web & Mobile App Development", ""],
         description:
           "Build responsive web applications and high-performance iOS and Android apps.",
-        icon: "team",
+        icon: "smartphone",
         tone: "#c0d0fe",
       },
       {
         title: ["Enterprise Software Development", ""],
         description:
           "Manage complex operations with secure software and seamless system integration.",
-        icon: "laptop",
+        icon: "layers",
         tone: "#fedcdd",
       },
       {
         title: ["Legacy Software Modernization", ""],
         description:
           "Modernize outdated applications with better performance and updated technology.",
-        icon: "chat-check",
+        icon: "refresh",
         tone: "#cef3e4",
       },
     ],
@@ -599,28 +620,28 @@ export const webDevelopment: ServiceDetails = {
         title: ["Strategic Website Design", ""],
         description:
           "Designing user-focused websites that reflect your brand and goals.",
-        icon: "lightbulb",
+        icon: "palette",
         tone: "#ecd4ba",
       },
       {
         title: ["Custom Web Development", ""],
         description:
           "Building scalable, secure websites tailored to your business needs.",
-        icon: "team",
+        icon: "code",
         tone: "#c0d0fe",
       },
       {
         title: ["Responsive & Performance Optimization", ""],
         description:
           "Delivering fast, responsive websites across every screen size.",
-        icon: "laptop",
+        icon: "gauge",
         tone: "#fedcdd",
       },
       {
         title: ["Website Maintenance & Ongoing Support", ""],
         description:
           "Keeping your website secure, updated, and running smoothly.",
-        icon: "chat-check",
+        icon: "wrench",
         tone: "#cef3e4",
       },
     ],
@@ -805,28 +826,28 @@ export const mobileAppDevelopment: ServiceDetails = {
         title: ["Mobile App UI/UX Design", ""],
         description:
           "User-focused designs for intuitive and engaging mobile experiences.",
-        icon: "lightbulb",
+        icon: "palette",
         tone: "#ecd4ba",
       },
       {
         title: ["Custom & Cross-Platform App Development", ""],
         description:
           "Scalable iOS and Android apps with seamless integrations.",
-        icon: "team",
+        icon: "smartphone",
         tone: "#c0d0fe",
       },
       {
         title: ["Startup & MVP App Development", ""],
         description:
           "Launch-ready MVPs built for faster market validation and growth.",
-        icon: "laptop",
+        icon: "rocket",
         tone: "#fedcdd",
       },
       {
         title: ["Enterprise & IoT App Development", ""],
         description:
           "Intelligent mobile solutions with cloud connectivity and IoT integration.",
-        icon: "chat-check",
+        icon: "cloud",
         tone: "#cef3e4",
       },
     ],
@@ -974,28 +995,28 @@ export const aiDataAutomation: ServiceDetails = {
       {
         title: ["Generative AI", ""],
         description: "LLMs, RAG, AI agents, intelligent applications",
-        icon: "lightbulb",
+        icon: "sparkles",
         tone: "#ecd4ba",
       },
       {
         title: ["Machine Learning", ""],
         description:
           "Predictive modeling, classification, forecasting, recommendations",
-        icon: "team",
+        icon: "brain",
         tone: "#c0d0fe",
       },
       {
         title: ["Computer Vision & NLP", ""],
         description:
           "Image recognition, document processing, speech and language understanding",
-        icon: "laptop",
+        icon: "search",
         tone: "#fedcdd",
       },
       {
         title: ["MLOps", ""],
         description:
           "Model training, evaluation, deployment, monitoring, lifecycle management",
-        icon: "chat-check",
+        icon: "cloud",
         tone: "#cef3e4",
       },
     ],
@@ -1147,28 +1168,28 @@ export const brandingDigitalGrowth: ServiceDetails = {
         title: ["SEO & Organic Search Growth", ""],
         description:
           "Build stronger rankings with technical SEO and targeted keywords.",
-        icon: "lightbulb",
+        icon: "search",
         tone: "#ecd4ba",
       },
       {
         title: ["Performance Marketing & Paid Advertising", ""],
         description:
           "Drive qualified leads through targeted, optimized paid campaigns.",
-        icon: "team",
+        icon: "megaphone",
         tone: "#c0d0fe",
       },
       {
         title: ["Content & Social Media Marketing", ""],
         description:
           "Build brand trust with engaging content across social channels.",
-        icon: "laptop",
+        icon: "chat-check",
         tone: "#fedcdd",
       },
       {
         title: ["Analytics & Conversion Rate Optimization", ""],
         description:
           "Use analytics to improve user journeys and increase conversions.",
-        icon: "chat-check",
+        icon: "chart",
         tone: "#cef3e4",
       },
     ],
@@ -1318,28 +1339,28 @@ export const cloudApiDevops: ServiceDetails = {
         title: ["CI/CD Pipeline & Release Automation", ""],
         description:
           "Automate builds, tests, and releases for faster, safer delivery.",
-        icon: "lightbulb",
+        icon: "workflow",
         tone: "#ecd4ba",
       },
       {
         title: ["Cloud Infrastructure", ""],
         description:
           "Provision consistent cloud environments with reusable code.",
-        icon: "team",
+        icon: "cloud",
         tone: "#c0d0fe",
       },
       {
         title: ["DevSecOps & Security Automation", ""],
         description:
           "Build security checks into pipelines to reduce risk early.",
-        icon: "laptop",
+        icon: "shield",
         tone: "#fedcdd",
       },
       {
         title: ["Monitoring, Reliability & Operations", ""],
         description:
           "Track system health and resolve issues before users are affected.",
-        icon: "chat-check",
+        icon: "gauge",
         tone: "#cef3e4",
       },
     ],
@@ -1474,7 +1495,7 @@ export const supportMaintenance: ServiceDetails = {
       {
         title: ["Proactive", "Maintenance"],
         description: "Regular checks that catch issues early.",
-        icon: "lightbulb",
+        icon: "refresh",
         tone: "#ecd4ba",
       },
       {
@@ -1486,7 +1507,7 @@ export const supportMaintenance: ServiceDetails = {
       {
         title: ["Secure &", "Up to Date"],
         description: "Updates and patches that keep your software protected.",
-        icon: "laptop",
+        icon: "shield",
         tone: "#fedcdd",
       },
       {
@@ -1568,27 +1589,27 @@ export const customBlockchainDevelopment: ServiceDetails = {
       {
         title: ["Smart Contract Development", ""],
         description: "Solidity, contract architecture, testing, deployment",
-        icon: "lightbulb",
+        icon: "code",
         tone: "#ecd4ba",
       },
       {
         title: ["Decentralized App Development", ""],
         description: "Web3, wallet connectivity, blockchain APIs",
-        icon: "team",
+        icon: "blocks",
         tone: "#c0d0fe",
       },
       {
         title: ["Enterprise Blockchain", ""],
         description:
           "Private networks, token standards, blockchain integration",
-        icon: "laptop",
+        icon: "layers",
         tone: "#fedcdd",
       },
       {
         title: ["Security & Integration", ""],
         description:
           "Access control, vulnerability testing, code reviews, API connectivity",
-        icon: "chat-check",
+        icon: "shield",
         tone: "#cef3e4",
       },
     ],

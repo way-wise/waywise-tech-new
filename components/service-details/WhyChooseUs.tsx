@@ -14,7 +14,9 @@ function Icon({ name }: { name: ReasonIcon }) {
   const stroke = {
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 3,
+    strokeWidth: 2.8,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
   } as const;
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" className="size-full">
@@ -22,7 +24,6 @@ function Icon({ name }: { name: ReasonIcon }) {
         <>
           <path
             {...stroke}
-            strokeLinejoin="round"
             d="M18.6 34c0-3-3.2-4.4-5.6-7.3a13.8 13.8 0 1 1 22 0c-2.4 2.9-5.6 4.3-5.6 7.3"
           />
           <path
@@ -50,10 +51,128 @@ function Icon({ name }: { name: ReasonIcon }) {
         </g>
       )}
       {name === "chat-check" && (
-        <g {...stroke} strokeWidth={2.9} strokeLinejoin="miter">
+        <g {...stroke} strokeWidth={2.9}>
           <path d="M12.55 35.6V9.2h26.9v21.25H16.6Z" />
           <path d="m19.3 18.7 5.6 5 8.1-8.1" />
         </g>
+      )}
+      {name === "search" && (
+        <>
+          <circle {...stroke} cx="21.5" cy="21.5" r="10.5" />
+          <path {...stroke} d="m29 29 9 9" />
+        </>
+      )}
+      {name === "layers" && (
+        <>
+          <path {...stroke} d="m24 9 15 7.5L24 24 9 16.5 24 9Z" />
+          <path {...stroke} d="m9 24 15 7.5L39 24M9 31.5 24 39l15-7.5" />
+        </>
+      )}
+      {name === "palette" && (
+        <>
+          <path
+            {...stroke}
+            d="M24 9a15 15 0 1 0 0 30c2.2 0 3.5-1.5 3.5-3.3 0-1-.4-1.8-.9-2.5-.5-.7-.9-1.4-.9-2.2 0-1.7 1.3-3 3-3h3.3a7 7 0 0 0 7-7C39 14.2 32.3 9 24 9Z"
+          />
+          <circle cx="17" cy="20" r="1.8" fill="currentColor" />
+          <circle cx="24" cy="16" r="1.8" fill="currentColor" />
+          <circle cx="31" cy="20" r="1.8" fill="currentColor" />
+          <circle cx="16.5" cy="27.5" r="1.8" fill="currentColor" />
+        </>
+      )}
+      {name === "rocket" && (
+        <>
+          <path
+            {...stroke}
+            d="M24 9c5.5 3.5 8 9 8 15.5l-4 4.5h-8l-4-4.5C16 18 18.5 12.5 24 9Z"
+          />
+          <circle {...stroke} cx="24" cy="19" r="2.5" />
+          <path {...stroke} d="m16 24.5-4.5 4.5v5l4.5-2M32 24.5l4.5 4.5v5L32 32M21 34l3 5 3-5" />
+        </>
+      )}
+      {name === "smartphone" && (
+        <>
+          <rect {...stroke} x="14.5" y="8.5" width="19" height="31" rx="3" />
+          <path {...stroke} d="M21.5 13h5M23 34.5h2" />
+        </>
+      )}
+      {name === "refresh" && (
+        <>
+          <path {...stroke} d="M36.5 18.5A13.5 13.5 0 0 0 13 15.5M11.5 29.5A13.5 13.5 0 0 0 35 32.5" />
+          <path {...stroke} d="M37 11.5v7h-7M11 36.5v-7h7" />
+        </>
+      )}
+      {name === "code" && (
+        <>
+          <path {...stroke} d="m17 16-8 8 8 8M31 16l8 8-8 8M26.5 12l-5 24" />
+        </>
+      )}
+      {name === "gauge" && (
+        <>
+          <path {...stroke} d="M10.5 32.5a15 15 0 1 1 27 0" />
+          <path {...stroke} d="m24 27 6.5-8.5" />
+          <circle cx="24" cy="27" r="2.2" fill="currentColor" />
+        </>
+      )}
+      {name === "wrench" && (
+        <path
+          {...stroke}
+          d="M29.5 11.5a7.5 7.5 0 0 0-8.8 9.6L11 30.8a2.8 2.8 0 0 0 4 4l9.7-9.7a7.5 7.5 0 0 0 9.6-8.8l-4.5 4.5-4.8-1.2-1.2-4.8 4.5-4.5Z"
+        />
+      )}
+      {name === "shield" && (
+        <>
+          <path {...stroke} d="M24 9 11.5 14v10c0 8 5.4 13.4 12.5 15.5C31.1 37.4 36.5 32 36.5 24V14L24 9Z" />
+          <path {...stroke} d="m18.5 24.5 3.8 3.8 7.5-7.6" />
+        </>
+      )}
+      {name === "sparkles" && (
+        <>
+          <path {...stroke} d="m24 9 3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9Z" />
+          <path {...stroke} d="m35.5 10 1.2 3.3L40 14.5l-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2 1.2-3.3Z" />
+        </>
+      )}
+      {name === "brain" && (
+        <>
+          <path
+            {...stroke}
+            d="M24 12.5a5.5 5.5 0 0 0-10.5 2 5 5 0 0 0-2 9.2A5.5 5.5 0 0 0 15 33.5a5 5 0 0 0 9 2V12.5Zm0 0a5.5 5.5 0 0 1 10.5 2 5 5 0 0 1 2 9.2 5.5 5.5 0 0 1-3.5 9.8 5 5 0 0 1-9 2"
+          />
+        </>
+      )}
+      {name === "cloud" && (
+        <path
+          {...stroke}
+          d="M15.5 35h18a7 7 0 0 0 1.4-13.8A9.5 9.5 0 0 0 16.5 19a7.5 7.5 0 0 0-1 16Z"
+        />
+      )}
+      {name === "workflow" && (
+        <>
+          <rect {...stroke} x="9.5" y="10.5" width="10" height="10" rx="2" />
+          <rect {...stroke} x="28.5" y="10.5" width="10" height="10" rx="2" />
+          <rect {...stroke} x="19" y="28.5" width="10" height="10" rx="2" />
+          <path {...stroke} d="M19.5 15.5h9M14.5 20.5v4h9.5v4M33.5 20.5v4H24" />
+        </>
+      )}
+      {name === "megaphone" && (
+        <>
+          <path {...stroke} d="m11 22 22-8v18l-22-8v-2Z" />
+          <path {...stroke} d="M16 24.5 18.5 35h4.5l-2-9.2M36.5 19v8" />
+        </>
+      )}
+      {name === "chart" && (
+        <>
+          <path {...stroke} d="M10 11v26h28" />
+          <path {...stroke} d="m16 30 7-8 5 4.5 8-9.5M31.5 17H36v4.5" />
+        </>
+      )}
+      {name === "blocks" && (
+        <>
+          <rect {...stroke} x="10" y="10" width="11" height="11" rx="2" />
+          <rect {...stroke} x="27" y="10" width="11" height="11" rx="2" />
+          <rect {...stroke} x="10" y="27" width="11" height="11" rx="2" />
+          <path {...stroke} d="M21 15.5h6M15.5 21v6M27 32.5h11M32.5 27v11" />
+        </>
       )}
     </svg>
   );
@@ -143,7 +262,7 @@ export function WhyChooseUs({
                 style={{ backgroundColor: reason.tone }}
                 className="grid size-16 shrink-0 place-items-center rounded-full text-ink sm:size-20 lg:size-[clamp(72px,5.417vw,104px)]"
               >
-                <span className="block size-[46%]">
+                <span className="block size-[56%]">
                   <Icon name={reason.icon} />
                 </span>
               </span>
