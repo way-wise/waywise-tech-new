@@ -149,7 +149,7 @@ export const contactMessage = {
     {
       name: "projectType",
       label: "Project Type",
-      required: true,
+      required: false,
       placeholder: "Select a service",
       type: "select",
       options: serviceCards.map((service) => service.title),
@@ -157,7 +157,7 @@ export const contactMessage = {
     {
       name: "budget",
       label: "Budget Range",
-      required: true,
+      required: false,
       placeholder: "Select budget range",
       type: "select",
       // Generic budget bands supplied by the owner (2026-11-10), exactly as written.
@@ -174,7 +174,7 @@ export const contactMessage = {
     {
       name: "details",
       label: "Project Details",
-      required: true,
+      required: false,
       placeholder: "Tell us about your project, goals, and requirements...",
       type: "textarea",
     },

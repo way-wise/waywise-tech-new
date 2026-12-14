@@ -83,7 +83,7 @@ function Field({ field }: { field: ContactField }) {
               name={field.name}
               required={field.required}
               defaultValue=""
-              className={`${control} h-[max(44px,calc(var(--u)*55))] cursor-pointer appearance-none pr-[calc(var(--u)*56)] text-navy invalid:text-[#8b96a3]`}
+              className={`${control} h-[max(44px,calc(var(--u)*55))] cursor-pointer appearance-none pr-[calc(var(--u)*56)] text-navy has-[option[value='']:checked]:text-[#8b96a3]`}
             >
               <option value="" disabled>
                 {field.placeholder}
