@@ -256,7 +256,7 @@ export function WhyChooseUs({
             <article
               key={reason.title.join(" ")}
               style={revealOrder(index)}
-              className="ww-rise flex items-start gap-5 rounded-lg bg-white p-5 sm:p-8 lg:min-h-[clamp(180px,11.667vw,224px)] lg:rounded-[10px] lg:gap-[clamp(16px,1.25vw,24px)] lg:px-[clamp(24px,2.083vw,40px)] lg:pt-[clamp(24px,2.031vw,39px)] lg:pb-[clamp(24px,2.031vw,39px)]"
+              className="ww-rise flex items-center gap-5 rounded-lg bg-white p-5 sm:p-8 lg:min-h-[clamp(180px,11.667vw,224px)] lg:items-start lg:rounded-[10px] lg:gap-[clamp(16px,1.25vw,24px)] lg:px-[clamp(24px,2.083vw,40px)] lg:pt-[clamp(24px,2.031vw,39px)] lg:pb-[clamp(24px,2.031vw,39px)]"
             >
               <span
                 style={{ backgroundColor: reason.tone }}

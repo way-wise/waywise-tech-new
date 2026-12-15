@@ -121,27 +121,27 @@ export const howWeWorkWhyItWorks: WhyChooseUsContent = {
   },
   reasons: [
     {
-      title: ["01. Expert Development", "Team"],
+      title: ["Expert Development", "Team"],
       description:
         "Our Skilled professionals deliver reliable, innovative technology solutions.",
       icon: "team",
       tone: "#ecd4ba",
     },
     {
-      title: ["02. Transparent", "Partnership"],
+      title: ["Transparent", "Partnership"],
       description: "Honest communication and clear pricing at every project stage.",
       icon: "chat-check",
       tone: "#c0d0fe",
     },
     {
-      title: ["03. Cost-Effective", "Solutions"],
+      title: ["Cost-Effective", "Solutions"],
       description:
         "Get quality-driven technology solutions that maximize your investment.",
       icon: "laptop",
       tone: "#fedcdd",
     },
     {
-      title: ["04. Dedicated Ongoing", "Support"],
+      title: ["Dedicated Ongoing", "Support"],
       description: "Reliable assistance and continuous improvements as you grow.",
       icon: "chat-check",
       tone: "#cef3e4",

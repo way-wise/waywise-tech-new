@@ -15,12 +15,14 @@ export const stackHeader = "lg:motion-safe:sticky lg:top-(--stack-head)";
  * 16px lower than the last and later cards paint on top, so every earlier card stays visible as a
  * 16px edge; scrolling up reverses it. --t is the first card's pin: below lg the compact navbar plus
  * a gap; from lg the list's own arrival position under the sticky header (--stack-top, measured by
- * CardStack), so card 1 pins where it arrives and the stack never covers the header. A card too tall
- * for its pin stops 12px above the screen bottom. Sticky only with motion allowed; until CardStack
- * has measured, `top` is invalid and the cards scroll normally.
+ * CardStack), so card 1 pins where it arrives and the stack never covers the header. When a card
+ * would extend past the bottom of the screen (for example on short mobile viewports like 375×667),
+ * `min(...)` allows `top` to drop below `--t` (even negative) so the user can scroll through the
+ * entire card and see its footer 12px above the screen bottom before it pins. Sticky only with
+ * motion allowed; until CardStack has measured, `top` is invalid and the cards scroll normally.
  */
 export const stackCard = [
   "motion-safe:sticky",
-  "top-[max(var(--t),min(calc(var(--t)+var(--i)*16px),calc(100svh-var(--card-height)-12px)))]",
+  "top-[min(calc(var(--t)+var(--i)*16px),calc(100svh-var(--card-height)-12px))]",
   "[--t:88px] md:[--t:96px] lg:[--t:var(--stack-top)]",
 ].join(" ");
