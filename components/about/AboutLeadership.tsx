@@ -24,15 +24,15 @@ function PersonCard({
       style={revealOrder(3 + index)}
       className={`ww-rise h-full rounded-2xl border border-brand/35 bg-linear-to-br from-white to-[#f1e8e3] p-4 sm:p-6 lg:rounded-[calc(var(--u)*16)] lg:p-[calc(var(--u)*26)] ${
         wide
-          ? ""
-          : "md:grid md:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] md:items-start md:gap-[max(24px,calc(var(--u)*40))] lg:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] lg:items-center"
+          ? "md:grid md:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] md:items-stretch md:gap-[max(24px,calc(var(--u)*40))] lg:block"
+          : "md:grid md:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] md:items-stretch md:gap-[max(24px,calc(var(--u)*40))] lg:grid-cols-[minmax(0,342fr)_minmax(0,555fr)] lg:items-center"
       }`}
     >
       <div
         className={`relative overflow-hidden rounded-xl lg:rounded-[calc(var(--u)*16)] ${
           wide
-            ? "aspect-490/577 lg:aspect-[1796/1152]"
-            : "aspect-342/419 md:aspect-[342/228]"
+            ? "aspect-490/577 md:aspect-auto md:h-full lg:h-auto lg:aspect-[1796/1152]"
+            : "aspect-342/419 md:aspect-auto md:h-full lg:h-auto lg:aspect-[342/228]"
         }`}
       >
         <AssetImage
@@ -40,14 +40,20 @@ function PersonCard({
           alt={person.image.alt}
           sizes={
             wide
-              ? "(min-width: 1024px) 26vw, 100vw"
-              : "(min-width: 768px) 18vw, 100vw"
+              ? "(min-width: 1024px) 26vw, (min-width: 768px) 38vw, 100vw"
+              : "(min-width: 768px) 38vw, 100vw"
           }
           className="object-cover object-top"
           loading={wide ? "eager" : undefined}
         />
       </div>
-      <div className={wide ? "mt-5 lg:mt-[calc(var(--u)*16)]" : "mt-5 md:mt-0"}>
+      <div
+        className={
+          wide
+            ? "mt-5 md:mt-0 lg:mt-[calc(var(--u)*16)]"
+            : "mt-5 md:mt-0"
+        }
+      >
         <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-[calc(var(--u)*12)]">
           <h3
             id={`about-leader-${index + 1}`}
